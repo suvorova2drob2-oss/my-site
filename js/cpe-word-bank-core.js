@@ -321,6 +321,9 @@ function cpeWbEnsureThemeBuilt(theme) {
         case 'u12_listening_disabled_access':
             rows = typeof cpeWbBuildU12ListeningItems === 'function' ? cpeWbBuildU12ListeningItems() : [];
             break;
+        case 'u1_listening_p1':
+            rows = typeof cpeWbBuildU1ListeningP1Items === 'function' ? cpeWbBuildU1ListeningP1Items() : [];
+            break;
         default:
             rows = [];
     }
@@ -428,6 +431,10 @@ function cpeWordBankRender() {
                                     ? 'Unit 12 · Multi-word verbs'
                                     : cpeWbTheme === 'u12_listening_disabled_access'
                                     ? 'Unit 12 · Listening (Track 12.1)'
+                                    : cpeWbTheme === 'u1_listening_p1'
+                                      ? (typeof LEX_U1_LISTENING_P1_LABEL === 'string'
+                                          ? LEX_U1_LISTENING_P1_LABEL
+                                          : 'Unit 1 · Listening Track 1.1')
                                     : 'Idioms: Art and creativity') +
         ' · Total: ' +
         filtered.length +

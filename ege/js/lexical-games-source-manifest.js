@@ -88,6 +88,25 @@
                 speakerGlobal: "LEX_U12_LISTENING_DISABLED_ACCESS_LABEL",
                 wordBankThemeId: "u12_listening_disabled_access",
                 quickDictionaryEngine: "js/cpe-quick-dictionary-drawer.js"
+            },
+            {
+                id: "u1_listening_p1_track11",
+                description: "CPE Unit 1 Listening Part 1 · Track 1.1 · Cool phrases",
+                dataFile: "js/unit1-cpe-listening-p1-lexis.js",
+                rowsGlobal: "U1_CPE_LISTENING_P1_LEXIS_GAME_ROWS",
+                plainGlobal: "U1_CPE_LISTENING_P1_LEXIS_PLAIN",
+                speakerGlobal: "LEX_U1_LISTENING_P1_LABEL",
+                wordBankThemeId: "u1_listening_p1",
+                lexGamesBridgeFile: "js/prep-hub-unit1-lexgames.js"
+            },
+            {
+                id: "u2_listening_p2_wilderness_track21",
+                description: "CPE Unit 2 Listening Part 2 · Into the wilderness · Track 2.1 · Cool phrases",
+                dataFile: "js/unit2-cpe-listening-p2-wilderness-lexis.js",
+                rowsGlobal: "U2_CPE_LISTENING_P2_WILDERNESS_LEXIS_GAME_ROWS",
+                plainGlobal: "U2_CPE_LISTENING_P2_WILDERNESS_LEXIS_PLAIN",
+                speakerGlobal: "LEX_U2_LISTENING_P2_WILDERNESS_LABEL",
+                coolPhrasesDrawerFile: "js/unit2-cpe-listening-p2-wilderness-phrases-drawer.js"
             }
         ],
         /** Куски ensureU9FallPool() со своей логикой (reading scrape, idioms, env, prep, interior, art, minds eye…) */

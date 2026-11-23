@@ -7,7 +7,7 @@
     var part2Wilderness = {
         id: "u2_listen_p2_wilderness",
         title: "Part 2 · Into the wilderness",
-        subtitle: "Sentence completion · questions 1–9 · Track 2.1 · audio pending",
+        subtitle: "Sentence completion · questions 1–9 · Track 2.1 · Cool phrases",
         kind: "prep-link",
         href:
             "unit2-listening/cpe/part2-into-the-wilderness/index.html?course=cpe&backLabel=" +

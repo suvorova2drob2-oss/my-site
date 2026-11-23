@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 &middot; Speaking Part 1 &mdash; Interview (CPE)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../css/cpe-listening-p3-mc-shell.css" />
+  <link rel="stylesheet" href="../../../css/fce-speaking-interview-shell.css" />
+  <style>
+    body.cpe-u1-sp1-page {
+      font-family: Manrope, "Segoe UI", sans-serif;
+      padding: 18px;
+    }
+    .cpe-u1-sp1-panel {
+      width: min(880px, 100%);
+      margin: 0 auto;
+    }
+    .cpe-u1-sp1-instr {
+      color: var(--cpe-l3-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body class="cpe-l3-body cpe-u1-sp1-page">
+  <main class="cpe-l3-page cpe-u1-sp1-panel">
+    <header class="cpe-l3-top">
+      <div>
+        <span class="cpe-l3-tag" id="page-tag">CPE Unit 1 &middot; Speaking &middot; Part 1</span>
+        <h1 id="page-title">Interview</h1>
+      </div>
+      <a class="cpe-l3-back" id="back-link" href="../index.html?course=cpe&amp;backLabel=Speaking%20%E2%80%94%20Level%201">&larr; Speaking</a>
+    </header>
+
+    <p class="cpe-u1-sp1-instr" id="page-instr">Work with a partner. Discuss the questions.</p>
+
+    <div class="fce-sp1-layout">
+      <section class="fce-sp1-stage" aria-live="polite">
+        <p class="fce-sp1-progress" id="qProgress">Question 1 / 5</p>
+        <div class="fce-sp1-num" id="qNum" aria-hidden="true">1</div>
+        <p class="fce-sp1-text" id="qText"></p>
+        <p class="fce-sp1-speak-cue">Answer out loud &mdash; speak so your partner can hear you.</p>
+        <p class="fce-sp1-hint">Say more than yes/no &mdash; add a reason or a short example.</p>
+        <div class="fce-sp1-nav">
+          <button type="button" id="btnPrev">&larr; Previous</button>
+          <button type="button" id="btnNext">Next &rarr;</button>
+          <div class="fce-sp1-dots q-dots" id="qDots" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <aside class="fce-sp1-tips">
+        <div class="fce-sp1-tips-head">How to go about it</div>
+        <div class="fce-sp1-tips-body">
+          <ul id="tips-list"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../../../js/unit1-cpe-speaking-part1-data.js"></script>
+  <script src="../../../js/fce-speaking-interview-engine.js"></script>
+  <script src="../../../js/prep-hub-unit1-nests.js"></script>
+  <script src="../../../js/unit1-cpe-speaking-back.js"></script>
+  <script>
+(function () {
+  var pack = window.U1_CPE_SPEAKING_PART1;
+  if (!pack || !window.FCE_SPEAKING_INTERVIEW) return;
+
+  if (pack.tag) {
+    var tag = document.getElementById("page-tag");
+    if (tag) tag.textContent = pack.tag;
+  }
+  if (pack.title) {
+    var title = document.getElementById("page-title");
+    if (title) title.textContent = pack.title;
+  }
+  var instr = document.getElementById("page-instr");
+  if (instr && pack.instructionHtml) instr.innerHTML = pack.instructionHtml;
+
+  var tips = document.getElementById("tips-list");
+  if (tips && Array.isArray(pack.tips)) {
+    tips.innerHTML = pack.tips
+      .map(function (t) {
+        return "<li>" + t + "</li>";
+      })
+      .join("");
+  }
+
+  window.FCE_SPEAKING_INTERVIEW.mount({
+    questions: pack.questions || [],
+    onDone: function () {
+      window.location.href =
+        "../index.html?course=cpe&backLabel=" +
+        encodeURIComponent("Speaking \u2014 Level 1");
+    },
+  });
+
+  if (window.wireUnit1CpeSpeakingBack) {
+    wireUnit1CpeSpeakingBack({ folderHubDepth: 1 });
+  }
+})();
+  </script>
+</body>
+</html>

@@ -8840,41 +8840,590 @@
       },
     },
     {
-      id: "s02e05",
+      id: "s02e05-06",
       season: 2,
-      num: 5,
-      title: "Episode 5 · Claire’s crisis",
+      num: "5-6",
+      title: "Episodes 5-6 · Claire’s crisis & the wedding",
       icon: "💍",
-      stub: true,
-      tagline: "Sister in crisis · wedding on the line",
+      tagline: "Sister in crisis · wedding day · season finale",
       synopsis:
-        "Claire has a crisis, and Godmother and Dad’s wedding hangs in the balance.",
-      beats: defaultBeats(8),
+        "Claire’s crisis puts the wedding on the line, then the big day brings endings: one club session, ten clips (S2E5 + S2E6). Phrases & talk blocks coming next.",
+      beats: [
+        {
+          id: "red-flags",
+          label: "Red flags",
+          teacher:
+            "S2E5 · beat 1 · Claire’s boyfriend dinner · tape: manageable · 7 discussion prompts = one per ‘green flag’ lie in the clip · learners pick 2–3, not all.",
+          blocks: ["watch", "phrases", "context", "speak"],
+          phrases: [
+            "He's a little bit controlling. / But it's manageable.",
+          ],
+          watch: {
+            videoUrl: "media/s02e05-06/01-red-flags.mp4",
+            note: "Red flags",
+          },
+          context: {
+            tone: "Discussion frame · ironic ‘virtues’ list",
+            meanings: [
+              "Fleabag sells each flaw as a plus; Claire says But it's manageable — the beat is about self-deception on dates.",
+              "Club flow: watch once → steal manageable / controlling → Discussion Q1–7 in order of the clip (or tutor picks 2–3).",
+            ],
+          },
+          speak: {
+            mission:
+              "Pick 2–3 questions · 60–90 s each · use manageable / red flag / But it's manageable where they fit.",
+            starters: [
+              "I'd walk at the moment when…",
+              "That's a red flag for me because…",
+              "But it's manageable — that's what people say when…",
+              "Playful or patronising? I'd say…",
+            ],
+            questions: [
+              {
+                kind: "episode",
+                q: 'He says: "I thought I wouldn\'t see you again unless you were in trouble." Starting a date by reminding someone that they only reach out when they need help — is that playful lawyer banter, or an immediate red flag of a superiority complex? Have you ever felt like someone was talking down to you from the very first minute of a date or a meeting, and did you call them out on it or just play along?',
+                examples: [
+                  "Lawyer banter can be flirty — but trouble-only is a power move.",
+                  "I'd play along once, then I wouldn't text back.",
+                  "I called it out: 'Do you always open like that?'",
+                  "Fleabag stays — Claire minimises; that's the pattern.",
+                ],
+              },
+              {
+                kind: "episode",
+                q: 'He says: "I love word play. Shakespeare uses word play." When someone tries too hard to sound smart with an obvious cliché, is that a real red flag to leave, or just harmless nervousness on a first date? Have you ever met someone who tried way too hard to impress you with intelligence or name-dropping, or caught yourself doing it out of nerves?',
+                examples: [
+                  "Name-dropping Shakespeare is a yellow flag, not instant leave.",
+                  "I name-dropped when I was nervous — I cringe now.",
+                  "You needed the top bit — the joke dies without setup; same with cleverness.",
+                  "I'd stay for coffee, not for a second date.",
+                ],
+              },
+              {
+                kind: "episode",
+                q: 'He says: "I\'ve got a big case tomorrow." (cutting her off mid-story). If someone interrupts your story just to brag about their important job, is it time to walk away or do you give them a second chance? How quickly do you notice when a person only wants to talk about themselves, and what is your polite or not-so-polite way of ending that conversation?',
+                examples: [
+                  "Second chance if they notice and shut up.",
+                  "I use: 'Anyway — what I was saying was…'",
+                  "Not-so-polite: I'd check my phone and leave.",
+                  "Big case tomorrow = CV on a plate.",
+                ],
+              },
+              {
+                kind: "personal",
+                q: 'He says: "Don\'t eat that." Where is the line between playful teasing and actual controlling behaviour — would someone telling you what to eat or order make you run immediately? Has anyone ever tried to manage small choices for you early on, like food, clothes, or plans, and how did you react in that moment?',
+                examples: [
+                  "Don't eat that + But it's manageable = classic minimising.",
+                  "Teasing: same dish, laughing — controlling: veto with a straight face.",
+                  "I'd run if it's order one, date two.",
+                  "They chose my outfit — I felt small, not cared for.",
+                ],
+              },
+              {
+                kind: "personal",
+                q: 'He says: "I have a sister." (as proof he is a feminist). Is using a lazy cliché like "I have a sister" or "I have a mom" a real dealbreaker, or is it normal for people to give clumsy answers when put on the spot? What is the most cliché or unconvincing "green flag" people usually brag about on dates or job interviews to sound like a good person?',
+                examples: [
+                  "I have a sister proves nothing — actions do.",
+                  "Job interview: 'I'm a perfectionist' — eye roll.",
+                  "Green flag cliché: 'I love travel' with no curiosity.",
+                  "Clumsy answer OK once; pattern is the flag.",
+                ],
+              },
+              {
+                kind: "personal",
+                q: 'He says: "I\'m just going to go for a shit." Is extreme bluntness like this refreshing honesty without fake politeness, or is it blatant disrespect that means you should leave right away? Where do you draw the line between being brutally honest and having zero manners, and have you ever stayed silent when someone crossed that line?',
+                examples: [
+                  "Refreshing with close friends — not on a first meet-the-sister dinner.",
+                  "Honesty without timing is just noise.",
+                  "I stayed silent — I regret it.",
+                  "I'm ignoring that — Fleabag's move when it's too much.",
+                ],
+              },
+              {
+                kind: "personal",
+                q: 'He says: "You want to go and have sex? I\'m really good at it. I\'m really good at it." Does repeating "I\'m really good at it" twice sound genuinely confident, or does it scream insecurity and a guaranteed bad experience? In your experience, when someone brags loudly about how great they are at something — work, relationships, anything — how often do they actually live up to the hype?',
+                examples: [
+                  "Say it once, maybe; twice is a meme.",
+                  "Bragging rarely matches delivery.",
+                  "Confidence is quiet; repetition is panic.",
+                  "I'd laugh, then leave — Claire doesn't.",
+                ],
+              },
+            ],
+          },
+        },
+        {
+          id: "chatty-wednesday",
+          label: "Chatty Wednesday",
+          teacher: "S2E5 · beat 2 · Chatty Wednesday / Quiet Tuesday · café with the Priest · pairs 2–3 questions, then plenary.",
+          blocks: ["watch", "phrases", "speak"],
+          phrases: [
+            "No, can we just stop chatting, just for a second please, Joe?!",
+            "I thought I was looking jolly.",
+          ],
+          watch: {
+            videoUrl: "media/s02e05-06/02-chatty-wednesday.mp4",
+            note: "Chatty Wednesday · stop chatting · jolly · new job goodbye.",
+          },
+          speak: {
+            mission: "Pairs · pick 2–3 questions · personal English.",
+            starters: [
+              "For me, Chatty Wednesday is when…",
+              "I'd ask for silence when…",
+              "I'm not jolly when…",
+            ],
+            questions: [
+              {
+                kind: "personal",
+                q: "In your life, do you have days when you need everyone to talk to you — and days when one more conversation feels unbearable? How do people around you know which day it is — or do they get it wrong?",
+              },
+              {
+                kind: "personal",
+                q: "Have you ever had to ask someone — friend, partner, colleague — to stop talking so you could say something serious? What happened: did they listen, or did you give up and stay \"jolly\"?",
+              },
+              {
+                kind: "personal",
+                q: "Tell about a time you thought you were fine or cheerful, and someone read disaster on your face. Did you want them to see it, or did you feel exposed?",
+              },
+              {
+                kind: "personal",
+                q: "What's something you've told yourself you can \"deal with\" while secretly knowing you can't? One real example — work, family, health, or a relationship.",
+              },
+              {
+                kind: "personal",
+                q: "When have you left a place or person with \"good news\" that was also a goodbye? Did you say what you meant, or keep it light?",
+              },
+              {
+                kind: "personal",
+                q: "Have you ever ended something — friendship, flirt, job — with politeness so polished it felt almost cruel? What did you actually mean underneath?",
+              },
+              {
+                kind: "personal",
+                q: "After pairs: one sentence — \"Talking is how I avoid…\" or \"Silence is how I protect…\"",
+              },
+              {
+                kind: "personal",
+                q: "After pairs: is \"manageable\" (beat 1) a cousin of \"I can deal with it\" when clearly something isn't OK?",
+              },
+            ],
+          },
+        },
+        {
+          id: "haircut",
+          label: "Haircut",
+          teacher:
+            "S2E5 · beat 3 · Claire’s haircut crisis on the phone — horrendous vs edgy vs unsalvageable.",
+          blocks: ["watch", "phrases", "context", "speak"],
+          phrases: [
+            "It's horrendous. / It's edgy. / It's unsalvageable!",
+          ],
+          watch: {
+            videoUrl: "media/s02e05-06/03-haircut.mp4",
+            note:
+              "Claire hates the cut · Fleabag spins: horrendous → modern → edgy → chic → unsalvageable (E05 ~8:40).",
+          },
+          context: {
+            tone: "Lexical · haircut meltdown · polite vs brutal honesty",
+            meanings: [
+              "It's horrendous. — Claire / truth: the cut looks terrible, shocking.",
+              "horrendous = extremely bad or shocking (stronger than awful).",
+              "It's edgy. — Fleabag's fake compliment: edgy = deliberately unconventional, provocative, 'cool-dangerous' (fashion, hair, attitude). Here it's irony — Claire does not feel edgy, she feels ruined.",
+              "edgy (style) ≠ just 'on edge' (nervous) — same word, different senses.",
+              "It's unsalvageable! — cannot be fixed or rescued; the hair is past saving (salvage = save something from ruin).",
+            ],
+          },
+          speak: {
+            mission: "Pairs · 2 questions each, or whole group · 3–4 min per question.",
+            starters: [
+              "I'd call it horrendous when…",
+              "Edgy for me means…",
+              "Unsalvageable is when…",
+            ],
+            questions: [
+              {
+                kind: "personal",
+                q: "When has a friend \"rescued\" you with a compliment that wasn't true, calling something horrendous edgy or cool? Did you want the lie, or did you need them to say it's unsalvageable?",
+              },
+              {
+                kind: "personal",
+                q: "Tell about a time your hair, clothes, or look felt tied to your job, confidence, or identity, and something went wrong. What did you call it in the moment: disaster, edgy, manageable?",
+              },
+              {
+                kind: "personal",
+                q: "Are you usually the person who says the brutal truth (horrendous / unsalvageable) or the person who spins it to keep the peace? One story where that habit helped or backfired.",
+              },
+              {
+                kind: "personal",
+                q: "Beyond hair: what in your life has felt unsalvageable for a week or two, then wasn't? Or the opposite: you called it manageable and it wasn't?",
+              },
+            ],
+          },
+        },
+        {
+          id: "change-your-life",
+          label: "Change your life",
+          teacher:
+            "S2E5 · beat 4 · Anthony's salon · Hair isn't everything → Fleabag's monologue · then change your life / not in here.",
+          blocks: ["watch", "phrases", "context", "speak"],
+          phrases: [
+            "We wish it wasn't, so we could actually think about something else occasionally, but it is.",
+            "Hair is everything, Anthony.",
+          ],
+          watch: {
+            videoUrl: "media/s02e05-06/04-change-your-life.mp4",
+            note:
+              "Anthony: Hair isn't everything. · Monologue: good day/bad day · power · fertility · exploited · pays your bills. · If you want to change your life… not in here.",
+          },
+          context: {
+            tone: "Theme · ideology vs lived experience",
+            meanings: [
+              "Anthony (man): Hair isn't everything. = rational, dismissive comfort.",
+              "Fleabag: We wish it wasn't… but it is. = women want freedom from beauty labour; reality still punishes you.",
+              "Good day / bad day · symbol of power · fertility = hair tied to status, age, gender norms, who's 'professional'.",
+              "Some people are exploited for it and it pays your fucking bills = race, class, influencers, sex work, any job where image is income.",
+              "No it isn't (your inner voice / audience): do you believe hair is everything, or hate that society makes it feel true?",
+              "If you want to change your life, change your life. It's not going to happen in here. = salon fixes surface; crisis (Claire, miscarriage) needs action elsewhere.",
+            ],
+          },
+          speak: {
+            mission:
+              "Pairs · pick 2 questions · ideology (it shouldn't matter) vs your real life (it did matter).",
+            starters: [
+              "I wish it wasn't, but…",
+              "Hair isn't everything, except when…",
+              "It pays the bills when…",
+              "If you want to change your life…",
+            ],
+            questions: [
+              {
+                kind: "personal",
+                q: "Anthony says \"Hair isn't everything.\" Fleabag says we wish that were true so we could think about something else, but it isn't. In your life, what have you been told \"shouldn't matter\" (looks, weight, age, clothes, accent) even though it clearly affected a job, a date, a meeting, or your mood?",
+              },
+              {
+                kind: "personal",
+                q: "When has your hair, body, or face honestly been \"the difference between a good day and a bad day\"? Was that pressure mostly from you, from other people, or from work/social media?",
+              },
+              {
+                kind: "personal",
+                q: "Fleabag links hair to power, fertility, exploitation, and paying the bills. Has your appearance ever been part of how you earn money or avoid losing opportunities (photos, dress code, \"looking young\", hiding grey, covering tattoos, etc.)? One concrete story.",
+              },
+              {
+                kind: "personal",
+                q: "Do you mostly live in team \"Hair isn't everything\" or team \"Hair is everything\" on a bad week? When did those two voices fight inside you after a haircut, a comment, or a mirror moment?",
+              },
+              {
+                kind: "personal",
+                q: "She ends with \"If you want to change your life, change your life. It's not going to happen in here.\" What is something you once tried to fix with a haircut, shopping, or a makeover when the real problem was elsewhere?",
+              },
+            ],
+          },
+        },
+        {
+          id: "klare",
+          label: "Claire",
+          teacher:
+            "S2E5 · beat 5 · Klare collision · fake hair praise · bassoon vs fun · such a day with it.",
+          blocks: ["watch", "phrases", "context", "speak"],
+          phrases: [
+            "Hey, I don't want to get in the way of your family day.",
+            "Honestly, I've had such a day with it.",
+          ],
+          watch: {
+            videoUrl: "media/s02e05-06/05-klare.mp4",
+            note:
+              "Klare · I love your hair · penguins invite · bassoon · No biggie · Well, that was exhausting.",
+          },
+          context: {
+            tone: "Being seen on a bad day · performance vs truth",
+            meanings: [
+              "Claire is in crisis; an old contact sees 'Klare' + 'edgy' hair. Fleabag performs hype; Claire performs thanks.",
+              "Honestly, I've had such a day with it = the truth leaks out after polite small talk.",
+              "Fleabag skips the invite, carries the bassoon: sister duty over her own fun; 'get in the way of her family days' is dark family humour.",
+              "Links beat 3–4: hair still isn't 'nothing' when someone you care about might see you.",
+              "Contrast: people you're scared to meet vs people who seem to accept you 'any version' — trust, fantasy, or real safety?",
+            ],
+          },
+          speak: {
+            mission: "Pairs · pick 2–3 · who you hide from vs who you trust to see you.",
+            starters: [
+              "I've had such a day with it when…",
+              "I didn't want them to see me because…",
+              "No biggie, but actually…",
+            ],
+            questions: [
+              {
+                kind: "personal",
+                q: "On a bad day (hair, skin, crying, no sleep, wrong outfit), how scared are you that someone you fancy, an ex, a colleague, or someone you want to impress will see you? Have you hidden, cancelled, or walked another route to avoid being seen?",
+              },
+              {
+                kind: "personal",
+                q: "Is there someone who makes you feel accepted as you are, almost always \"beautiful\" in their eyes (partner, friend, parent, crush)? How does that change your behaviour on bad days compared with people you want to impress? Have you ever tested it on purpose, or not believed them?",
+              },
+              {
+                kind: "personal",
+                q: "When has someone greeted you with \"I love your hair\" or \"you look great\" on a day you felt horrendous? Did you play along, correct them, or leave thinking Honestly, I've had such a day with it?",
+              },
+              {
+                kind: "personal",
+                q: "Have you ever been misread as a cooler or happier version of yourself (new name, new style) while you were actually falling apart inside? What did you need from that person instead of compliments?",
+              },
+              {
+                kind: "personal",
+                q: "When did you say \"No biggie\" or \"it's fine\" while doing a big favour (family, work, a friend) and secretly resenting it or feeling exhausted after, like Well, that was exhausting?",
+              },
+              {
+                kind: "personal",
+                q: "Tell about a time you turned down something fun or freeing because family duty came first (a kid, a step-child, a parent, a wedding chore). Do you still think it was the right choice?",
+              },
+            ],
+          },
+        },
+        {
+          id: "miscarriage",
+          label: "Miscarriage",
+          teacher:
+            "S2E5–6 · beat 6 · loss, relief, lies at the wedding · optional share / hypothetical OK · tutor sensitive.",
+          blocks: ["watch", "phrases", "context", "speak"],
+          phrases: [
+            "I just felt … relief. / I didn't want my husband's baby.",
+            "Like a goldfish out of the bowl sort of thing.",
+          ],
+          watch: {
+            videoUrl: "media/s02e05-06/06-miscarriage.mp4",
+            note:
+              "Hospital · cathartic · relief · sister cover · wedding speech · goldfish line · showing off about your miscarriage.",
+          },
+          context: {
+            tone: "Taboo feelings · wrong comfort · family performance",
+            meanings: [
+              "Claire: relief + didn't want husband's baby + Isn't that awful? = grief and guilt can coexist.",
+              "I'm sorry you lost it = polite script; can miss the other person's real feeling.",
+              "Fleabag 'shows off' miscarriage at wedding to protect Claire / chaos: public grief as shield.",
+              "Goldfish out of the bowl = dark humour: body said no; not everyone mourns the same story.",
+            ],
+          },
+          speak: {
+            mission:
+              "Pairs · pick 2 · share only what is safe · or speak about a friend / fiction.",
+            starters: [
+              "I'm sorry you lost it sounds wrong when…",
+              "Relief without saying relief…",
+              "In public I said… in private I felt…",
+            ],
+            questions: [
+              {
+                kind: "personal",
+                q: "Have you (or someone close to you) ever felt something 'forbidden' around a loss or a ending: relief, numbness, even freedom, alongside sadness or guilt? If you prefer, talk about a friend or a character instead of yourself.",
+              },
+              {
+                kind: "personal",
+                q: "What is the worst or most empty thing someone said when they were trying to comfort you (or what you said because you did not know what else to say)? Did you want honesty, silence, practical help, or something else?",
+              },
+              {
+                kind: "personal",
+                q: "When has pain become public too fast (family chat, party, wedding, work)? How did it feel to perform grief, humour, or 'I'm fine' for an audience?",
+              },
+              {
+                kind: "personal",
+                q: "Have you ever lied or exaggerated for someone you love at a family event (cover a secret, change the story, take the blame)? What did loyalty cost you that day?",
+              },
+              {
+                kind: "personal",
+                q: "Fleabag uses dark images (goldfish out of the bowl). When life is too much, do you use humour to survive, or does humour feel disrespectful? One example from your culture or your life.",
+              },
+            ],
+          },
+        },
+        {
+          id: "fuck-you",
+          label: "Fuck you",
+          teacher:
+            "S2E6 · beat 7 · Martin · wedding · when to walk away vs stay and fight.",
+          blocks: ["watch", "phrases", "context", "speak"],
+          phrases: [
+            "I want you to leave me. / Absolutely not! I'm staying right here.",
+            "I am not a bad guy! I just have a bad personality.",
+          ],
+          watch: {
+            videoUrl: "media/s02e05-06/07-fuck-you.mp4",
+            note:
+              "Drunk Martin · speech · tried it on · bad personality · won't leave · Please, leave me.",
+          },
+          context: {
+            tone: "Boundaries · public fight · stay vs go",
+            meanings: [
+              "She says fuck off; he won't leave: refusing a clear exit is control.",
+              "She stays to wreck his speech: punishment for Claire, not diplomacy.",
+              "I'm not a bad guy, just a bad personality: minimising harm as fate, not choice.",
+              "I won't leave until you're begging: leaving is women's work in his script; her Please, leave me flips it.",
+              "Critics often read Martin as unredeemed: Irish Times finale pairs Claire finally asking him to go.",
+              "When to walk away: when the other person needs you to lose so they can feel loved.",
+            ],
+          },
+          speak: {
+            mission: "Pairs · pick 2–3 · when you left, when you should have.",
+            starters: [
+              "I should have left when…",
+              "I stayed because…",
+              "I won't leave until… was said when…",
+            ],
+            questions: [
+              {
+                kind: "episode",
+                q: "Fleabag could walk away but stays to destroy Martin's speech at a wedding. When is staying to fight brave, and when is it self-harm or cruelty to someone else's day?",
+              },
+              {
+                kind: "personal",
+                q: "Have you ever said clearly \"leave me\" or \"go away\" and the other person refused to move? At what point did you realise staying in the room was dangerous, not dramatic?",
+              },
+              {
+                kind: "personal",
+                q: "When have you stayed in a fight (party, family dinner, work) past the moment you should have left? What were you trying to win: truth, dignity, revenge, or someone else's rescue?",
+              },
+              {
+                kind: "personal",
+                q: "Martin lists chores as proof he's a good husband. When has someone defended bad behaviour with \"I do a lot for you\"? Did that ever make you stay longer than you should?",
+              },
+              {
+                kind: "personal",
+                q: "Tell about a time you humiliated someone in public, or were humiliated, and only later asked: should one of us have left ten minutes earlier?",
+              },
+            ],
+          },
+        },
+        {
+          id: "dad",
+          label: "Dad",
+          teacher: "S2E6 · beat 8 · dressing room with Dad (E06 ~14:11).",
+          blocks: ["watch", "phrases"],
+          phrases: ["Do you want to make a run for it?"],
+          watch: {
+            videoUrl: "media/s02e05-06/08-dad.mp4",
+            note: "Make a run for it — smuggle out in mum's dress (same scene as cup of tea / like you).",
+          },
+        },
+        {
+          id: "priest-love",
+          label: "Priest · love",
+          teacher:
+            "S2E6 · beat 9 · bus stop · God / love · fourth wall themes · pick 2–3 deep questions.",
+          blocks: ["watch", "phrases", "context", "speak"],
+          phrases: [
+            "Is it God, isn't it?",
+            "No, let's just leave that out there just for a second on its own.",
+          ],
+          watch: {
+            videoUrl: "media/s02e05-06/09-priest-love.mp4",
+            note:
+              "After wedding · bus · It's God · worst thing I love you · leave it out there (clip may include small talk before).",
+          },
+          context: {
+            tone: "Forbidden love · confession · audience as witness",
+            meanings: [
+              "Therapist (S2): do you want to fuck the priest or fuck God? Fleabag flips: Is it God, or is it me?",
+              "Priest notices when she 'leaves' to camera: intimacy vs performing your pain to a witness.",
+              "She stops him answering: let I love you sit in the air. Not every love gets a plot resolution.",
+              "Critics (Irish Times, Vogue): bus-stop minutes as the real finale; romance dissolves, honesty stays.",
+            ],
+          },
+          speak: {
+            mission:
+              "Pairs · 2–3 questions · episode ideas welcome, then personal.",
+            starters: [
+              "Is it God or is it me when…",
+              "I wanted what I couldn't have when…",
+              "I left it out there without an answer when…",
+            ],
+            questions: [
+              {
+                kind: "episode",
+                q: "Is it God, or is it me? When you fall for someone 'impossible' (taken, far away, wrong timing, faith, work ethics), do you sometimes confuse desire with transcendence, punishment, or self-sabotage?",
+              },
+              {
+                kind: "episode",
+                q: "The Priest catches her 'going somewhere' when she talks to us. Who is your real audience when you suffer: a friend, the internet, a diary, God, an ex? What changes when someone you love notices you performing pain?",
+              },
+              {
+                kind: "personal",
+                q: "Have you ever said \"I love you\" and asked the other person not to reply yet, or walked away before they could fix it? What were you protecting: them, yourself, or the truth of the feeling?",
+              },
+              {
+                kind: "personal",
+                q: "When has wanting what you cannot have felt more addictive than actually being with someone available? How did it end (or how are you managing it now)?",
+              },
+              {
+                kind: "personal",
+                q: "HuffPost / critics: their love works because sex was not the point first. Have you had a connection that was almost entirely talk, honesty, and forbidden rules? What did that do to you compared with 'easy' relationships?",
+              },
+            ],
+          },
+        },
+        {
+          id: "i-love-you-too",
+          label: "I love you too",
+          teacher:
+            "S2E6 · beat 10 · It'll pass · I love you too · church ban · series ending · deep close.",
+          blocks: ["watch", "phrases", "context", "speak"],
+          phrases: [
+            "It'll pass.",
+            "I love you, too.",
+          ],
+          watch: {
+            videoUrl: "media/s02e05-06/10-i-love-you-too.mp4",
+            note:
+              "It'll pass · never allowed in my church again · I love you too · walk · (finale may continue in music).",
+          },
+          context: {
+            tone: "Anti rom-com ending · reciprocation without future",
+            meanings: [
+              "It'll pass: for her love, his temptation, or shame (debated). Comfort that hurts.",
+              "Andrew Scott insisted on I love you too (Metro): one sentence of reciprocation, then separation.",
+              "You're never ever allowed in my church again: boundary + joke; no neat reunion.",
+              "Vogue / Conversation: ending alone is hope; not 'fixed by the right man'. Fourth wall: she stops needing the viewer as confessor.",
+            ],
+          },
+          speak: {
+            mission: "Plenary or pairs · 2 questions minimum · honest endings.",
+            starters: [
+              "It'll pass felt kind when…",
+              "It'll pass felt cruel when…",
+              "I loved someone I couldn't keep when…",
+            ],
+            questions: [
+              {
+                kind: "episode",
+                q: "When the Priest says \"It'll pass,\" is he comforting her, himself, or the institution? Would you rather hear that, or a false promise to leave together?",
+              },
+              {
+                kind: "episode",
+                q: "Reddit splits on \"I love you too\": romantic reciprocation vs pastoral love. Does it change the ending for you? Must love be shown by staying, or can leaving also be love?",
+              },
+              {
+                kind: "personal",
+                q: "Tell about a love that ended correctly but painfully: right person, wrong season, vows, country, family. Did time prove \"it'll pass,\" or did it stay with you in a different form?",
+              },
+              {
+                kind: "personal",
+                q: "British Vogue: Fleabag must not be 'saved' by a man to earn a happy ending. When has popular culture lied to you about love fixing loneliness? What actually helped instead?",
+              },
+              {
+                kind: "personal",
+                q: "Dad says she loves better than the rest, so it hurts more. Are you that person in your family or friend group? Is deep feeling a strength, a burden, or both for you?",
+              },
+              {
+                kind: "personal",
+                q: "If your story ended here, alone, after mutual \"I love you\" but no future: would you call it failure, freedom, or unfinished? What would you do the next morning?",
+              },
+            ],
+          },
+        },
+      ],
       finale: {
         prompt:
-          "Someone close calls you in a crisis — what do you do first? Keep irony optional. Use at least 5 tape phrases.",
+          "Season 2 close — Claire’s crisis into wedding day. Improv + tape phrases (fill beats first).",
       },
       homework: {
-        note: "Shadow 3–5 lines · 3 takes.",
-      },
-    },
-    {
-      id: "s02e06",
-      season: 2,
-      num: 6,
-      title: "Episode 6 · The wedding",
-      icon: "✨",
-      stub: true,
-      tagline: "Wedding day · endings · what she’s looking for",
-      synopsis:
-        "As the wedding day arrives, will Fleabag find the ending she’s looking for?",
-      beats: defaultBeats(8),
-      finale: {
-        prompt:
-          "Season close: tell the ending you needed — not the neat one, the honest one. Drop or keep the fourth wall. Tape phrases welcome.",
-      },
-      homework: {
-        note: "Shadow 3–5 lines · celebrate finishing Series 2.",
+        note: "Shadow 3–5 lines · 3 takes · all 10 clips play in order (audio).",
       },
     },
   ];

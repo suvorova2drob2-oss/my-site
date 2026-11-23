@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 &middot; Speaking Part 3 &mdash; Long turn (CPE)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../css/cpe-listening-p3-mc-shell.css" />
+  <link rel="stylesheet" href="../../../css/cpe-speaking-long-turn-shell.css" />
+  <style>
+    body.cpe-sp-lt-page {
+      font-family: Manrope, "Segoe UI", sans-serif;
+      padding: 18px;
+      padding-bottom: max(72px, calc(18px + env(safe-area-inset-bottom, 0px)));
+    }
+    @media (min-width: 960px) {
+      body.cpe-sp-lt-page { padding-bottom: 18px; }
+    }
+    .cpe-sp-lt-panel { width: min(1180px, 100%); margin: 0 auto; }
+    .cpe-sp-speak-kicker {
+      font-size: 0.88rem;
+      color: var(--cpe-l3-muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body class="cpe-l3-body cpe-sp-lt-page">
+  <main class="cpe-l3-page cpe-sp-lt-panel">
+    <header class="cpe-l3-top">
+      <div>
+        <span class="cpe-l3-tag" id="page-tag">CPE Unit 1 &middot; Speaking &middot; Part 3</span>
+        <h1 id="page-title">Long turn</h1>
+      </div>
+      <a class="cpe-l3-back" id="back-link" href="../index.html?course=cpe">&larr; Speaking</a>
+    </header>
+
+    <p class="cpe-sp-lt-lead" id="page-lead"></p>
+    <p class="cpe-sp-speak-kicker" id="speak-intro"></p>
+
+    <div class="cpe-sp-lt-split">
+      <div class="cpe-sp-main" id="rounds-root" aria-live="polite"></div>
+
+      <div class="cpe-sp-rail-wrap" id="rail-wrap">
+        <aside class="cpe-sp-rail" aria-label="Signposting phrases">
+          <div class="cpe-sp-rail-head">Useful language &middot; Signposting phrases</div>
+          <p class="cpe-sp-rail-mission">
+            Tick a phrase <strong>after you say it aloud</strong>. Use at least
+            <strong>3</strong> phrases from <strong>2</strong> categories.
+          </p>
+          <div class="cpe-sp-rail-body" id="signpost-checklist"></div>
+          <div class="cpe-sp-rail-foot">
+            <p class="cpe-sp-rail-prog" id="rail-prog">Used: <strong>0/3</strong> phrases</p>
+            <button type="button" class="cpe-sp-rail-done" id="btnRailDone" disabled>Say more signposts first</button>
+            <p class="cpe-sp-rail-note" id="rail-save-note"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="cpe-sp-rail-backdrop" id="rail-backdrop" hidden></div>
+  <button type="button" class="cpe-sp-fab" id="fabPhrases" aria-expanded="false">
+    Signposts <span class="cpe-sp-fab-count" id="fabCount">0</span>
+  </button>
+
+  <script src="../../../js/unit1-cpe-speaking-part3-data.js"></script>
+  <script src="../../../js/cpe-speaking-long-turn-rail.js"></script>
+  <script src="../../../js/prep-hub-unit1-nests.js"></script>
+  <script src="../../../js/unit1-cpe-speaking-back.js"></script>
+  <script>
+(function () {
+  var pack = window.U1_CPE_SPEAKING_PART3;
+  if (!pack) return;
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  if (pack.tag) {
+    var tag = document.getElementById("page-tag");
+    if (tag) tag.textContent = pack.tag;
+  }
+  if (pack.title) {
+    var title = document.getElementById("page-title");
+    if (title) title.textContent = pack.title;
+  }
+  var lead = document.getElementById("page-lead");
+  if (lead && pack.leadHtml) lead.innerHTML = pack.leadHtml;
+  var intro = document.getElementById("speak-intro");
+  if (intro && pack.speakIntro) intro.textContent = pack.speakIntro;
+
+  var roundsRoot = document.getElementById("rounds-root");
+  if (roundsRoot && Array.isArray(pack.rounds)) {
+    roundsRoot.innerHTML = pack.rounds
+      .map(function (round, ri) {
+        var talk = round.studentA;
+        var listen = round.studentB;
+        var talkRole = "Student A";
+        var listenRole = "Student B";
+        if (round.num === 2) {
+          talk = round.studentB;
+          listen = round.studentA;
+          talkRole = "Student B";
+          listenRole = "Student A";
+        }
+
+        var boxClass =
+          round.num === 2 ? "cpe-sp-prompt cpe-sp-prompt--b" : "cpe-sp-prompt cpe-sp-prompt--a";
+
+        var bullets = (talk.bullets || [])
+          .map(function (b) {
+            return "<li><strong>" + esc(b) + "</strong></li>";
+          })
+          .join("");
+
+        var photoHtml = "";
+        if (ri === 0 && pack.photo && pack.photo.src) {
+          photoHtml =
+            '<figure class="cpe-sp-photo">' +
+            '<img src="' +
+            esc(pack.photo.src) +
+            '" alt="' +
+            esc(pack.photo.alt || "") +
+            '" onerror="var fig=this.closest(\'figure\');if(fig)fig.remove();" />' +
+            "</figure>";
+        }
+
+        var head =
+          round.changeRolesLabel ?
+            '<p class="cpe-sp-round-num">2 &middot; ' + esc(round.changeRolesLabel) + "</p>" :
+            '<p class="cpe-sp-round-num">1 &middot; SPEAK</p>';
+
+        return (
+          '<section class="cpe-sp-round">' +
+          head +
+          '<div class="cpe-sp-round-with-photo">' +
+          "<div>" +
+          '<div class="cpe-sp-role"><div class="cpe-sp-role-who">' +
+          esc(talkRole) +
+          "</div><p>" +
+          esc(talk.lead) +
+          "</p></div>" +
+          '<div class="' +
+          boxClass +
+          '">' +
+          '<p class="cpe-sp-prompt-q">' +
+          esc(talk.question) +
+          "</p>" +
+          (bullets ? '<ul class="cpe-sp-bullets">' + bullets + "</ul>" : "") +
+          "</div>" +
+          '<div class="cpe-sp-role cpe-sp-role--partner"><div class="cpe-sp-role-who">' +
+          esc(listenRole) +
+          "</div><p>" +
+          esc(listen.lead) +
+          "</p></div>" +
+          "</div>" +
+          photoHtml +
+          "</div></section>"
+        );
+      })
+      .join("");
+  }
+
+  var checklist = document.getElementById("signpost-checklist");
+  if (checklist && Array.isArray(pack.signpostCategories)) {
+    checklist.innerHTML = pack.signpostCategories
+      .map(function (cat) {
+        var items = (cat.phrases || [])
+          .map(function (ph) {
+            return (
+              '<label class="cpe-sp-sign-item" data-cat="' +
+              esc(cat.id) +
+              '">' +
+              '<input type="checkbox" aria-label="' +
+              esc(ph.html.replace(/<[^>]+>/g, "")) +
+              '" />' +
+              '<span class="cpe-sp-phrase">' +
+              ph.html +
+              "</span></label>"
+            );
+          })
+          .join("");
+        return (
+          '<div class="cpe-sp-sign-cat">' +
+          '<h3 class="cpe-sp-sign-cat-title">' +
+          esc(cat.title) +
+          "</h3>" +
+          items +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
+  if (window.CPE_SPEAKING_LONG_TURN_RAIL) {
+    CPE_SPEAKING_LONG_TURN_RAIL.mount({
+      mission: pack.mission,
+      onDone: function () {},
+    });
+  }
+
+  if (window.wireUnit1CpeSpeakingBack) {
+    wireUnit1CpeSpeakingBack({ folderHubDepth: 1 });
+  }
+})();
+  </script>
+</body>
+</html>

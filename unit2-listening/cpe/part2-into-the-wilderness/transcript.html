@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Track 2.1 &mdash; Audioscript (study) &middot; Into the wilderness</title>
+  <link rel="stylesheet" href="../../../css/mastering-b2-back-link.css" />
+  <link rel="stylesheet" href="../../../css/unit1-lifestyle-phrases-drawer.css" />
+  <link rel="stylesheet" href="../../../css/cpe-prep-vocab-games-responsive.css" />
+  <style>
+    :root {
+      --text: #e8f0ff;
+      --muted: #9bb0d3;
+      --primary: #56ccf2;
+      --panel: #1d2b4a;
+      --line: #324a71;
+      --hl: #f9a8d4;
+      --hl-bg: rgba(249, 168, 212, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: linear-gradient(180deg, #09122a 0%, #101d3c 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+      line-height: 1.62;
+      font-size: 0.96rem;
+    }
+    .shell { width: min(820px, 100%); margin: 0 auto; }
+    h1 { font-size: 1.2rem; margin: 12px 0 8px; line-height: 1.35; }
+    .note { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; line-height: 1.5; }
+    .note a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    .note a:hover { text-decoration: underline; }
+    .block {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .block h2 {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #7dd3fc;
+      margin: 0 0 10px;
+    }
+    .block p { margin: 0 0 12px; }
+    .block p:last-child { margin-bottom: 0; }
+    mark.u2-wild-hit {
+      background: var(--hl-bg);
+      color: #ffe4f1;
+      border-bottom: 2px solid var(--hl);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    .q-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #052018;
+      background: var(--hl);
+      border-radius: 999px;
+      padding: 1px 7px;
+      margin-right: 4px;
+      vertical-align: 1px;
+    }
+    audio { width: 100%; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <p><a class="back" href="index.html?course=cpe&amp;backLabel=Listening%20%E2%80%94%20Level%202">&larr; Back to sentence completion</a></p>
+    <h1 id="page-title">Listening Part 2 Sentence completion &mdash; Track 2.1</h1>
+    <p class="note">
+      Read-only audioscript for study. Use <a href="index.html?course=cpe">the task page</a> for exam-style practice (audio + gaps only).
+      Pink highlights = gap answers; wording follows the coursebook audioscript.
+    </p>
+
+    <div class="block">
+      <h2>Audio</h2>
+      <p id="track-note" style="font-size: 0.9rem; color: var(--muted); margin-bottom: 0;">Track 2.1</p>
+      <audio id="track-audio" controls preload="metadata"></audio>
+    </div>
+
+    <div class="block">
+      <h2 id="script-heading">Audioscript</h2>
+      <div id="script-body"></div>
+    </div>
+  </div>
+
+  <script src="../../../js/unit2-listening-part2-wilderness-data.js"></script>
+  <script src="../../../js/unit2-cpe-listening-p2-wilderness-lexis.js"></script>
+  <script src="../../../js/fce-cool-phrases-drawer.js"></script>
+  <script src="../../../js/unit2-cpe-listening-p2-wilderness-phrases-drawer.js"></script>
+  <script>
+(function () {
+  "use strict";
+  var pack = window.U2_LISTENING_PART2_WILDERNESS;
+  if (!pack) return;
+
+  var title = document.getElementById("page-title");
+  if (title && pack.audioscriptTitle) {
+    title.textContent = pack.audioscriptTitle + " \u2014 " + (pack.trackLabel || "Track 2.1");
+  }
+  var heading = document.getElementById("script-heading");
+  if (heading && pack.audioscriptTrack) heading.textContent = pack.audioscriptTrack;
+
+  var audio = document.getElementById("track-audio");
+  if (audio && pack.audioSrc) audio.src = pack.audioSrc;
+
+  var body = document.getElementById("script-body");
+  if (!body || !Array.isArray(pack.transcriptParagraphs)) return;
+
+  body.innerHTML = pack.transcriptParagraphs
+    .map(function (para) {
+      var tag = para.q
+        ? '<span class="q-tag">Q' + String(para.q) + "</span>"
+        : "";
+      return "<p>" + tag + para.html + "</p>";
+    })
+    .join("");
+})();
+  </script>
+</body>
+</html>

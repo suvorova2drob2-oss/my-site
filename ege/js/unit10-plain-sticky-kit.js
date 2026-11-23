@@ -39,22 +39,34 @@
             var sp = spec.speakerLabelGetter();
             sp = typeof sp === "string" ? sp : "";
 
-            function pushAns(ans) {
-                if (!plain) return;
-                var a = String(ans).trim();
+            function pushLexRow(row) {
+                if (!plain || !row || !row.ans) return;
+                var a = String(row.ans).trim();
                 if (!a) return;
                 var key =
                     typeof W.normalizeLexAns === "function" ? W.normalizeLexAns(a) : String(a).toLowerCase().trim();
                 if (!key || seen[key]) return;
                 seen[key] = true;
                 if (typeof W.u9FallFindAnsSpan === "function" && W.u9FallFindAnsSpan(plain, a) == null) return;
+                var ctxSent = row.contextSentence && String(row.contextSentence).trim();
                 var ft =
                     typeof W.u9FallBuildGapLine === "function"
                         ? W.u9FallBuildGapLine(plain, a, sp)
                         : plain + " " + a;
                 var ctx =
                     typeof W.u9ContextRestore === "function" ? W.u9ContextRestore(ft, a) : ft;
-                out.push({ ans: a, context: ctx });
+                if (ctxSent) ctx = ctxSent;
+                out.push({
+                    ans: a,
+                    context: ctx,
+                    stickyAnswer: row.stickyAnswer,
+                    stickyBefore: row.stickyBefore,
+                    stickyAfter: row.stickyAfter
+                });
+            }
+
+            function pushAns(ans) {
+                pushLexRow({ ans: ans });
             }
 
             var bank = typeof spec.bankGetter === "function" ? spec.bankGetter() : null;
@@ -67,10 +79,49 @@
             var rows = spec.rowsGetter() || [];
             var i;
             for (i = 0; i < rows.length; i++) {
-                var row = rows[i];
-                if (row && row.ans) pushAns(row.ans);
+                pushLexRow(rows[i]);
             }
             return out;
+        }
+
+        function deckItemFromRow(row) {
+            var phrase = String(row.ans || "").trim();
+            var displayText = (row.context && String(row.context).trim()) || phrase;
+            var gap;
+            var displayLine;
+            if (row.stickyAnswer) {
+                gap = String(row.stickyAnswer).trim();
+                if (row.stickyBefore != null || row.stickyAfter != null) {
+                    displayLine = String(row.stickyBefore || "") + "____" + String(row.stickyAfter || "");
+                    if (typeof W.u9StickyGlueGapMarker === "function") {
+                        displayLine = W.u9StickyGlueGapMarker(displayLine);
+                    }
+                } else if (typeof W.u9ArtRestGapText === "function") {
+                    displayLine = W.u9ArtRestGapText(displayText, gap);
+                } else {
+                    displayLine = displayText.replace(new RegExp("\\b" + gap + "\\b", "i"), "____");
+                }
+            } else {
+                gap = W.u9ArtRestPickGap(phrase);
+                if (!gap) gap = phrase;
+                displayLine = W.u9ArtRestGapText(displayText, gap);
+                if (displayLine.indexOf("____") < 0) {
+                    gap = phrase;
+                    displayLine = W.u9ArtRestGapText(displayText, gap);
+                }
+                if (displayLine.indexOf("____") < 0) {
+                    displayText = phrase;
+                    gap = W.u9ArtRestPickGap(phrase) || phrase;
+                    displayLine = W.u9ArtRestGapText(displayText, gap);
+                }
+            }
+            return {
+                text: displayText,
+                gap: gap,
+                displayLine: displayLine,
+                ok: false,
+                context: row.context || displayText
+            };
         }
 
         function updateDone() {
@@ -140,31 +191,7 @@
             if (!board) return;
             board.innerHTML = "";
             var src = buildSource();
-            W[deckProp] = W.u9FallShuffle(
-                src.map(function (row) {
-                    var phrase = String(row.ans || "").trim();
-                    var displayText = (row.context && String(row.context).trim()) || phrase;
-                    var gap = W.u9ArtRestPickGap(phrase);
-                    if (!gap) gap = phrase;
-                    var displayLine = W.u9ArtRestGapText(displayText, gap);
-                    if (displayLine.indexOf("____") < 0) {
-                        gap = phrase;
-                        displayLine = W.u9ArtRestGapText(displayText, gap);
-                    }
-                    if (displayLine.indexOf("____") < 0) {
-                        displayText = phrase;
-                        gap = W.u9ArtRestPickGap(phrase) || phrase;
-                        displayLine = W.u9ArtRestGapText(displayText, gap);
-                    }
-                    return {
-                        text: displayText,
-                        gap: gap,
-                        displayLine: displayLine,
-                        ok: false,
-                        context: row.context || displayText
-                    };
-                })
-            ).filter(function (x) {
+            W[deckProp] = W.u9FallShuffle(src.map(deckItemFromRow)).filter(function (x) {
                 return W.u9StickyDeckKeepGapPrompt(x.displayLine);
             });
 
@@ -174,7 +201,9 @@
                 var note = document.createElement("div");
                 note.className = "u9-sticky-note " + W.u9StickyColorClass(i);
                 note.id = prefix + "-note-" + i;
-                note.style.transform = "rotate(" + String((Math.random() * 8 - 4).toFixed(2)) + "deg)";
+                if (!spec.straightNotes) {
+                    note.style.transform = "rotate(" + String((Math.random() * 8 - 4).toFixed(2)) + "deg)";
+                }
                 var item = deck[i];
                 var gapLine = document.createElement("div");
                 gapLine.className = "u9-sticky-gap";

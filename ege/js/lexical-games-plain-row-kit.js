@@ -91,7 +91,9 @@
                 hint: String(row[hintKey] != null ? row[hintKey] : "").trim(),
                 speaker: speaker,
                 group: row.group ? String(row.group).trim() : "",
-                anchor: anchor !== phrase ? anchor : ""
+                anchor: anchor !== phrase ? anchor : "",
+                /** Script chunk for Prep vault / typed-gap (may differ from Word Bank title). */
+                matchPhrase: anchor || phrase
             });
         }
         return out;

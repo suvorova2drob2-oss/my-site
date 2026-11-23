@@ -1,6 +1,5 @@
 /**
- * Unit 1 vocabulary: track from URL path or ?course=
- * - CPE Prep: unit1-vocabulary/cpe/
+ * Unit 1 CPE folder pages — course= query + back links (do not break relative hub hrefs).
  */
 (function () {
   try {
@@ -10,7 +9,8 @@
       path.indexOf("/unit1-listening/cpe/") >= 0 ||
       path.indexOf("/unit1-reading/cpe/") >= 0 ||
       path.indexOf("/unit1-use-of-english/cpe/") >= 0 ||
-      path.indexOf("/unit1-grammar/cpe/") >= 0;
+      path.indexOf("/unit1-grammar/cpe/") >= 0 ||
+      path.indexOf("/unit1-speaking/cpe/") >= 0;
     var p = new URLSearchParams(window.location.search || "");
     var rawQ = String(p.get("course") || "").toLowerCase();
     var course = rawQ === "cpe" || inCpeFolder ? "cpe" : "cpe";
@@ -27,24 +27,54 @@
       return prefix;
     }
 
-    document.querySelectorAll("#back-link").forEach(function (back) {
-      var toLevels = p.get("prep_stay") === "1" || !!p.get("backLabel");
-      if (toLevels) {
+    function mergeQuery(href, lbl) {
+      var h = String(href || "").trim();
+      if (!h) return h;
+      var base = h.split("#")[0];
+      var hash = h.indexOf("#") >= 0 ? h.slice(h.indexOf("#")) : "";
+      var pathOnly = base.split("?")[0];
+      var qs = base.indexOf("?") >= 0 ? base.slice(base.indexOf("?") + 1) : "";
+      var params = new URLSearchParams(qs);
+      if (lbl && !params.get("backLabel")) {
+        params.set("backLabel", lbl);
+      }
+      var q = params.toString();
+      return pathOnly + (q ? "?" + q : "") + hash;
+    }
+
+    document.querySelectorAll("#back-link, .cpe-level-folder-back").forEach(function (back) {
+      var lbl = p.get("backLabel");
+
+      /* Exercise → parent folder (unit1-…/cpe/index.html) — keep relative URL */
+      if (back.hasAttribute("data-u1-vocab-hub-depth")) {
+        var raw = back.getAttribute("href");
+        if (raw) back.href = withCourseQuery(mergeQuery(raw, lbl));
+        return;
+      }
+
+      /* Folder hub → Level 1 menu in Levels hub (no prep_open_folder bounce) */
+      if (
+        back.getAttribute("data-u1-back-target") === "level" ||
+        back.classList.contains("cpe-level-folder-back")
+      ) {
         var levelsDepth = parseInt(back.getAttribute("data-u1-levels-depth"), 10);
-        if (isNaN(levelsDepth)) levelsDepth = 3;
-        var folderId = back.getAttribute("data-u1-prep-folder") || "prep_legacy_u1_vocab";
+        if (isNaN(levelsDepth)) levelsDepth = 2;
         back.href =
-          relPrefix(levelsDepth) +
-          "index.html?prep_stay=1&screen=unit1&prep_open_folder=" +
-          encodeURIComponent(folderId);
-        var lbl = p.get("backLabel");
+          relPrefix(levelsDepth) + "index.html?prep_stay=1&screen=unit1";
         if (lbl) back.textContent = "\u2190 " + lbl;
         return;
       }
 
-      var hubDepth = parseInt(back.getAttribute("data-u1-vocab-hub-depth"), 10);
-      if (isNaN(hubDepth)) hubDepth = 1;
-      back.href = withCourseQuery(relPrefix(hubDepth) + "index.html");
+      if (p.get("prep_stay") === "1") {
+        var levelsDepth2 = parseInt(back.getAttribute("data-u1-levels-depth"), 10);
+        if (isNaN(levelsDepth2)) levelsDepth2 = 3;
+        var folderId = back.getAttribute("data-u1-prep-folder") || "prep_legacy_u1_vocab";
+        back.href =
+          relPrefix(levelsDepth2) +
+          "index.html?prep_stay=1&screen=unit1&prep_open_folder=" +
+          encodeURIComponent(folderId);
+        if (lbl) back.textContent = "\u2190 " + lbl;
+      }
     });
 
     document.querySelectorAll("a.u1-cpe-sibling").forEach(function (a) {

@@ -321,6 +321,9 @@ function cpeWbEnsureThemeBuilt(theme) {
         case 'u12_listening_disabled_access':
             rows = typeof cpeWbBuildU12ListeningItems === 'function' ? cpeWbBuildU12ListeningItems() : [];
             break;
+        case 'u1_listening_p1':
+            rows = typeof cpeWbBuildU1ListeningP1Items === 'function' ? cpeWbBuildU1ListeningP1Items() : [];
+            break;
         default:
             rows = [];
     }

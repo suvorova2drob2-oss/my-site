@@ -7,7 +7,7 @@
   var PART1_TASK = {
     id: "u1_listen_p1_set1",
     title: "Part 1 · Multiple choice — three extracts",
-    subtitle: "Questions 1–6 · clothing, jobs, oral history · audio pending",
+    subtitle: "Questions 1–6 · clothing, jobs, oral history · Track 1.1",
     kind: "prep-link",
     href:
       "unit1-listening/cpe/part1/index.html?course=cpe&backLabel=" +

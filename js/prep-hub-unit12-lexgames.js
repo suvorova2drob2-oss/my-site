@@ -316,6 +316,7 @@
         }
         W.u12LexGamesActive = true;
         u10LexGamesActive = false;
+        if (typeof u1LexGamesActive !== "undefined") u1LexGamesActive = false;
         W.u12LexGamesApplyPoolFilter();
         prepCourseHub.stickyLazyModes = prepCourseHub.stickyLazyModes || {};
         showScreen("screen-unit9-lex-sticky");
@@ -333,7 +334,9 @@
     W.prepOpenUnit12PrepEscapeRoomCore = function () {
         W.u12LexGamesActive = true;
         u10LexGamesActive = false;
+        if (typeof u1LexGamesActive !== "undefined") u1LexGamesActive = false;
         prepEscapeReturnToUnit10LexGames = false;
+        prepEscapeReturnToUnit1LexGames = false;
         prepEscapeReturnToUnit12LexGames = true;
         prepEscapeInitialPack = W.u12LexGamesPackToVaultPack(W.u12LexGamesPack);
         openUnit9PrepEscapeRoom();
