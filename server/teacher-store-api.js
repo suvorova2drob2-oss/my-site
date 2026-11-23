@@ -873,7 +873,19 @@ function createTeacherStoreRouter(options) {
       const key = wordKey(w);
       if (!key || seen[key]) return;
       seen[key] = true;
-      out.push({ w: w, t: cleanText(raw.t, 160), img: cleanUrl(raw.img), ex: cleanText(raw.ex, 400) });
+      const item = { w: w, t: cleanText(raw.t, 160), img: cleanUrl(raw.img), ex: cleanText(raw.ex, 400) };
+      /* запись, прикреплённая учителем к слову: ссылка + (для куска общего трека) секунды начала и конца */
+      const snd = cleanUrl(raw.snd);
+      if (snd) {
+        item.snd = snd;
+        const s0 = Number(raw.s0);
+        const e0 = Number(raw.e0);
+        if (isFinite(s0) && isFinite(e0) && s0 >= 0 && e0 > s0 && e0 < 36000) {
+          item.s0 = Math.round(s0 * 100) / 100;
+          item.e0 = Math.round(e0 * 100) / 100;
+        }
+      }
+      out.push(item);
     });
     return out;
   }
@@ -891,11 +903,12 @@ function createTeacherStoreRouter(options) {
       s.words.forEach(function (w) {
         const k = wordKey(w.w);
         const cur = idx[k];
-        if (!cur) idx[k] = { w: w.w, t: w.t, img: w.img, ex: w.ex };
+        if (!cur) idx[k] = { w: w.w, t: w.t, img: w.img, ex: w.ex, snd: w.snd, s0: w.s0, e0: w.e0 };
         else {
           if (!cur.t && w.t) cur.t = w.t;
           if (!cur.img && w.img) cur.img = w.img;
           if (!cur.ex && w.ex) cur.ex = w.ex;
+          if (!cur.snd && w.snd) { cur.snd = w.snd; cur.s0 = w.s0; cur.e0 = w.e0; }
         }
       });
     });
@@ -990,7 +1003,7 @@ function createTeacherStoreRouter(options) {
       const v = vocab[k];
       if (!v) return;
       if (v.m >= 1) known += 1;
-      if (v.due <= now) due.push({ w: d.w, t: d.t, img: d.img, ex: d.ex, due: v.due });
+      if (v.due <= now) due.push({ w: d.w, t: d.t, img: d.img, ex: d.ex, snd: d.snd, s0: d.s0, e0: d.e0, due: v.due });
       if (v.bad && v.m < 2) weak.push({ w: d.w, score: v.bad - v.ok });
     });
     due.sort(function (a, b) { return a.due - b.due; });
@@ -1002,7 +1015,7 @@ function createTeacherStoreRouter(options) {
       total: Object.keys(index).length,
       fresh: Object.keys(index).filter(function (k) { return !vocab[k]; }).length,
       due: due.length,
-      dueList: due.slice(0, 30).map(function (v) { return { w: v.w, t: v.t || "", img: v.img || "", ex: v.ex || "" }; }),
+      dueList: due.slice(0, 30).map(function (v) { return { w: v.w, t: v.t || "", img: v.img || "", ex: v.ex || "", snd: v.snd || "", s0: v.s0 || 0, e0: v.e0 || 0 }; }),
       weak: weak.slice(0, 8).map(function (v) { return v.w; }),
       target: target,
       coverage: Math.min(100, Math.round((known / target) * 100))
@@ -1044,7 +1057,7 @@ function createTeacherStoreRouter(options) {
   const POINTS_AUDIO_FULL = 10;
   const POINTS_DICT_PASS = 5;
   const POINTS_HOMEWORK = 5;
-  const PASS_MODES = ["flipcards", "quiz", "typein", "dictation", "trainer", "express", "blitz", "memes"];
+  const PASS_MODES = ["flipcards", "quiz", "typein", "dictation", "trainer", "express", "blitz", "memes", "sticky"];
   const PASS_DAYS_KEPT = 120;
   /** Correct answers ever (progress.correctTotal; old progress → what is still in acc). */
   function correctAnswersTotal(progress) {
@@ -1371,6 +1384,8 @@ function createTeacherStoreRouter(options) {
               title: String(it.title || "Задание"),
               text: String(it.text || "").slice(0, 600),
               href: String(it.href || ""),
+              /* название блока домашки, которое задал учитель (Practise / Trainers / ...) */
+              category: String(it.category == null ? "" : it.category).replace(/\s+/g, " ").trim().slice(0, 40),
               cover: String(it.cover || "").slice(0, 200),
               heistTpl: String(it.heistTpl || "").slice(0, 48),
               heistLv: String(it.heistLv || "").slice(0, 40),
@@ -1412,7 +1427,7 @@ function createTeacherStoreRouter(options) {
           words: set.words.map(function (w) {
             const v = vocab[wordKey(w.w)];
             return {
-              w: w.w, t: w.t, img: w.img, ex: w.ex,
+              w: w.w, t: w.t, img: w.img, ex: w.ex, snd: w.snd || "", s0: w.s0 || 0, e0: w.e0 || 0,
               m: v ? v.m : -1,
               due: v ? v.due <= now : false,
               next: v ? v.due : 0
