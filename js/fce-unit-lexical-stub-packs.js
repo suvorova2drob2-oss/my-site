@@ -254,6 +254,57 @@
     });
 
     /* Unit 1: Lifestyle + Clothes + Get + Run — real packs when wired. */
+    if (unit === 5) {
+      (function () {
+        var blocks = [];
+        var dropLines = [];
+        var seenDrop = Object.create(null);
+        function pushPack(api) {
+          if (!api || !api.pack || !api.pack.lines || !api.pack.lines.length) return;
+          blocks.push({
+            name: api.pack.label || api.label || "Reading",
+            lines: api.pack.lines
+          });
+          (api.pack.lines || []).forEach(function (line) {
+            var c = String(line.contextSentence || "").trim();
+            if (c && !seenDrop[c]) {
+              seenDrop[c] = true;
+              dropLines.push(c);
+            }
+          });
+        }
+        pushPack(W.FCE_U5_PART_TIME_JOBS_LEXIS);
+        pushPack(W.FCE_U5_SCHOOL_RULES_LEXIS);
+        if (blocks.length) {
+          themes[0] = {
+            id: "u5-reading-p7",
+            label: "Reading · Part 7 (WB)",
+            short: "Reading",
+            blurb:
+              " Cool phrases from Part-time jobs and School rules. Word Bank + trainers.",
+            blocks: W.FCE_UNIT_LEX_STUBS
+              ? W.FCE_UNIT_LEX_STUBS.packBlocks(blocks)
+              : blocks.map(function (b) {
+                  return { name: b.name, items: b.lines };
+                }),
+            dropLines: dropLines
+          };
+        }
+      })();
+      if (
+        W.FCE_U5_WB_TRACK5_LEXIS &&
+        typeof W.FCE_U5_WB_TRACK5_LEXIS.wbTrack5Theme === "function"
+      ) {
+        themes[1] = W.FCE_U5_WB_TRACK5_LEXIS.wbTrack5Theme();
+      }
+      if (
+        W.FCE_U5_SB52_LEXIS &&
+        typeof W.FCE_U5_SB52_LEXIS.sb52Theme === "function"
+      ) {
+        themes[2] = W.FCE_U5_SB52_LEXIS.sb52Theme();
+      }
+    }
+
     if (unit === 7) {
       if (
         W.FCE_U7_BLACK_FRIDAY_LEXIS &&
