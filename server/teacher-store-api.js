@@ -1730,10 +1730,12 @@ function createTeacherStoreRouter(options) {
     const p = loadProgress(found.teacher.id, found.student.id);
     const lvKey = String(level);
     const now = Date.now();
+    /* +per once for a level per day: same level again the same day pays 0, tomorrow pays again */
+    const day = studentDay(body.day);
     let added = per;
     let heistKey;
     if (ID_RE.test(aid) && ID_RE.test(iid)) {
-      heistKey = aid + ":" + iid + ":lv" + lvKey + ":" + now;
+      heistKey = aid + ":" + iid + ":lv" + lvKey + ":" + day;
       const bucket = p.heistLv[aid] && typeof p.heistLv[aid] === "object" ? p.heistLv[aid] : {};
       const item = bucket[iid] && typeof bucket[iid] === "object" ? bucket[iid] : {};
       item[lvKey] = (Math.floor(Number(item[lvKey]) || 0) + 1);
@@ -1749,10 +1751,11 @@ function createTeacherStoreRouter(options) {
         p.hwDone[aid] = row;
       }
     } else {
-      heistKey = "tpl:" + tpl + ":lv" + lvKey + ":" + now;
+      heistKey = "tpl:" + tpl + ":lv" + lvKey + ":" + day;
     }
-    p.heistLevelPts[heistKey] = per;
-    if (ID_RE.test(aid) && ID_RE.test(iid)) {
+    if (p.heistLevelPts[heistKey]) added = 0;
+    else p.heistLevelPts[heistKey] = per;
+    if (added && ID_RE.test(aid) && ID_RE.test(iid)) {
       const sumKey = aid + ":" + iid;
       p.hwItemPoints[sumKey] = Math.min(9999, Math.max(0, Math.floor(Number(p.hwItemPoints[sumKey]) || 0) + added));
     }
@@ -1775,6 +1778,46 @@ function createTeacherStoreRouter(options) {
       ok: true, added: added, levelsDone: levelsDone, totalLevels: totalLevels,
       allDone: allDone, hwDone: p.hwDone, heistStars: p.heistStars[tpl]
     });
+  });
+
+  /** Grammar / Vocabulary bank game · +N (max 10) per finished round, once per round per day. */
+  router.post("/student/round-pass", smallJson, function (req, res) {
+    const found = sessionStudent(req);
+    if (!found) {
+      res.status(401).json({ ok: false, error: "login required" });
+      return;
+    }
+    const body = req.body || {};
+    const aid = String(body.assignmentId || "");
+    const iid = String(body.itemId || "");
+    if (!ID_RE.test(aid) || !ID_RE.test(iid)) {
+      res.status(400).json({ ok: false, error: "bad id" });
+      return;
+    }
+    const round = Math.max(0, Math.min(19, Math.floor(Number(body.round) || 0)));
+    const per = Math.max(1, Math.min(10, Math.floor(Number(body.points) || 10)));
+    const day = studentDay(body.day);
+    const p = loadProgress(found.teacher.id, found.student.id);
+    const key = aid + ":" + iid + ":lv" + round + ":" + day;
+    let added = 0;
+    if (!p.heistLevelPts[key]) {
+      p.heistLevelPts[key] = per;
+      added = per;
+      const sumKey = aid + ":" + iid;
+      p.hwItemPoints[sumKey] = Math.min(9999, Math.max(0, Math.floor(Number(p.hwItemPoints[sumKey]) || 0) + per));
+    }
+    if (p.days.indexOf(day) < 0) {
+      p.days.push(day);
+      p.days.sort();
+      p.days = p.days.slice(-400);
+    }
+    const keys = Object.keys(p.heistLevelPts);
+    if (keys.length > 800) {
+      keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; });
+    }
+    p.lastSeen = Date.now();
+    saveProgress(found.teacher.id, found.student.id, p);
+    res.json({ ok: true, added: added, repeat: !added });
   });
 
   /** Drill Train homework · +N points per clean level (repeat passes count again). */
