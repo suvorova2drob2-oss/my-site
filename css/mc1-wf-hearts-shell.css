@@ -1,0 +1,244 @@
+/* Mastering C1 — word formation hearts trainer (shell shared with FCE U2 pattern) */
+.mc1-wf-hearts-page {
+  --bg: #141c24;
+  --bg-card: #1a2430;
+  --bg-inner: #222d3a;
+  --line: #3a4a5c;
+  --text: #f0f4f7;
+  --text-dim: #9eb0c0;
+  --pink: #e87a95;
+  --pink-glow: rgba(232, 122, 149, 0.12);
+  --cyan: #5ec8c0;
+  --heart-off: #4a5568;
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Manrope, "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 50% -20%, #243848 0%, var(--bg) 55%);
+  color: var(--text);
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.mc1-wf-hearts-page * { box-sizing: border-box; }
+.mc1-wf-hearts-page .page-top {
+  width: min(560px, 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mc1-wf-hearts-page .page-top h1 { font-size: 1.08rem; line-height: 1.35; margin: 0; }
+.mc1-wf-hearts-page .page-top .tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8fc9c0;
+  margin-bottom: 4px;
+}
+.mc1-wf-hearts-page .book-instr {
+  width: min(560px, 100%);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(143, 201, 192, 0.28);
+  background: rgba(18, 30, 40, 0.65);
+}
+.mc1-wf-hearts-page .wrap { width: min(560px, 100%); }
+.mc1-wf-hearts-page .shell {
+  width: 100%;
+  background: linear-gradient(165deg, #24303c 0%, var(--bg-card) 45%, #182028 100%);
+  border: 1px solid #3d4d5c;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2), 0 20px 48px rgba(0, 0, 0, 0.4);
+}
+.mc1-wf-hearts-page .bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.mc1-wf-hearts-page .home {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-inner);
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.mc1-wf-hearts-page .home:hover { color: var(--cyan); border-color: #5a7080; }
+.mc1-wf-hearts-page .home svg { width: 20px; height: 20px; }
+.mc1-wf-hearts-page .hearts {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+.mc1-wf-hearts-page .heart { width: 28px; height: 26px; transition: opacity 0.2s, transform 0.2s; }
+.mc1-wf-hearts-page .heart.on {
+  filter: drop-shadow(0 2px 1px rgba(180, 40, 80, 0.85)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+.mc1-wf-hearts-page .heart.off { opacity: 0.38; transform: scale(0.88); }
+.mc1-wf-hearts-page .heart.off path { fill: var(--heart-off); }
+.mc1-wf-hearts-page .heart.on path { fill: url(#heartGrad); }
+.mc1-wf-hearts-page .counter {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-dim);
+  min-width: 4.5ch;
+  text-align: right;
+}
+.mc1-wf-hearts-page .stage { text-align: center; }
+.mc1-wf-hearts-page .instruction {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+.mc1-wf-hearts-page .root-wrap { display: flex; justify-content: center; margin-bottom: 8px; }
+.mc1-wf-hearts-page .root {
+  font-size: clamp(1.35rem, 4vw, 1.65rem);
+  font-weight: 800;
+  color: var(--pink);
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 2px solid var(--pink);
+  background: var(--pink-glow);
+}
+.mc1-wf-hearts-page .row-hint {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+}
+.mc1-wf-hearts-page .input-wrap input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1.05rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-inner);
+  color: var(--text);
+  outline: none;
+  text-align: center;
+  font-family: inherit;
+}
+.mc1-wf-hearts-page .input-wrap input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(94, 200, 192, 0.22);
+}
+.mc1-wf-hearts-page .input-wrap input.shake { animation: mc1-wf-shake 0.45s ease; }
+@keyframes mc1-wf-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+.mc1-wf-hearts-page .feedback { min-height: 1.4em; font-size: 0.94rem; margin: 12px 0; text-align: center; }
+.mc1-wf-hearts-page .feedback.bad { color: #ff9aab; }
+.mc1-wf-hearts-page .feedback.ok { color: #5ee4a8; }
+.mc1-wf-hearts-page .check {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0d1c22;
+  background: linear-gradient(180deg, #7fd4cc 0%, var(--cyan) 55%, #45a89e 100%);
+  cursor: pointer;
+  font-family: inherit;
+}
+.mc1-wf-hearts-page .overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 99998;
+}
+.mc1-wf-hearts-page .overlay.open { display: flex; }
+.mc1-wf-hearts-page .overlay.wrong-reveal {
+  flex-direction: column;
+  background: rgba(8, 11, 18, 0.96);
+  z-index: 99999;
+}
+.mc1-wf-hearts-page .wrong-reveal-box { width: min(520px, 100%); text-align: center; }
+.mc1-wf-hearts-page .wrong-reveal-label {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.mc1-wf-hearts-page .wrong-reveal-answer {
+  font-size: clamp(1.5rem, 7vw, 2.1rem);
+  font-weight: 800;
+  color: #4ade80;
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 2px solid rgba(74, 222, 128, 0.55);
+  background: rgba(34, 197, 94, 0.14);
+}
+.mc1-wf-hearts-page .wrong-reveal-tip {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.mc1-wf-hearts-page .wrong-reveal-next,
+.mc1-wf-hearts-page .modal button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0d1c22;
+  background: var(--cyan);
+  cursor: pointer;
+  font-family: inherit;
+}
+.mc1-wf-hearts-page .modal {
+  background: var(--bg-inner);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  max-width: 380px;
+  text-align: center;
+}
+.mc1-wf-hearts-page .modal h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.mc1-wf-hearts-page .modal p { color: var(--text-dim); margin: 0 0 16px; line-height: 1.45; }
+.mc1-wf-hearts-page a.back {
+  color: #5ec8f0;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 200, 240, 0.28);
+  background: rgba(10, 20, 38, 0.45);
+}
+.mc1-wf-hearts-page a.back:hover { background: rgba(94, 200, 240, 0.1); }

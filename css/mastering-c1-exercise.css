@@ -1,0 +1,201 @@
+/* Mastering C1 — exercise page shell (speaking interview etc.; same layout as B2, C1 palette) */
+@import url("mastering-b2-back-link.css");
+
+:root {
+  --c1-text: #e9f0f2;
+  --c1-muted: #93a8b3;
+  --c1-accent: #8fc9c0;
+  --c1-sand: #d9c9a3;
+  --c1-line: rgba(130, 170, 180, 0.22);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body.mc1-ex {
+  min-height: 100vh;
+  padding: 24px;
+  color: var(--c1-text);
+  font-family: Manrope, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(900px 480px at 8% -8%, rgba(70, 140, 160, 0.26), transparent 55%),
+    radial-gradient(700px 420px at 96% 6%, rgba(217, 201, 163, 0.07), transparent 50%),
+    linear-gradient(165deg, #12202b 0%, #0f1a22 45%, #0e1820 100%);
+}
+
+.mc1-ex .page {
+  width: min(840px, 100%);
+  margin: 0 auto;
+  border-radius: 22px;
+  border: 1px solid var(--c1-line);
+  background: linear-gradient(145deg, rgba(40, 66, 82, 0.5) 0%, rgba(18, 30, 40, 0.94) 45%, rgba(14, 24, 32, 0.97) 100%);
+  padding: clamp(18px, 2.5vw, 28px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.4);
+}
+
+.mc1-ex .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--c1-line);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.mc1-ex .tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c1-sand);
+  margin-bottom: 6px;
+}
+
+.mc1-ex .top h1 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.mc1-ex .instr {
+  color: #d3e0e4;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.mc1-ex .layout { display: grid; gap: 16px; }
+@media (min-width: 760px) {
+  .mc1-ex .layout { grid-template-columns: 1.35fr 0.9fr; align-items: start; }
+}
+
+.mc1-ex .q-stage {
+  border: 1px solid var(--c1-line);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(48, 78, 96, 0.55) 0%, rgba(18, 30, 40, 0.95) 100%);
+  padding: 22px 20px 18px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.mc1-ex .q-progress {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c1-accent);
+  margin-bottom: 14px;
+}
+
+.mc1-ex .q-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: rgba(143, 201, 192, 0.14);
+  border: 1px solid rgba(143, 201, 192, 0.35);
+  color: #c4e6e0;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+.mc1-ex .q-text {
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #f4efe4;
+  flex: 1;
+}
+
+.mc1-ex .speak-cue {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 201, 163, 0.3);
+  background: rgba(217, 201, 163, 0.08);
+  color: #e8dcc0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.mc1-ex .q-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.mc1-ex .q-nav button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.55em 1em;
+  border-radius: 10px;
+  border: 1px solid rgba(130, 170, 180, 0.35);
+  background: #1f3644;
+  color: #eef4f5;
+  cursor: pointer;
+}
+.mc1-ex .q-nav button:hover:not(:disabled) { background: #2a4757; }
+.mc1-ex .q-nav button:disabled { opacity: 0.45; cursor: not-allowed; }
+.mc1-ex .q-nav #btnNext.is-done {
+  background: linear-gradient(180deg, #3b9a80 0%, #2c7762 100%);
+  border-color: rgba(127, 209, 176, 0.45);
+}
+.mc1-ex .q-nav .q-dots { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.mc1-ex .q-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(147, 168, 179, 0.35); }
+.mc1-ex .q-dot.is-on { background: var(--c1-accent); box-shadow: 0 0 0 3px rgba(143, 201, 192, 0.2); }
+
+.mc1-ex .tips {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--c1-line);
+  background: rgba(14, 26, 34, 0.85);
+}
+.mc1-ex .tips-head {
+  background: linear-gradient(135deg, #1f4150 0%, #25505c 100%);
+  padding: 12px 16px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #dcefee;
+}
+.mc1-ex .tips-body { padding: 14px 16px 16px; background: rgba(90, 150, 165, 0.12); }
+.mc1-ex .tips-body ul { padding-left: 1.1em; display: flex; flex-direction: column; gap: 12px; }
+.mc1-ex .tips-body li { color: #dcecee; font-size: 0.9rem; line-height: 1.5; }
+.mc1-ex .tips-body li::marker { color: var(--c1-sand); }
+
+.mc1-ex .hub {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--c1-line);
+  font-size: 0.88rem;
+}
+.mc1-ex .hub a { color: var(--c1-accent); font-weight: 700; text-decoration: none; }
+.mc1-ex .hub a:hover { text-decoration: underline; }
+
+/* exercise list cards (skill hub page) */
+.mc1-ex .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.mc1-ex a.ex-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 140px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(120, 160, 175, 0.28);
+  background: linear-gradient(165deg, rgba(60, 92, 110, 0.4) 0%, #1c2c38 50%, #16232d 100%);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.mc1-ex a.ex-card:hover { transform: translateY(-3px); border-color: rgba(143, 201, 192, 0.45); }
+.mc1-ex a.ex-card h2 { font-size: 1.05rem; font-weight: 800; }
+.mc1-ex a.ex-card p { font-size: 0.86rem; color: var(--c1-muted); line-height: 1.4; flex: 1; }
+.mc1-ex a.ex-card .go { color: var(--c1-accent); font-weight: 700; font-size: 0.88rem; }

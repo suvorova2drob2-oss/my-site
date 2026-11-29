@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering C1 — Part 3 · Rewarding children</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-c1-exercise.css" />
+  <link rel="stylesheet" href="../../../../css/cpe-uoe-part3-wf-shell.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-c1-part3-wf-theme.css" />
+</head>
+<body class="mc1-ex mc1-uoe-p3">
+  <main class="page wide page--wide">
+    <header class="top">
+      <div>
+        <div class="tag">Use of English &middot; Part 3</div>
+        <h1>Word formation &mdash; Rewarding children</h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Use of English</a>
+    </header>
+
+    <p class="instr">
+      For questions <strong>1&ndash;8</strong>, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line. There is an example at the beginning <strong>(0)</strong>.
+    </p>
+
+    <div class="example">
+      <div class="lab">(0) &mdash; Example</div>
+      <p>
+        Cash rewards are a common form of <span class="done">motivation</span> used by parents with high
+        <span class="root">MOTIVATE</span>
+      </p>
+    </div>
+
+    <section class="block">
+      <div class="block-title">Rewarding children</div>
+      <p class="line">
+        Cash rewards are a common form of motivation used by parents with high
+        <span class="gap-wrap"><input type="text" class="gap" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="true" data-accept="expectations" aria-label="Gap 1 EXPECT" /> <span class="root">EXPECT</span></span>
+        to encourage their children to work hard at exam time. Some youngsters receive
+        <span class="gap-wrap"><input type="text" class="gap" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="true" data-accept="payments" aria-label="Gap 2 PAY" /> <span class="root">PAY</span></span>
+        of as much as &pound;100 for each A grade they obtain. But should such &lsquo;bribes&rsquo; be based on exam
+        <span class="gap-wrap"><input type="text" class="gap" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="true" data-accept="performance" aria-label="Gap 3 PERFORM" /> <span class="root">PERFORM</span></span>
+        or should they, as many parents and teachers feel, be offered in
+        <span class="gap-wrap"><input type="text" class="gap" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="true" data-accept="recognition" aria-label="Gap 4 RECOGNISE" /> <span class="root">RECOGNISE</span></span>
+        of a child&rsquo;s effort, regardless of results? The latter approach would solve the problem of how parents reward children with different levels of
+        <span class="gap-wrap"><input type="text" class="gap" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="true" data-accept="ability" aria-label="Gap 5 ABLE" /> <span class="root">ABLE</span></span>
+        ; imagine, for example, a family with one child who is academically gifted and another who has learning
+        <span class="gap-wrap"><input type="text" class="gap" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="true" data-accept="difficulties" aria-label="Gap 6 DIFFICULT" /> <span class="root">DIFFICULT</span></span>
+        . The dangers of result-related incentives for the second child are clear; with little hope of obtaining the higher grades, the withholding of promised financial rewards would only compound the child&rsquo;s feeling of
+        <span class="gap-wrap"><input type="text" class="gap" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="true" data-accept="failure" aria-label="Gap 7 FAIL" /> <span class="root">FAIL</span></span>
+        . However, some leading educational psychologists believe that parents should rely on their own
+        <span class="gap-wrap"><input type="text" class="gap" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="true" data-accept="judgement|judgment" aria-label="Gap 8 JUDGE" /> <span class="root">JUDGE</span></span>
+        in such matters. They maintain that if parents know that money will motivate their child, then they should not be condemned for operating a system of cash pay-outs.
+      </p>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="check" id="btnCheck">Check answers</button>
+      <button type="button" class="reset" id="btnReset" style="margin-left:10px;">Clear</button>
+      <p class="score" id="scoreLine" hidden><strong id="scoreNum">0</strong> / 8 correct</p>
+    </div>
+
+    <p class="hub-link" style="margin-top:18px;">
+      <a href="../index.html">&larr; Use of English</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../../index.html">Unit 1</a>
+    </p>
+  </main>
+
+  <script>
+(function () {
+  var inputs = [].slice.call(document.querySelectorAll("input.gap"));
+
+  function norm(s) {
+    return String(s || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ");
+  }
+
+  function accepts(el) {
+    var raw = el.getAttribute("data-accept") || "";
+    return raw.split("|").map(norm).filter(Boolean);
+  }
+
+  function check() {
+    var ok = 0;
+    inputs.forEach(function (el) {
+      el.classList.remove("ok", "bad");
+      var want = accepts(el);
+      var got = norm(el.value);
+      if (!got) {
+        el.classList.add("bad");
+        return;
+      }
+      if (want.indexOf(got) >= 0) {
+        el.classList.add("ok");
+        ok++;
+      } else {
+        el.classList.add("bad");
+      }
+    });
+    document.getElementById("scoreNum").textContent = String(ok);
+    document.getElementById("scoreLine").hidden = false;
+    if (window.FceLiveBoot && typeof window.FceLiveBoot.pushLiveProgress === "function") {
+      window.__FCE_LIVE_BUILD_ITEMS__ = function () {
+        var items = [];
+        var filled = 0;
+        var correct = 0;
+        inputs.forEach(function (inp, i) {
+          var ans = String(inp.value || "").trim();
+          var key = (inp.getAttribute("data-accept") || "").split("|")[0];
+          var good = ans && accepts(inp).indexOf(norm(ans)) >= 0;
+          if (ans) filled++;
+          if (good) correct++;
+          items.push({
+            id: String(i + 1),
+            label: "Q " + (i + 1),
+            prompt: inp.getAttribute("aria-label") || "",
+            answer: ans,
+            expected: key,
+            answerText: ans || "\u2014",
+            expectedText: key,
+            correct: good,
+            filled: !!ans
+          });
+        });
+        return { items: items, filled: filled, correct: correct, total: items.length, score: items.length ? Math.round((correct / items.length) * 100) : 0 };
+      };
+      window.FceLiveBoot.pushLiveProgress(false);
+    }
+  }
+
+  function reset() {
+    inputs.forEach(function (el) {
+      el.value = "";
+      el.classList.remove("ok", "bad");
+    });
+    document.getElementById("scoreLine").hidden = true;
+  }
+
+  document.getElementById("btnCheck").addEventListener("click", check);
+  document.getElementById("btnReset").addEventListener("click", reset);
+  inputs.forEach(function (el) {
+    el.addEventListener("input", function () {
+      el.classList.remove("ok", "bad");
+    });
+  });
+})();
+  </script>
+  <script src="../../../../js/mastering-c1-live-tail.js"></script>
+</body>
+</html>
