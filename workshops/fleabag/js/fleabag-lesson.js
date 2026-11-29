@@ -462,6 +462,13 @@
 
   function resolvePhraseMeme(phrase) {
     if (
+      window.THE_GATHERING_PHRASE_MEMES &&
+      typeof window.THE_GATHERING_PHRASE_MEMES.resolve === "function"
+    ) {
+      var tgMeme = window.THE_GATHERING_PHRASE_MEMES.resolve(phrase);
+      if (tgMeme) return tgMeme;
+    }
+    if (
       window.INSIDEOUT_PHRASE_MEMES &&
       typeof window.INSIDEOUT_PHRASE_MEMES.resolve === "function"
     ) {
@@ -733,6 +740,13 @@
 
   function getSessionMemeCarousel() {
     var sid = session.id || sessionId;
+    if (
+      window.THE_GATHERING_PHRASE_MEMES &&
+      typeof window.THE_GATHERING_PHRASE_MEMES.buildCarousel === "function"
+    ) {
+      var tgDeck = window.THE_GATHERING_PHRASE_MEMES.buildCarousel(sid);
+      if (tgDeck && tgDeck.length) return tgDeck;
+    }
     if (
       window.INSIDEOUT_PHRASE_MEMES &&
       typeof window.INSIDEOUT_PHRASE_MEMES.buildCarousel === "function"

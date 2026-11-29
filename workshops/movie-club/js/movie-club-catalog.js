@@ -27,6 +27,18 @@
       meta: "1 episode · cool phrases · speak · stub",
     },
     {
+      id: "the-gathering",
+      kind: "series",
+      group: "pilot",
+      kicker: "Pilot · Cult Episode Club",
+      title: "The Gathering",
+      episode: "S1 · Session shell",
+      themes: "Secrets · ritual · what the group hides · belonging vs fear",
+      meta: "2 lessons · 5 + 3 beats live",
+      href: "../the-gathering/index.html",
+      cover: "../the-gathering/img/the-gathering-cover.png",
+    },
+    {
       id: "killing-eve",
       kind: "series",
       group: "pilot",

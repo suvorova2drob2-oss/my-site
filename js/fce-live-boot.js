@@ -19,6 +19,18 @@
     }
   }
 
+  function pageTrack() {
+    var m = document.querySelector('meta[name="prep-page-track"]');
+    return m ? String(m.getAttribute("content") || "").trim().toLowerCase() : "";
+  }
+
+  function isMc1Surface() {
+    var low = pathName().toLowerCase();
+    if (low.indexOf("/mastering-c1") >= 0 || /\/mastering-c1\.html$/i.test(low)) return true;
+    if (pageTrack() === "c1") return true;
+    return false;
+  }
+
   function isFceSurface() {
     if (document.getElementById("ege-live-root")) return false;
     if (document.querySelector("script[src*='fce-class-live-ttt'], script[src*='fce-class-pict-live']")) {
@@ -26,6 +38,8 @@
     }
     var body = document.body;
     if (body && body.hasAttribute("data-no-fce-live")) return false;
+
+    if (isMc1Surface()) return true;
 
     var low = pathName().toLowerCase();
     if (/^\/(ege|oge)(\/|$)/.test(low)) return false;
@@ -56,7 +70,8 @@
     var p = pathName().replace(/^\//, "").replace(/\.html$/i, "");
     p = p.replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "").toLowerCase();
     if (!p) p = "page";
-    return ("fce-" + p).slice(0, 80);
+    var pref = isMc1Surface() ? "mc1-" : "fce-";
+    return (pref + p).slice(0, 80);
   }
 
   function onRestart() {
@@ -413,7 +428,7 @@
     });
     var gate = document.getElementById("ege-live-student-gate");
     var kick = gate && gate.querySelector(".ege-live-gate-kicker");
-    if (kick) kick.textContent = "FCE Live";
+    if (kick) kick.textContent = isMc1Surface() ? "C1 Live" : "FCE Live";
     watchChecks();
     watchLiveInputs();
   }
