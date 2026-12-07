@@ -3,24 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mastering C1 — Adverbs and collocations</title>
+  <title>Mastering C1 — Adverbs of degree</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../../../css/mastering-c1-exercise.css" />
   <link rel="stylesheet" href="../../../../css/mastering-c1-grammar.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-c1-gapfill.css" />
 </head>
 <body class="mc1-ex">
   <main class="page wide">
     <header class="top">
       <div>
-        <div class="tag">Grammar &middot; Language focus</div>
-        <h1>Adverbs and collocations</h1>
+        <div class="tag">Grammar &middot; Ready for Grammar</div>
+        <h1>Adverb collocations</h1>
       </div>
       <a class="back" href="../index.html">&larr; Grammar</a>
     </header>
-
-    <p class="gr-ref">Go to <em>Ready for Grammar</em> on <strong>page 214</strong> for rules, explanations and further practice.</p>
 
     <section class="gr-block" id="gr-ex6">
       <h2><span class="num">6</span> Cross out the odd collocation</h2>
@@ -176,7 +175,11 @@
     });
   });
 
-  function buildLive() {
+  function normGap(s) {
+    return String(s || "").trim().toLowerCase().replace(/[\u2019']/g, "'").replace(/\s+/g, " ");
+  }
+
+  function buildLiveXout() {
     var items = [];
     var ok = 0;
     var filled = 0;
@@ -191,8 +194,8 @@
       if (got) filled += 1;
       if (good) ok += 1;
       items.push({
-        id: num,
-        label: "Q " + num,
+        id: "rfw6-" + num,
+        label: "RfG6 " + num,
         prompt: prompt,
         answer: got,
         expected: want,
@@ -202,12 +205,10 @@
         filled: !!got
       });
     });
-    return { items: items, filled: filled, correct: ok, total: rows.length, score: rows.length ? Math.round((ok / rows.length) * 100) : 0 };
+    return { items: items, correct: ok, filled: filled, total: rows.length };
   }
 
-  if (typeof window.__FCE_LIVE_BUILD_ITEMS__ === "undefined") {
-    window.__FCE_LIVE_BUILD_ITEMS__ = buildLive;
-  }
+  window.__FCE_LIVE_BUILD_ITEMS__ = buildLiveXout;
 
   btnCheck.addEventListener("click", function () {
     var missing = [];

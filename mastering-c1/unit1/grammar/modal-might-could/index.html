@@ -14,7 +14,7 @@
   <main class="page wide">
     <header class="top">
       <div>
-        <div class="tag">Grammar &middot; Language focus</div>
+        <div class="tag">Grammar &middot; Ready for Grammar</div>
         <h1>Modal verbs: might, could, may and can</h1>
       </div>
       <a class="back" href="../index.html">&larr; Grammar</a>
@@ -321,7 +321,7 @@
       });
 
       window.__FCE_LIVE_BUILD_ITEMS__ = function () {
-        function itemsFrom(selects, keys, offset) {
+        function itemsFrom(selects, keys, offset, prefix) {
           var items = [];
           var ok = 0;
           var filled = 0;
@@ -333,8 +333,8 @@
             if (good) ok += 1;
             var host = sel.closest("li");
             items.push({
-              id: String(offset + i + 1),
-              label: "Q " + (offset + i + 1),
+              id: prefix + (offset + i + 1),
+              label: prefix.toUpperCase() + " " + (offset + i + 1),
               prompt: host ? host.textContent.replace(/\s+/g, " ").trim().slice(0, 500) : "",
               answer: val,
               expected: exp,
@@ -346,12 +346,16 @@
           });
           return { items: items, ok: ok, filled: filled };
         }
+        function normGap(s) {
+          return String(s || "").trim().toLowerCase().replace(/[\u2019']/g, "'").replace(/\s+/g, " ");
+        }
         var a = itemsFrom(
           [].slice.call(document.querySelectorAll("#gr-ex1 select.match-gap")),
           KEY1,
-          0
+          0,
+          "rfw-"
         );
-        var b = itemsFrom(selects, KEY3, 7);
+        var b = itemsFrom(selects, KEY3, 0, "rfw3-");
         var items = a.items.concat(b.items);
         var correct = a.ok + b.ok;
         var filled = a.filled + b.filled;

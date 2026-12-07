@@ -18,11 +18,6 @@
   function buildItems(groups) {
     var items = [];
     (groups || []).forEach(function (row) {
-      var mates = (row.words || [])
-        .map(function (w) {
-          return w.base;
-        })
-        .join(", ");
       var suffix = row.suffix || "";
       (row.words || []).forEach(function (w) {
         items.push({
@@ -30,14 +25,6 @@
           answers: (w.answers || []).slice(),
           row: row.row,
           suffix: suffix,
-          tip:
-            "Row " +
-            row.row +
-            " — same suffix <strong>" +
-            suffix +
-            "</strong> for all three: " +
-            mates +
-            ".",
         });
       });
     });
@@ -120,12 +107,8 @@
       var item = ROUND_ITEMS[index];
       baseWordEl.textContent = item.base;
       if (rowHintEl) {
-        rowHintEl.innerHTML =
-          "Row " +
-          item.row +
-          " &middot; suffix " +
-          item.suffix +
-          " &middot; same ending as the other two words in this row";
+        rowHintEl.textContent = "";
+        rowHintEl.hidden = true;
       }
       answerEl.value = "";
       feedbackEl.textContent = "";
@@ -142,7 +125,10 @@
 
     function openWrongReveal(item) {
       wrongRevealAnswer.textContent = keyDisplay(item);
-      wrongRevealTip.innerHTML = item.tip || "";
+      if (wrongRevealTip) {
+        wrongRevealTip.textContent = "";
+        wrongRevealTip.hidden = true;
+      }
       wrongRevealOverlay.style.display = "flex";
       wrongRevealOverlay.classList.add("open");
       wrongRevealOverlay.setAttribute("aria-hidden", "false");

@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../../../css/mastering-c1-exercise.css" />
   <link rel="stylesheet" href="../../../../css/mastering-c1-gapfill.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-c1-grammar.css" />
   <style>
     .mc1-ex .suffix-hit { color: #f0a8c8; font-weight: 800; }
     .mc1-ex .mc1-root {
@@ -35,16 +36,8 @@
       <a class="back" href="../index.html">&larr; Use of English</a>
     </header>
 
-    <section class="ex-block">
-      <p class="ex-instr">Which suffixes are added to the following verbs to create nouns?</p>
-      <div class="word-bank" style="flex-direction:column;align-items:flex-start;gap:6px;">
-        <span>achieve<span class="suffix-hit">ment</span></span>
-        <span>fail<span class="suffix-hit">ure</span></span>
-        <span>motivat<span class="suffix-hit">ion</span></span>
-      </div>
-    </section>
-
     <section class="ex-block" data-gap-ex>
+      <h2 class="ex-title"><span class="num">2</span> Noun forms in context</h2>
       <p class="ex-instr">
         Complete the sentences with an appropriate <strong>noun form</strong> of the word in capitals. Use each suffix in the box <strong>once only</strong> and make any further spelling changes necessary. The noun you require may also need a <strong>plural ending</strong> or a <strong>negative prefix</strong> (<em>un-</em>, <em>in-</em>, <em>im-</em>, <em>dis-</em>, etc).
       </p>
@@ -214,6 +207,46 @@
   </main>
 
   <script src="../../../../js/mastering-c1-gapfill.js"></script>
+  <script>
+    (function () {
+      function normGap(s) {
+        return String(s || "").trim().toLowerCase().replace(/[\u2019']/g, "'").replace(/\s+/g, " ");
+      }
+      window.__FCE_LIVE_BUILD_ITEMS__ = function () {
+        var items = [];
+        var ok = 0;
+        var filled = 0;
+        var inputs = [].slice.call(document.querySelectorAll("[data-gap-ex] input.gap"));
+        inputs.forEach(function (inp, idx) {
+          var ans = String(inp.value || "").trim();
+          var key = String(inp.getAttribute("data-ans") || "").split("|")[0];
+          var good = normGap(ans) === normGap(key);
+          if (ans) filled += 1;
+          if (good) ok += 1;
+          var label = inp.getAttribute("aria-label") || String(idx + 1);
+          items.push({
+            id: "gap-" + label,
+            label: label,
+            prompt: "Gap " + label,
+            answer: ans,
+            expected: key,
+            answerText: ans || "\u2014",
+            expectedText: key,
+            correct: good,
+            filled: !!ans,
+          });
+        });
+        var total = items.length;
+        return {
+          items: items,
+          correct: ok,
+          filled: filled,
+          total: total,
+          score: total ? Math.round((ok / total) * 100) : 0,
+        };
+      };
+    })();
+  </script>
   <script src="../../../../js/mastering-c1-live-tail.js"></script>
 </body>
 </html>

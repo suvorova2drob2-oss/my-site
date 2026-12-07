@@ -36,6 +36,15 @@
         if (el && text != null && String(text).trim()) el.textContent = String(text);
     }
 
+    function setHtml(id, html) {
+        var el = D.getElementById(id);
+        if (el && html != null && String(html).trim()) el.innerHTML = String(html);
+    }
+
+    function looksLikeTrustedHtml(s) {
+        return /<(?:strong|em|br|span|u)\b/i.test(String(s || ""));
+    }
+
     function injectPassage(rootId, paragraphs, opts) {
         opts = opts || {};
         var root = D.getElementById(rootId || "passage-root");
@@ -643,12 +652,18 @@
             pack.lead ||
                 "Article + six multiple-choice questions. Text on the left, options on the right."
         );
-        setText(
-            "page-instr",
-            pack.instr ||
+        (function () {
+            var instrText =
+                pack.instrHtml ||
+                pack.instr ||
                 pack.blurb ||
-                "For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text."
-        );
+                "For questions 1\u20136, choose the answer (A, B, C or D) which you think fits best according to the text.";
+            if (pack.instrHtml || looksLikeTrustedHtml(instrText)) {
+                setHtml("page-instr", instrText);
+            } else {
+                setText("page-instr", instrText);
+            }
+        })();
         setText("passage-head-title", pack.passageHead || pack.title || "");
         setText(
             "passage-head-hint",

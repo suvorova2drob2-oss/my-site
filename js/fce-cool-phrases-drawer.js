@@ -57,6 +57,55 @@
     return html;
   }
 
+  function speakingCopyBarHtml(id) {
+    return (
+      '<div class="fce-u1-ph-discuss-copy">' +
+      '<p class="fce-u1-ph-discuss-copy-lead">Copy plain text for chat / homework pairs.</p>' +
+      '<div class="fce-u1-ph-discuss-copy-btns">' +
+      '<button type="button" class="fce-u1-ph-discuss-copy-btn" data-ph-copy="all">Copy all extracts</button>' +
+      '<button type="button" class="fce-u1-ph-discuss-copy-btn fce-u1-ph-discuss-copy-btn--ghost" data-ph-copy="current">Copy this extract</button>' +
+      "</div>" +
+      '<p class="fce-u1-ph-discuss-copy-toast" id="fce-ph-copy-toast-' +
+      id +
+      '" hidden role="status">Copied to clipboard</p>' +
+      "</div>"
+    );
+  }
+
+  function copyTextToClipboard(text, onDone) {
+    var s = String(text || "");
+    if (!s) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(s).then(
+        function () {
+          if (onDone) onDone();
+        },
+        function () {
+          fallbackCopy(s, onDone);
+        }
+      );
+      return;
+    }
+    fallbackCopy(s, onDone);
+  }
+
+  function fallbackCopy(text, onDone) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      if (onDone) onDone();
+    } catch (e0) {
+      /* ignore */
+    }
+    document.body.removeChild(ta);
+  }
+
   function speakingHtml(speaking) {
     var groups = (speaking && speaking.groups) || [];
     if (!groups.length) return "";
@@ -403,7 +452,9 @@
     var tabsHtml = hasTabs
       ? '<div class="fce-u1-ph-tabs" role="tablist">' +
         tabBtn("phrases", "Phrases", true) +
-        (hasSpeaking ? tabBtn("speaking", "Speaking", false) : "") +
+        (hasSpeaking
+          ? tabBtn("speaking", opts.speakingTabLabel || "Speaking", false)
+          : "") +
         (hasExercises ? tabBtn("exercises", "Exercises", false) : "") +
         (hasGaps ? tabBtn("gaps", "Gaps", false) : "") +
         (hasRoleplay ? tabBtn("roleplay", "Role-play", false) : "") +
@@ -571,12 +622,48 @@
       if (speakPanelEl) {
         var spData = speakingFor(spk);
         if (spData && spData.groups && spData.groups.length) {
-          speakPanelEl.innerHTML = speakingHtml(spData);
+          var panelHtml = speakingHtml(spData);
+          if (opts.speakingCopyAll || opts.speakingCopyCurrent) {
+            panelHtml = speakingCopyBarHtml(id) + panelHtml;
+          }
+          speakPanelEl.innerHTML = panelHtml;
         } else {
           speakPanelEl.innerHTML =
             '<p class="fce-u1-ph-empty">Discussion prompts are for Luke — choose <strong>A · Luke</strong> above.</p>';
         }
       }
+      bindSpeakingCopyButtons();
+    }
+
+    function bindSpeakingCopyButtons() {
+      if (!opts.speakingCopyAll && !opts.speakingCopyCurrent) return;
+      var speakPanelEl = document.getElementById("fce-ph-panel-speaking-" + id);
+      if (!speakPanelEl) return;
+      var toast = document.getElementById("fce-ph-copy-toast-" + id);
+      speakPanelEl.querySelectorAll("[data-ph-copy]").forEach(function (btn) {
+        if (btn.getAttribute("data-ph-copy-bound") === "1") return;
+        btn.setAttribute("data-ph-copy-bound", "1");
+        btn.addEventListener("click", function () {
+          var mode = btn.getAttribute("data-ph-copy");
+          var text = "";
+          if (mode === "all" && typeof opts.speakingCopyAll === "function") {
+            text = opts.speakingCopyAll();
+          } else if (
+            mode === "current" &&
+            typeof opts.speakingCopyCurrent === "function"
+          ) {
+            text = opts.speakingCopyCurrent(spkIx);
+          }
+          copyTextToClipboard(text, function () {
+            if (!toast) return;
+            toast.hidden = false;
+            clearTimeout(toast._phHide);
+            toast._phHide = setTimeout(function () {
+              toast.hidden = true;
+            }, 2200);
+          });
+        });
+      });
     }
 
     function closePhrases() {
