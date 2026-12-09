@@ -759,6 +759,11 @@ function staticCacheHeaders(res, filePath) {
       res.setHeader("Cache-Control", "public, max-age=300, must-revalidate");
       return;
     }
+    // CPE Part 6 gapped text engine/CSS — same: learners must see latest after VPS git pull.
+    if (/cpe-uoe-part6-gapped-text/i.test(filePath) && /\.(?:js|css)$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "no-cache");
+      return;
+    }
     res.setHeader("Cache-Control", "public, max-age=86400");
     return;
   }

@@ -32,6 +32,14 @@ CPE Levels hub (Prep):
 
 Обычно после push подождите 1–2 минуты и обновите страницу Ctrl+F5.
 
+Проверка, что Part 6 движок новый (Read full text, Float/Dock):
+  grep "Read full text" /root/my-site/js/cpe-uoe-part6-gapped-text-engine.js
+  git -C /root/my-site log -1 --oneline
+
+Если grep пустой — на сервере старый код: снова git fetch + reset --hard.
+Браузер мог держать JS сутки (Cache-Control); после pull перезапустите сервис
+и откройте страницу в инкогнито или с ?v= на engine (см. part6 HTML ?v=p6-2).
+
 Ручное обновление (SSH на VPS)
 ------------------------------
   ssh ege
