@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 &mdash; Writing Part 2 Article (CPE)</title>
+  <link rel="stylesheet" href="../../../css/mastering-b2-back-link.css" />
+  <style>
+    :root {
+      --panel: #1d2b4a;
+      --soft: #223657;
+      --line: #324a71;
+      --text: #e8f0ff;
+      --muted: #9bb0d3;
+      --accent: #56ccf2;
+      --title: #fda4af;
+      --paper: #f1f5f9;
+      --paper-ink: #0f172a;
+      --ok: #4ade80;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: linear-gradient(180deg, #09122a 0%, #101d3c 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: clamp(12px, 3vw, 24px);
+      line-height: 1.6;
+    }
+    .page {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(18px, 3vw, 26px);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--title);
+      margin-bottom: 6px;
+    }
+    h1 { font-size: clamp(1.1rem, 3vw, 1.38rem); line-height: 1.25; }
+    .section { margin-bottom: 26px; }
+    .section h2 {
+      font-size: 1rem;
+      color: #bae6fd;
+      margin-bottom: 10px;
+    }
+    .instr { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+    .task-box {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .task-box strong { font-weight: 800; }
+    .q-list { display: grid; gap: 10px; }
+    .q-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--soft);
+      font-size: 0.92rem;
+    }
+    .model {
+      background: #eef2f7;
+      color: #111827;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      padding: 18px 20px;
+    }
+    .model h3 {
+      text-align: center;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+    .model p { margin: 0 0 12px; font-size: 0.94rem; line-height: 1.7; }
+    .model p:last-child { margin-bottom: 0; }
+    .tip-box {
+      border: 1px solid rgba(86, 204, 242, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: rgba(86, 204, 242, 0.08);
+      font-size: 0.9rem;
+      color: #d8e4fb;
+    }
+    .tip-box ul { margin: 8px 0 0 1.1rem; }
+    .tip-box li { margin-bottom: 8px; }
+    .gap-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--soft);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .gap-row input {
+      min-width: 6rem;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 0.88rem;
+    }
+    .gap-row input.is-ok { border-color: var(--ok); }
+    .gap-row input.is-bad { border-color: var(--bad); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-check { background: linear-gradient(135deg, #0891b2, #2563eb); color: #fff; }
+    .btn-reset { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--line); }
+    .fb {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .fb.show { display: block; }
+    .fb.ok { border: 1px solid rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.1); }
+    .fb.bad { border: 1px solid rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.1); }
+    details.hint {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    details.hint summary { cursor: pointer; color: #bae6fd; font-weight: 700; }
+    .write-area {
+      width: 100%;
+      min-height: 220px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      padding: 14px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .wc { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+    .wc.warn { color: #fcd34d; }
+    .wc.ok { color: var(--ok); }
+
+    /* Ex 4–5: gaps + model in view */
+    .article-drill-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(22rem, 42%);
+      gap: 16px;
+      align-items: start;
+    }
+    .article-drill-main .section {
+      margin-bottom: 22px;
+    }
+    .article-drill-main .section:last-child {
+      margin-bottom: 0;
+    }
+    .article-drill-rail {
+      min-width: 0;
+    }
+    @media (min-width: 900px) {
+      .article-drill-rail {
+        position: sticky;
+        top: 12px;
+      }
+    }
+    .article-drill-rail-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .model.model--rail {
+      padding: 12px 14px;
+      max-height: none;
+    }
+    .model.model--rail h3 {
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+    .model.model--rail p {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .model.model--rail p strong {
+      color: #334155;
+      font-size: 0.72rem;
+    }
+    @media (max-width: 899px) {
+      .article-drill-wrap {
+        grid-template-columns: 1fr;
+      }
+      .article-drill-rail {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div>
+        <p class="kicker">Writing &middot; Part 2 Article</p>
+        <h1>What makes us who we are?</h1>
+      </div>
+      <a class="back" id="back-link" href="../index.html?course=cpe&amp;backLabel=Writing%20%E2%80%94%20Level%201">&larr; Writing</a>
+    </header>
+
+    <section class="section" id="sec-ex1">
+      <h2>Exercise 1 &mdash; Analyse the task</h2>
+      <p class="instr">Read the Writing Part 2 task. Answer the questions (discuss first; open <strong>Suggested points</strong> when ready).</p>
+      <div class="task-box" id="task-prompt-box"></div>
+      <p class="instr"><strong>Write your article in 280&ndash;320 words</strong> in an appropriate style.</p>
+      <div class="q-list">
+        <div class="q-item">1. What sort of language should your article use (e.g. formal, academic)?</div>
+        <div class="q-item">2. Whose experiences should you include in your article?</div>
+        <div class="q-item">3. What balance between personal experiences and general points should you achieve?</div>
+      </div>
+      <details class="hint">
+        <summary>Suggested points (Exercise 1)</summary>
+        <ul>
+          <li><strong>Style:</strong> engaging magazine English &mdash; personal but not chatty text-speak; not academic or overly formal.</li>
+          <li><strong>Experiences:</strong> your own <em>and</em> those of people of a similar age (as the rubric asks).</li>
+          <li><strong>Balance:</strong> weave personal examples with wider points about identity &mdash; compare self vs peers, then generalise.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="section" id="sec-ex2">
+      <h2>Exercise 2 &mdash; Model answer</h2>
+      <p class="instr">Read the model. Then type paragraph number(s) for each question (e.g. <em>1 and 3</em>).</p>
+      <div class="model" id="model-root"></div>
+      <div class="q-list" style="margin-top:14px;" id="ex2-questions"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-check" id="btn-ex2">Check Exercise 2</button>
+        <button type="button" class="btn btn-reset" id="reset-ex2">Reset</button>
+      </div>
+      <div class="fb" id="fb-ex2"></div>
+    </section>
+
+    <section class="section">
+      <h2>How to go about it</h2>
+      <div class="tip-box" id="howto-root"></div>
+    </section>
+
+    <section class="section">
+      <h2>Exercise 3 &mdash; Techniques in the model</h2>
+      <p class="instr">Find examples in the model (discussion). Checklist:</p>
+      <ul class="instr" style="margin-left:1.1rem;">
+        <li>Two lists with no conjunction before the last item</li>
+        <li>A rhetorical question for the reader</li>
+        <li>Four questions the writer asks himself</li>
+        <li>Two metaphors in paragraph 1 about &#8220;where to go next&#8221; (e.g. production line; oyster)</li>
+        <li>A mixed conditional (e.g. <em>who I might be now if I had made different life choices</em>)</li>
+      </ul>
+    </section>
+
+    <div class="article-drill-wrap" id="article-drill-wrap">
+      <div class="article-drill-main" id="article-drill-main">
+        <section class="section" id="sec-ex4">
+          <h2>Exercise 4 &mdash; Useful language</h2>
+          <p class="instr">Complete with phrases from the model (keep it in view on the right &mdash; or above on a phone). One main chunk per gap.</p>
+          <div id="useful-root"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-check" id="btn-ex4">Check Exercise 4</button>
+            <button type="button" class="btn btn-reset" id="reset-ex4">Reset</button>
+          </div>
+          <div class="fb" id="fb-ex4"></div>
+        </section>
+
+        <section class="section" id="sec-ex5">
+          <h2>Exercise 5 &mdash; Idioms &amp; collocations</h2>
+          <p class="instr">Find the chunks in the model beside you, then check.</p>
+          <div id="coll-root"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-check" id="btn-ex5">Check Exercise 5</button>
+            <button type="button" class="btn btn-reset" id="reset-ex5">Reset</button>
+          </div>
+          <div class="fb" id="fb-ex5"></div>
+        </section>
+      </div>
+
+      <aside class="article-drill-rail" id="article-drill-rail" aria-label="Model answer for Exercises 4 and 5">
+        <p class="article-drill-rail-kicker">Model answer &middot; Exercises 4 &amp; 5</p>
+        <div class="model model--rail" id="model-rail-root"></div>
+      </aside>
+    </div>
+
+    <section class="section" id="sec-ex6">
+      <h2>Exercise 6 &mdash; Exam task</h2>
+      <p class="instr">Write your article (280&ndash;320 words). Use the useful language where it fits.</p>
+      <div class="task-box" id="exam-task-box"></div>
+      <textarea class="write-area" id="draft" placeholder="Start drafting here&hellip;" spellcheck="true"></textarea>
+      <p class="wc" id="wc">Words: 0</p>
+    </section>
+  </main>
+
+  <script src="../../../js/unit1-cpe-writing-article-identities-data.js"></script>
+  <script>
+(function () {
+  var D = window.U1_CPE_WRITING_ARTICLE_IDENTITIES;
+  if (!D) return;
+
+  function norm(s) {
+    return String(s || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\u2019/g, "'")
+      .replace(/\s+/g, " ");
+  }
+
+  document.getElementById("task-prompt-box").textContent = D.taskPrompt;
+  document.getElementById("exam-task-box").textContent = D.examTaskPrompt;
+
+  function modelMarkup() {
+    return (
+      "<h3>" +
+      D.modelTitle +
+      "</h3>" +
+      D.modelParagraphs
+        .map(function (p, i) {
+          return "<p><strong>(" + (i + 1) + ")</strong> " + escapeHtml(p) + "</p>";
+        })
+        .join("")
+    );
+  }
+
+  document.getElementById("model-root").innerHTML = modelMarkup();
+  var modelRail = document.getElementById("model-rail-root");
+  if (modelRail) modelRail.innerHTML = modelMarkup();
+
+  var howto = document.getElementById("howto-root");
+  howto.innerHTML = "<ul>" + D.howToGoAboutIt.map(function (li) {
+    return "<li>" + li + "</li>";
+  }).join("") + "</ul>";
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  /* —— Ex 2 —— */
+  var ex2Qs = [
+    { n: 1, text: "In which paragraph(s) does the writer focus on his own personal experiences?" },
+    { n: 2, text: "In which paragraph(s) does the writer focus on other people of his age?" },
+    { n: 3, text: "In which paragraph(s) does the writer make general points about having multiple identities?" },
+  ];
+  var ex2Root = document.getElementById("ex2-questions");
+  ex2Root.innerHTML = ex2Qs
+    .map(function (q) {
+      return (
+        '<div class="q-item"><label><strong>' +
+        q.n +
+        ".</strong> " +
+        escapeHtml(q.text) +
+        '<br /><input type="text" class="ex2-in" data-n="' +
+        q.n +
+        '" placeholder="e.g. 1 and 3" style="margin-top:8px;width:100%;max-width:280px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,0.2);color:#fff;" /></label></div>'
+      );
+    })
+    .join("");
+
+  function ex2Match(n, raw) {
+    var u = norm(raw);
+    var opts = D.ex2Keys[n] || [];
+    for (var i = 0; i < opts.length; i++) {
+      if (norm(opts[i]) === u) return true;
+    }
+    return false;
+  }
+
+  document.getElementById("btn-ex2").addEventListener("click", function () {
+    var ok = 0;
+    var fb = document.getElementById("fb-ex2");
+    ex2Qs.forEach(function (q) {
+      var inp = document.querySelector('.ex2-in[data-n="' + q.n + '"]');
+      inp.classList.remove("is-ok", "is-bad");
+      if (ex2Match(q.n, inp.value)) {
+        ok++;
+        inp.classList.add("is-ok");
+      } else inp.classList.add("is-bad");
+    });
+    fb.className = "fb show " + (ok === 3 ? "ok" : "bad");
+    fb.textContent =
+      ok === 3
+        ? "All three correct (typical key: 1 & 3 · 2 · 4)."
+        : "Score: " + ok + " / 3. Typical key: personal → 1 & 3; others → 2; general → 4.";
+  });
+  document.getElementById("reset-ex2").addEventListener("click", function () {
+    document.querySelectorAll(".ex2-in").forEach(function (inp) {
+      inp.value = "";
+      inp.classList.remove("is-ok", "is-bad");
+    });
+    document.getElementById("fb-ex2").className = "fb";
+  });
+
+  /* —— Ex 4 —— */
+  var usefulRoot = document.getElementById("useful-root");
+  usefulRoot.innerHTML = D.usefulLanguage
+    .map(function (row) {
+      return (
+        '<div class="gap-row"><span class="num">' +
+        row.n +
+        ".</span> " +
+        escapeHtml(row.hint) +
+        ' &mdash; <input type="text" class="use-in" data-n="' +
+        row.n +
+        '" autocomplete="off" /></div>'
+      );
+    })
+    .join("");
+
+  document.getElementById("btn-ex4").addEventListener("click", function () {
+    var ok = 0;
+    D.usefulLanguage.forEach(function (row) {
+      var inp = document.querySelector('.use-in[data-n="' + row.n + '"]');
+      inp.classList.remove("is-ok", "is-bad");
+      var u = norm(inp.value);
+      var hit = false;
+      row.accept.forEach(function (a) {
+        if (norm(a) === u || u.indexOf(norm(a)) === 0) hit = true;
+      });
+      if (hit) {
+        ok++;
+        inp.classList.add("is-ok");
+      } else inp.classList.add("is-bad");
+    });
+    var fb = document.getElementById("fb-ex4");
+    fb.className = "fb show " + (ok === D.usefulLanguage.length ? "ok" : "bad");
+    fb.textContent = "Score: " + ok + " / " + D.usefulLanguage.length + ".";
+  });
+  document.getElementById("reset-ex4").addEventListener("click", function () {
+    document.querySelectorAll(".use-in").forEach(function (inp) {
+      inp.value = "";
+      inp.classList.remove("is-ok", "is-bad");
+    });
+    document.getElementById("fb-ex4").className = "fb";
+  });
+
+  /* —— Ex 5 —— */
+  var collRoot = document.getElementById("coll-root");
+  collRoot.innerHTML = D.collocations
+    .map(function (c) {
+      var inner = "";
+      c.parts.forEach(function (_ans, idx) {
+        inner += escapeHtml(c.labels[idx] || "");
+        inner +=
+          '<input type="text" class="coll-in" data-n="' +
+          c.n +
+          '" data-i="' +
+          idx +
+          '" autocomplete="off" />';
+      });
+      if (c.labels[c.parts.length]) inner += escapeHtml(c.labels[c.parts.length]);
+      return '<div class="gap-row"><span class="num">' + c.n + ".</span> " + inner + "</div>";
+    })
+    .join("");
+
+  document.getElementById("btn-ex5").addEventListener("click", function () {
+    var ok = 0;
+    var total = 0;
+    D.collocations.forEach(function (c) {
+      c.parts.forEach(function (ans, idx) {
+        total++;
+        var inp = document.querySelector(
+          '.coll-in[data-n="' + c.n + '"][data-i="' + idx + '"]'
+        );
+        if (!inp) return;
+        inp.classList.remove("is-ok", "is-bad");
+        if (norm(inp.value) === norm(ans)) {
+          ok++;
+          inp.classList.add("is-ok");
+        } else inp.classList.add("is-bad");
+      });
+    });
+    var fb = document.getElementById("fb-ex5");
+    fb.className = "fb show " + (ok === total ? "ok" : "bad");
+    fb.textContent = "Score: " + ok + " / " + total + " gaps.";
+  });
+  document.getElementById("reset-ex5").addEventListener("click", function () {
+    document.querySelectorAll(".coll-in").forEach(function (inp) {
+      inp.value = "";
+      inp.classList.remove("is-ok", "is-bad");
+    });
+    document.getElementById("fb-ex5").className = "fb";
+  });
+
+  /* —— Ex 6 word count —— */
+  var draft = document.getElementById("draft");
+  var wcEl = document.getElementById("wc");
+  function countWords(t) {
+    return String(t || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+  }
+  draft.addEventListener("input", function () {
+    var n = countWords(draft.value);
+    wcEl.textContent = "Words: " + n + " (target " + D.wordLimit.min + "\u2013" + D.wordLimit.max + ")";
+    wcEl.className = "wc";
+    if (n >= D.wordLimit.min && n <= D.wordLimit.max) wcEl.classList.add("ok");
+    else if (n > 0) wcEl.classList.add("warn");
+  });
+})();
+  </script>
+  <script src="../../../js/u1-vocab-course-context.js"></script>
+  <script src="../../../js/prep-course-profile.js"></script>
+</body>
+</html>

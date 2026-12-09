@@ -13,6 +13,7 @@
     W.PREP_LEGACY_U1_READING_FOLDER_ID = "prep_legacy_u1_reading";
     W.PREP_LEGACY_U1_UOE_FOLDER_ID = "prep_legacy_u1_uoe";
     W.PREP_LEGACY_U1_SPEAKING_FOLDER_ID = "prep_legacy_u1_speaking";
+    W.PREP_LEGACY_U1_WRITING_FOLDER_ID = "prep_legacy_u1_writing";
 
     /** Part 6 moved from combined UoE folder → Reading folder */
     var U1_PART6_MIGRATED_TASK_IDS = ["u1_uoe_part6_super_recognisers"];
@@ -47,6 +48,10 @@
 
     function getU1SpeakingPack() {
         return W.PREP_HUB_U1_SPEAKING_SEEDS || null;
+    }
+
+    function getU1WritingPack() {
+        return W.PREP_HUB_U1_WRITING_SEEDS || null;
     }
 
     function mergeSeededTasks(fld, seeds) {
@@ -137,6 +142,7 @@
         if (s === String(W.PREP_LEGACY_U1_READING_FOLDER_ID)) return 4;
         if (s === String(W.PREP_LEGACY_U1_UOE_FOLDER_ID)) return 5;
         if (s === String(W.PREP_LEGACY_U1_SPEAKING_FOLDER_ID)) return 6;
+        if (s === String(W.PREP_LEGACY_U1_WRITING_FOLDER_ID)) return 7;
         return 10;
     };
 
@@ -230,6 +236,26 @@
             folderId: W.PREP_LEGACY_U1_SPEAKING_FOLDER_ID,
             shell: pack.folderSpeaking,
             seeds: Array.isArray(pack.seededTasks) ? pack.seededTasks : [pack.part1Task].filter(Boolean),
+            linkedUnit: 1,
+        });
+    };
+
+    W.ensurePrepUnit1WritingFolder = function () {
+        var pack = getU1WritingPack();
+        if (!pack) {
+            try {
+                console.warn(
+                    "[Prep hub] Missing PREP_HUB_U1_WRITING_SEEDS — load js/prep-hub-seeds-unit1-writing.js"
+                );
+            } catch (eSeed) {}
+            return false;
+        }
+        return ensureLinkedFolder({
+            folderId: W.PREP_LEGACY_U1_WRITING_FOLDER_ID,
+            shell: pack.folderWriting,
+            seeds: Array.isArray(pack.seededTasks)
+                ? pack.seededTasks
+                : [pack.articleIdentitiesTask].filter(Boolean),
             linkedUnit: 1,
         });
     };
@@ -488,6 +514,7 @@
         W.ensurePrepUnit1ReadingFolder();
         W.ensurePrepUnit1UoeFolder();
         W.ensurePrepUnit1SpeakingFolder();
+        W.ensurePrepUnit1WritingFolder();
     };
 
     W.prepHubUnit1EnsureByFolderId = function (folderId) {
@@ -525,6 +552,10 @@
             W.ensurePrepUnit1SpeakingFolder();
             return true;
         }
+        if (fid === String(W.PREP_LEGACY_U1_WRITING_FOLDER_ID)) {
+            W.ensurePrepUnit1WritingFolder();
+            return true;
+        }
         return false;
     };
 
@@ -547,6 +578,9 @@
         }
         if (fid === String(W.PREP_LEGACY_U1_SPEAKING_FOLDER_ID)) {
             return "unit1-speaking/cpe/index.html?course=cpe&backLabel=" + encodeURIComponent("Level 1");
+        }
+        if (fid === String(W.PREP_LEGACY_U1_WRITING_FOLDER_ID)) {
+            return "unit1-writing/cpe/index.html?course=cpe&backLabel=" + encodeURIComponent("Level 1");
         }
         return null;
     };

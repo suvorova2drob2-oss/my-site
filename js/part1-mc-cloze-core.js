@@ -96,6 +96,10 @@
   var unit1FashionForRentBundled =
     String(contextId) === "unit1-p1-fashion-for-rent" ||
     /published-unit1-p1-fashion-for-rent\.json\s*$/i.test(dataSrc);
+  /** Unit 1 CPE — Me and my doppelganger — JSON in #part1-mc-bundled-unit1-doppelganger. */
+  var unit1DoppelgangerBundled =
+    String(contextId) === "unit1-p1-doppelganger" ||
+    /published-unit1-p1-doppelganger\.json\s*$/i.test(dataSrc);
   /** Unit 2 CPE — Another world (Comic-Con) — JSON in #part1-mc-bundled-unit2-another-world. */
   var unit2AnotherWorldBundled =
     String(contextId) === "unit2-uoe-another-world" ||
@@ -122,6 +126,7 @@
     unit1YoungEntrepreneursBundled ||
     unit1CantGoToSchoolBundled ||
     unit1FashionForRentBundled ||
+    unit1DoppelgangerBundled ||
     unit2AnotherWorldBundled ||
     unit5UoeBundled ||
     unit11BritishWeatherBundled ||
@@ -2071,6 +2076,16 @@
         try {
           return JSON.parse(elU1ffr.textContent.trim());
         } catch (eU1ffr) {
+          return null;
+        }
+      }
+    }
+    if (unit1DoppelgangerBundled) {
+      var elU1dop = document.getElementById("part1-mc-bundled-unit1-doppelganger");
+      if (elU1dop) {
+        try {
+          return JSON.parse(elU1dop.textContent.trim());
+        } catch (eU1dop) {
           return null;
         }
       }

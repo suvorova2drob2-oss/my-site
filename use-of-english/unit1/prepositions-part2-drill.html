@@ -6,79 +6,161 @@
   <title>Unit 1 &middot; Prepositions (Part 2 prep)</title>
   <link rel="stylesheet" href="../../css/cpe-uoe-part6-gapped-text-shell.css" />
   <style>
-    .prep-grid {
+    body.prep-part2-drill .cpe-p6-page {
+      width: min(760px, 100%);
+    }
+
+    .prep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 100%;
+    }
+
+    .prep-list-head {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(7rem, 9rem);
-      gap: 10px 16px;
-      align-items: center;
+      grid-template-columns: minmax(0, 1fr) 6.25rem;
+      gap: 12px;
+      padding: 0 2px 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cpe-p6-accent);
     }
-    .prep-row {
-      display: contents;
+
+    .prep-list-head span:last-child {
+      text-align: center;
     }
+
+    .prep-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 6.25rem;
+      gap: 12px;
+      align-items: stretch;
+    }
+
     .prep-sent {
       border: 1px solid var(--cpe-p6-line-soft);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       background: rgba(36, 47, 63, 0.55);
-      font-size: 0.94rem;
-      line-height: 1.65;
+      font-size: 0.92rem;
+      line-height: 1.58;
+      min-width: 0;
     }
+
+    .prep-sent p {
+      margin: 0;
+    }
+
     .prep-sent__n {
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--cpe-p6-muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
+
     .prep-blank {
       display: inline-block;
-      min-width: 4.5rem;
+      min-width: 3.25rem;
       border-bottom: 2px dashed rgba(148, 163, 184, 0.45);
       vertical-align: baseline;
       margin: 0 2px;
     }
+
+    .prep-ans {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .prep-ans__lbl {
+      display: none;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cpe-p6-muted);
+      margin-bottom: 4px;
+    }
+
     .prep-ans input {
       width: 100%;
       box-sizing: border-box;
       border: 1px solid var(--cpe-p6-line-soft);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 10px 8px;
+      min-height: 44px;
       background: rgba(8, 22, 48, 0.55);
       color: var(--cpe-p6-text);
       font-size: 0.95rem;
       font-weight: 700;
       text-align: center;
     }
+
     .prep-ans input:focus {
       outline: none;
       border-color: var(--cpe-p6-accent);
       box-shadow: 0 0 0 2px rgba(142, 197, 232, 0.2);
     }
+
     .prep-ans.is-ok input {
       border-color: var(--cpe-p6-ok);
       background: rgba(68, 224, 161, 0.12);
     }
+
     .prep-ans.is-bad input {
       border-color: var(--cpe-p6-bad);
       background: rgba(255, 125, 135, 0.1);
     }
-    .prep-ans-head {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cpe-p6-accent);
-      text-align: center;
-      margin-bottom: 4px;
-    }
-    @media (max-width: 720px) {
-      .prep-grid { grid-template-columns: 1fr; }
-      .prep-ans-head { text-align: left; margin-top: -4px; }
+
+    @media (max-width: 640px) {
+      body.prep-part2-drill {
+        padding: 10px;
+        padding-left: max(10px, env(safe-area-inset-left, 0px));
+        padding-right: max(10px, env(safe-area-inset-right, 0px));
+      }
+
+      body.prep-part2-drill .cpe-p6-page {
+        padding: 12px;
+      }
+
+      .prep-list-head {
+        display: none;
+      }
+
+      .prep-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .prep-ans__lbl {
+        display: block;
+      }
+
+      .prep-ans input {
+        text-align: left;
+        padding: 10px 12px;
+      }
+
+      .cpe-p6-top h1 {
+        font-size: 1.05rem;
+      }
+
+      .cpe-p6-back {
+        white-space: normal;
+        max-width: 42%;
+        line-height: 1.35;
+        text-align: right;
+      }
     }
   </style>
 </head>
-<body class="cpe-p6-body">
+<body class="cpe-p6-body prep-part2-drill">
   <main class="cpe-p6-page">
     <header class="cpe-p6-top">
       <div>
@@ -93,9 +175,11 @@
       write the missing prepositions in sentences 1&ndash;8. Do <strong>NOT</strong> write the prepositions in the spaces in the sentences.
     </p>
 
-    <div class="prep-grid" id="prep-grid">
-      <div class="prep-ans-head" aria-hidden="true">Preposition</div>
-      <div aria-hidden="true"></div>
+    <div class="prep-list" id="prep-grid">
+      <div class="prep-list-head" aria-hidden="true">
+        <span>Sentence</span>
+        <span>Preposition</span>
+      </div>
     </div>
 
     <div class="cpe-p6-actions">
@@ -183,8 +267,8 @@
   }
 
   ITEMS.forEach(function (it) {
-    var rowSent = document.createElement("div");
-    rowSent.className = "prep-row";
+    var row = document.createElement("div");
+    row.className = "prep-item";
     var sent = document.createElement("div");
     sent.className = "prep-sent";
     sent.innerHTML =
@@ -192,15 +276,20 @@
     var ansWrap = document.createElement("div");
     ansWrap.className = "prep-ans";
     ansWrap.setAttribute("data-n", String(it.n));
+    var lbl = document.createElement("span");
+    lbl.className = "prep-ans__lbl";
+    lbl.textContent = "Preposition";
     var inp = document.createElement("input");
     inp.type = "text";
     inp.setAttribute("autocomplete", "off");
     inp.setAttribute("spellcheck", "false");
     inp.setAttribute("aria-label", "Preposition for sentence " + it.n);
     inp.id = "prep-" + it.n;
+    ansWrap.appendChild(lbl);
     ansWrap.appendChild(inp);
-    grid.appendChild(sent);
-    grid.appendChild(ansWrap);
+    row.appendChild(sent);
+    row.appendChild(ansWrap);
+    grid.appendChild(row);
   });
 
   function clearMarks() {

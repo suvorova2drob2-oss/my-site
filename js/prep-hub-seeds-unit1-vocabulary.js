@@ -15,6 +15,26 @@
             encodeURIComponent("Vocabulary — Level 1"),
     };
 
+    var feelingsEmotionsRewrite = {
+        id: "u1_feelings_emotions_rewrite_seed",
+        title: "Feelings and emotions — rewrite (powerful)",
+        subtitle: "Exercise 1 · adverbs + adjectives · rewrite 10 sentences",
+        kind: "prep-link",
+        href:
+            "unit1-vocabulary/cpe/feelings-emotions-rewrite/index.html?course=cpe&backLabel=" +
+            encodeURIComponent("Vocabulary — Level 1"),
+    };
+
+    var feelingsEmotionsJokeStory = {
+        id: "u1_feelings_emotions_joke_story_seed",
+        title: "Feelings — A joke too far (story)",
+        subtitle: "Exercise 2 · one word per gap · story 1–7",
+        kind: "prep-link",
+        href:
+            "unit1-vocabulary/cpe/feelings-emotions-joke-story/index.html?course=cpe&backLabel=" +
+            encodeURIComponent("Vocabulary — Level 1"),
+    };
+
     var feelingsEmotionsPrepositions = {
         id: "u1_feelings_emotions_prepositions_seed",
         title: "Feelings and emotions — prepositions (word box)",
@@ -47,8 +67,8 @@
 
     var selfCompounds = {
         id: "u1_self_compounds_seed",
-        title: "Self- compounds — adjectives & options",
-        subtitle: "Exercises 2–3 · self- word box · self-pity / self-worth / self-deception",
+        title: "Self- compounds — match, connotation & gaps",
+        subtitle: "Ex 1–2 match & +/- · word box · underline options",
         kind: "prep-link",
         href:
             "unit1-vocabulary/cpe/self-compounds/index.html?course=cpe&backLabel=" +
@@ -58,9 +78,11 @@
     W.PREP_HUB_U1_VOCAB_SEEDS = {
         folderVocabulary: {
             title: "Vocabulary",
-            subtitle: "Unit 1 · personality idioms · feelings · consonant clusters · self- compounds",
+            subtitle: "Unit 1 · feelings rewrite · personality · collocations · /s/ clusters · self-",
         },
         seededTasks: [
+            feelingsEmotionsRewrite,
+            feelingsEmotionsJokeStory,
             personalityIdiomsMatching,
             feelingsEmotionsPrepositions,
             feelingsEmotions,
@@ -68,6 +90,8 @@
             selfCompounds,
         ],
         taskIdsOrdered: [
+            feelingsEmotionsRewrite.id,
+            feelingsEmotionsJokeStory.id,
             personalityIdiomsMatching.id,
             feelingsEmotionsPrepositions.id,
             feelingsEmotions.id,
@@ -75,6 +99,8 @@
             selfCompounds.id,
         ],
         personalityIdiomsMatchingTask: personalityIdiomsMatching,
+        feelingsEmotionsRewriteTask: feelingsEmotionsRewrite,
+        feelingsEmotionsJokeStoryTask: feelingsEmotionsJokeStory,
         feelingsEmotionsPrepositionsTask: feelingsEmotionsPrepositions,
         feelingsEmotionsTask: feelingsEmotions,
         sConsonantWordBoxTask: sConsonantWordBox,

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Gathering · Speak the series</title>
+  <link rel="stylesheet" href="../../b2-summer-intensive/css/intensive-shell.css" />
+  <link rel="stylesheet" href="../fleabag/css/fleabag-workshop.css?v=gathering-hub-1" />
+</head>
+<body class="intensive-body intensive-body--fleabag">
+  <script src="../js/workshop-gate.js"></script>
+  <script>WorkshopGate.guardPage({ homeHref: "../../b2-intensive.html" });</script>
+  <div class="int-shell">
+    <header class="int-topbar">
+      <div class="int-brand">
+        <span class="int-kicker">Cult Episode Club · Pilot</span>
+        <h1 class="int-title">The Gathering · Speak the series</h1>
+        <p class="int-sub">
+          One iconic episode path · same beat flow as Fleabag:
+          clip → cool-words tape → talk → improv → shadow HW.
+          Lesson 1 · five beats · Lesson 2 · three beats live.
+        </p>
+      </div>
+      <a class="int-back" href="../movie-club/index.html">&larr; Movie Club</a>
+    </header>
+
+    <section class="fb-showcase fb-showcase--hero">
+      <div class="fb-showcase-visual">
+        <img
+          class="fb-showcase-avatar"
+          src="img/the-gathering-cover.png"
+          alt=""
+          width="160"
+          height="160"
+          loading="eager"
+          onerror="this.onerror=null;this.src='../movie-club/img/movie-club-cover-cult.png';"
+        />
+        <span class="fb-showcase-ring" aria-hidden="true"></span>
+      </div>
+      <div class="fb-showcase-copy">
+        <p class="fb-showcase-kicker">2 lessons · Season 1</p>
+        <h2>Lesson 1 · five beats on the tape</h2>
+        <p>
+          Attitude, gym time, politics at arm&rsquo;s length, phones &amp; graft.
+          Open <strong>Lesson 1</strong> for clips → cool words → talk.
+        </p>
+        <div class="int-meta-row" style="margin-top:12px">
+          <span class="int-pill int-pill--gold">Lesson 1 live</span>
+          <span class="int-pill">Cool-words tape</span>
+          <span class="int-pill">Speak desk</span>
+          <span class="int-pill">Improv + HW</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="int-theme-grid" id="session-grid" aria-label="The Gathering sessions"></nav>
+  </div>
+
+  <script src="js/the-gathering-workshop.js?v=2"></script>
+  <script src="../fleabag/js/fleabag-speak-desk.js?v=1"></script>
+  <script>
+    (function () {
+      var grid = document.getElementById("session-grid");
+      if (
+        window.FLEABAG_SPEAK_DESK &&
+        typeof window.FLEABAG_SPEAK_DESK.mountCourseChip === "function"
+      ) {
+        window.FLEABAG_SPEAK_DESK.mountCourseChip(
+          document.getElementById("fb-speak-chip-host")
+        );
+      }
+      if (!grid || typeof FLEABAG_WORKSHOP_getSessionsBySeason !== "function") return;
+
+      function renderCard(s) {
+        var stubPill = s.stub
+          ? '<span class="int-pill">Phrases coming soon</span>'
+          : "";
+        return (
+          '<a class="int-theme-card" href="lesson.html?session=' +
+          encodeURIComponent(s.id) +
+          '">' +
+          '<span class="int-theme-num">S' +
+          (s.season || 1) +
+          " · Ep " +
+          String(s.num).padStart(2, "0") +
+          "</span>" +
+          '<span class="int-theme-icon" aria-hidden="true">' +
+          s.icon +
+          "</span>" +
+          '<span class="int-theme-name">' +
+          s.title +
+          "</span>" +
+          '<span class="int-theme-tag">' +
+          s.tagline +
+          "</span>" +
+          stubPill +
+          '<span class="int-theme-go">Open session →</span></a>'
+        );
+      }
+
+      grid.innerHTML = FLEABAG_WORKSHOP_getSessionsBySeason(1).map(renderCard).join("");
+    })();
+  </script>
+</body>
+</html>

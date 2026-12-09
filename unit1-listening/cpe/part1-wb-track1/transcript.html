@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Audioscript — Workbook Track 1 · Listening Part 1</title>
+  <link rel="stylesheet" href="../../../css/cpe-listening-p3-mc-shell.css" />
+  <link rel="stylesheet" href="../../../css/cpe-listening-p1-mc-shell.css" />
+  <style>
+    .cpe-l3-transcript-wrap {
+      border: 1px solid var(--cpe-l3-line-soft);
+      border-radius: 14px;
+      background: rgba(16, 23, 34, 0.45);
+      padding: 16px 18px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .cpe-l3-turn { margin: 0 0 0.85em; }
+    .cpe-l3-turn strong {
+      color: var(--cpe-l3-accent);
+      margin-right: 6px;
+    }
+    .cpe-l3-extract-ctx {
+      font-size: 0.9rem;
+      color: var(--cpe-l3-muted);
+      margin: 0 0 12px;
+      font-style: italic;
+    }
+    .cpe-l3-study-hint {
+      font-size: 0.84rem;
+      color: var(--cpe-l3-muted);
+      margin: 0 0 12px;
+    }
+  </style>
+</head>
+<body class="cpe-l3-body">
+  <main class="cpe-l3-page">
+    <header class="cpe-l3-top">
+      <div>
+        <span class="cpe-l3-tag">Study · Audioscript</span>
+        <h1 id="page-title">Workbook Track 1 — Listening Part 1</h1>
+        <p class="cpe-l3-lead" id="page-lead"></p>
+      </div>
+      <div class="cpe-l3-top-nav">
+        <a class="cpe-l3-script-pill" href="index.html?course=cpe">Exam task</a>
+        <a class="cpe-l3-back" id="back-link" href="index.html?course=cpe">&larr; Part 1</a>
+      </div>
+    </header>
+
+    <section class="cpe-l3-audio">
+      <label for="track-audio">Audio &mdash; <span id="track-label">Workbook Track 1</span></label>
+      <audio id="track-audio" controls preload="metadata"></audio>
+    </section>
+
+    <p class="cpe-l3-audioscript-kicker" id="as-kicker">Audioscript</p>
+    <p class="cpe-l3-audioscript-track" id="as-track">1</p>
+    <p class="cpe-l3-audioscript-key" id="as-speakers"></p>
+
+    <p class="cpe-l3-study-hint">Workbook script for Track 1. <strong>Pink highlights</strong> mark lines linked to questions 1&ndash;6. Listen on the exam page first.</p>
+
+    <div class="cpe-l3-transcript-wrap" id="transcript-root" aria-live="polite"></div>
+  </main>
+
+  <script src="../../../js/cpe-listening-p1-mc-data.js"></script>
+  <script src="../../../js/unit1-listening-part1-wb-track1-data.js"></script>
+  <script src="../../../js/cpe-listening-transcript-evidence.js"></script>
+  <script>
+(function () {
+  var PACK_ID = "u1_listen_p1_wb_track1";
+  var boot = window.__CPE_LISTENING_P1_MC__;
+  var pack = null;
+  var units = boot && boot.units ? boot.units : [];
+  for (var i = 0; i < units.length; i++) {
+    if (units[i] && units[i].id === PACK_ID) {
+      pack = units[i];
+      break;
+    }
+  }
+  if (!pack) return;
+
+  var audio = document.getElementById("track-audio");
+  if (audio && pack.audioSrc) audio.src = pack.audioSrc;
+
+  var trackLabel = document.getElementById("track-label");
+  if (trackLabel && pack.trackLabel) trackLabel.textContent = pack.trackLabel;
+
+  var meta = pack.transcriptMeta || {};
+  var kicker = document.getElementById("as-kicker");
+  if (kicker && meta.kicker) kicker.textContent = meta.kicker;
+  var sub = document.getElementById("page-lead");
+  if (sub && meta.subtitle) sub.textContent = meta.subtitle;
+  var asTrack = document.getElementById("as-track");
+  if (asTrack && pack.trackLabel) {
+    asTrack.textContent = pack.trackLabel.replace(/^Workbook\s+Track\s+/i, "");
+  }
+  var asSpeakers = document.getElementById("as-speakers");
+  if (asSpeakers && meta.speakerKey) asSpeakers.textContent = meta.speakerKey;
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  var root = document.getElementById("transcript-root");
+  var sections = pack.transcriptSections || [];
+  if (root && sections.length) {
+    root.innerHTML = sections
+      .map(function (sec) {
+        var ctx = sec.context
+          ? '<p class="cpe-l3-extract-ctx">' + esc(sec.context) + "</p>"
+          : "";
+        var body = (sec.paragraphs || [])
+          .map(function (p) {
+            return (
+              '<p class="cpe-l3-turn"><strong>' +
+              esc(p.speaker) +
+              ":</strong> " +
+              esc(p.text) +
+              "</p>"
+            );
+          })
+          .join("");
+        return (
+          '<section class="cpe-l3-transcript-extract">' +
+          "<h2>" +
+          esc(sec.heading || "") +
+          "</h2>" +
+          ctx +
+          body +
+          "</section>"
+        );
+      })
+      .join("");
+    if (window.CPE_LISTENING_TRANSCRIPT_EVIDENCE && pack.transcriptEvidence) {
+      window.CPE_LISTENING_TRANSCRIPT_EVIDENCE.paintRoot("transcript-root", pack.transcriptEvidence);
+    }
+  } else if (root) {
+    root.innerHTML = "<p>Transcript data did not load.</p>";
+  }
+})();
+  </script>
+</body>
+</html>

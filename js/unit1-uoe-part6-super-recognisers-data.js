@@ -1,5 +1,5 @@
 /**
- * Unit 1 · CPE UoE Part 6 — Super-recognisers (no answer key in pack).
+ * Unit 1 · CPE UoE Part 6 — Super-recognisers.
  */
 (function (W) {
   "use strict";
@@ -100,5 +100,16 @@
           "Most people fall somewhere in the middle, but a few possess either an exceptionally good or weak ability to identify faces. The 1&ndash;2% of the population at the very top are &lsquo;super-recognisers&rsquo; &ndash; people who only need the briefest glimpse to memorise a face, and who can then store that information for months, years, or even the rest of their lives.",
       },
     ],
+  /** Cohesion key (workbook — verified by paragraph links). Spare: C. */
+    key: {
+      1: "D",
+      2: "A",
+      3: "F",
+      4: "H",
+      5: "B",
+      6: "G",
+      7: "E",
+    },
+    spareLetter: "C",
   });
 })(typeof window !== "undefined" ? window : globalThis);

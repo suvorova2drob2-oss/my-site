@@ -7,6 +7,18 @@
     var uoeBack =
         "..%2F..%2Findex.html%3Fprep_stay%3D1%26screen%3Dunit1%26prep_open_folder%3Dprep_legacy_u1_uoe";
 
+    var part1Doppelganger = {
+        id: "u1_uoe_part1_doppelganger",
+        title: "Part 1 — Multiple-choice cloze (Me and my doppelganger)",
+        subtitle: "Workbook Unit 1 · example (0) uncanny · gaps 1–8",
+        kind: "prep-link",
+        href:
+            "use-of-english/part1-mc-cloze/index.html?course=cpe&context=unit1-p1-doppelganger&back=" +
+            uoeBack +
+            "&backLabel=" +
+            encodeURIComponent("Use of English — Level 1"),
+    };
+
     var part1FashionForRent = {
         id: "u1_uoe_part1_fashion_for_rent",
         title: "Part 1 — Multiple-choice cloze (Fashion for rent)",
@@ -48,8 +60,14 @@
             title: "Use of English",
             subtitle: "Unit 1 · Part 1 MC cloze · Part 2 open cloze · prepositions drill",
         },
-        seededTasks: [part1FashionForRent, part2JobTitles, prepositionsDrill],
-        taskIdsOrdered: [part1FashionForRent.id, part2JobTitles.id, prepositionsDrill.id],
+        seededTasks: [part1Doppelganger, part1FashionForRent, part2JobTitles, prepositionsDrill],
+        taskIdsOrdered: [
+            part1Doppelganger.id,
+            part1FashionForRent.id,
+            part2JobTitles.id,
+            prepositionsDrill.id,
+        ],
+        part1DoppelgangerTask: part1Doppelganger,
         part1FashionForRentTask: part1FashionForRent,
         part2JobTitlesTask: part2JobTitles,
         prepositionsDrillTask: prepositionsDrill,

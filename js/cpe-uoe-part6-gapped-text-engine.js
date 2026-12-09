@@ -1,11 +1,17 @@
 /**
  * CPE Use of English Part 6 — Gapped text (A–H → gaps 1–7).
- * No answer key required: Check confirms all gaps filled and seven distinct letters used.
+ * Optional pack.key (gap 1–7 → A–H). With a key, Check scores; without, Check only verifies seven distinct letters.
  *
  * mount({ rootId, pack })
  */
 (function (W) {
   "use strict";
+
+  var COMPACT_LAYOUT_MQ = "(max-width: 1024px)";
+
+  function isCompactLayout() {
+    return typeof window !== "undefined" && window.matchMedia(COMPACT_LAYOUT_MQ).matches;
+  }
 
   function esc(s) {
     return String(s || "")
@@ -35,6 +41,42 @@
     return n;
   }
 
+  function normalizeAnswerKey(pack) {
+    if (!pack) return null;
+    var raw = pack.key != null ? pack.key : pack.answerKey;
+    if (!raw) return null;
+    var out = {};
+    if (Array.isArray(raw)) {
+      raw.forEach(function (letter, idx) {
+        if (letter == null || letter === "") return;
+        out[String(idx + 1)] = String(letter).toUpperCase();
+      });
+      return Object.keys(out).length ? out : null;
+    }
+    if (typeof raw === "object") {
+      Object.keys(raw).forEach(function (k) {
+        if (raw[k] == null || raw[k] === "") return;
+        out[String(k)] = String(raw[k]).toUpperCase();
+      });
+      return Object.keys(out).length ? out : null;
+    }
+    return null;
+  }
+
+  function spareLetterFromKey(keyMap, fragments) {
+    if (!keyMap || !fragments || !fragments.length) return "";
+    var used = {};
+    Object.keys(keyMap).forEach(function (gn) {
+      used[keyMap[gn]] = true;
+    });
+    var spare = "";
+    fragments.forEach(function (fr) {
+      var L = String(fr.letter || "").toUpperCase();
+      if (L && !used[L]) spare = L;
+    });
+    return spare;
+  }
+
   function renderPassageHtml(pack) {
     var html = "";
     if (pack.passageHead) {
@@ -58,6 +100,59 @@
       html += '<p class="cpe-p6-source">' + pack.sourceLine + "</p>";
     }
     return html;
+  }
+
+  function mountBankPanel(opts) {
+    var bankCol = opts.bankCol;
+    var bankEl = opts.bankEl;
+    var fragsEl = opts.fragsEl;
+    if (!bankCol || !bankEl || !fragsEl) return;
+
+    bankCol.classList.add("cpe-p6-bank-col--dock");
+    document.body.classList.remove("cpe-p6-body--bank-float");
+
+    var head = bankEl.querySelector(".cpe-p6-bank-head");
+    if (!head) {
+      head = document.createElement("div");
+      head.className = "cpe-p6-bank-head";
+      head.innerHTML = '<h2>Paragraphs A&ndash;H</h2>';
+      var hint = bankEl.querySelector(".cpe-p6-bank-hint");
+      if (hint) bankEl.insertBefore(head, hint);
+      else bankEl.insertBefore(head, fragsEl);
+    }
+
+    var preview = document.getElementById("cpe-p6-selected-preview");
+    if (!preview) {
+      preview = document.createElement("div");
+      preview.id = "cpe-p6-selected-preview";
+      preview.className = "cpe-p6-selected-preview";
+      preview.hidden = true;
+      preview.innerHTML =
+        '<div class="cpe-p6-selected-preview__label">Selected paragraph</div>' +
+        '<div class="cpe-p6-selected-preview__body" id="cpe-p6-selected-preview-body"></div>' +
+        '<button type="button" class="cpe-p6-selected-preview__close" id="cpe-p6-selected-preview-close" aria-label="Clear selection">Clear</button>';
+      document.body.appendChild(preview);
+    }
+    var previewBody = document.getElementById("cpe-p6-selected-preview-body");
+    var previewClose = document.getElementById("cpe-p6-selected-preview-close");
+
+    return {
+      setSelectedPreview: function (letter, htmlText) {
+        if (!preview || !previewBody) return;
+        if (!letter) {
+          preview.hidden = true;
+          return;
+        }
+        preview.hidden = false;
+        previewBody.innerHTML =
+          '<span class="cpe-p6-frag-letter">' +
+          esc(letter) +
+          '</span><span class="cpe-p6-frag-text">' +
+          (htmlText || "") +
+          "</span>";
+      },
+      previewClose: previewClose,
+    };
   }
 
   function renderFragList(pack, container, compact) {
@@ -104,9 +199,14 @@
     }
 
     var totalGaps = gapCount(U);
+    var answerKey = normalizeAnswerKey(U);
+    var spareLetter =
+      String(U.spareLetter || U.extraLetter || "").toUpperCase() ||
+      spareLetterFromKey(answerKey, U.fragments);
     var answers = {};
     var selectedLetter = null;
     var locked = false;
+    var gradeByGap = {};
     var msgEl = null;
 
     root.innerHTML =
@@ -120,16 +220,40 @@
       '<div id="cpe-p6-msg" class="cpe-p6-msg" hidden aria-live="polite"></div>' +
       "</div>" +
       '<aside class="cpe-p6-bank-col" aria-label="Paragraph bank">' +
-      '<div class="cpe-p6-bank">' +
-      "<h2>Paragraphs A&ndash;H</h2>" +
+      '<div class="cpe-p6-bank" id="cpe-p6-bank">' +
       '<p class="cpe-p6-bank-hint">Tap a paragraph letter, then tap a gap (1&ndash;7). One paragraph is extra.</p>' +
-      '<div id="cpe-p6-frags"></div>' +
+      '<div id="cpe-p6-frags" class="cpe-p6-frags-scroll"></div>' +
       "</div></aside></div>";
 
     var passageEl = document.getElementById("cpe-p6-passage");
     var fragsEl = document.getElementById("cpe-p6-frags");
+    var bankCol = root.querySelector(".cpe-p6-bank-col");
+    var bankEl = document.getElementById("cpe-p6-bank");
     var dockFrags = document.getElementById("cpe-p6-dock-chips");
     var dockStatus = document.getElementById("cpe-p6-dock-status");
+    var fragTextByLetter = {};
+    (U.fragments || []).forEach(function (fr) {
+      fragTextByLetter[String(fr.letter).toUpperCase()] = fr.text;
+    });
+
+    var bankUi = mountBankPanel({ bankCol: bankCol, bankEl: bankEl, fragsEl: fragsEl });
+
+    if (!document.getElementById("cpe-p6-mobile-sheet")) {
+      var sheet = document.createElement("div");
+      sheet.id = "cpe-p6-mobile-sheet";
+      sheet.className = "cpe-p6-mobile-sheet";
+      sheet.hidden = true;
+      sheet.innerHTML =
+        '<div class="cpe-p6-mobile-sheet__panel" role="dialog" aria-modal="true" aria-label="Paragraph text">' +
+        '<div class="cpe-p6-mobile-sheet__head">' +
+        "<span>Paragraph</span>" +
+        '<button type="button" class="cpe-p6-mobile-sheet__close" id="cpe-p6-mobile-sheet-close" aria-label="Close">×</button>' +
+        "</div>" +
+        '<div class="cpe-p6-mobile-sheet__body" id="cpe-p6-mobile-sheet-body"></div>' +
+        '<p class="cpe-p6-mobile-sheet__hint">Then tap gap 1–7 in the text.</p>' +
+        "</div>";
+      document.body.appendChild(sheet);
+    }
 
     if (passageEl) passageEl.innerHTML = renderPassageHtml(U);
     renderFragList(U, fragsEl, false);
@@ -167,6 +291,10 @@
       }
     }
 
+    function clearGrade() {
+      gradeByGap = {};
+    }
+
     function syncGaps() {
       root.querySelectorAll(".cpe-p6-gap[data-gap]").forEach(function (gap) {
         var n = gap.getAttribute("data-gap");
@@ -174,20 +302,68 @@
         gap.textContent = val || n;
         gap.classList.toggle("is-filled", !!val);
         gap.classList.toggle("is-locked", locked);
+        var grade = gradeByGap[n];
+        gap.classList.toggle("is-correct", grade === "ok");
+        gap.classList.toggle("is-wrong", grade === "bad");
       });
+    }
+
+    function scrollFragIntoView(L) {
+      if (!fragsEl || !L) return;
+      var card = fragsEl.querySelector('.cpe-p6-frag[data-letter="' + L + '"]');
+      if (card && card.scrollIntoView) {
+        card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+
+    function updateSelectedPreview() {
+      if (!bankUi) return;
+      if (!selectedLetter) {
+        bankUi.setSelectedPreview(null);
+        return;
+      }
+      bankUi.setSelectedPreview(selectedLetter, fragTextByLetter[selectedLetter] || "");
     }
 
     function selectLetter(L) {
       if (locked) return;
       selectedLetter = selectedLetter === L ? null : L;
       syncFrags();
+      updateSelectedPreview();
+      if (selectedLetter) scrollFragIntoView(selectedLetter);
+    }
+
+    var mobileSheet = document.getElementById("cpe-p6-mobile-sheet");
+    var mobileSheetBody = document.getElementById("cpe-p6-mobile-sheet-body");
+    var mobileSheetClose = document.getElementById("cpe-p6-mobile-sheet-close");
+
+    function openMobileSheet(L) {
+      if (!mobileSheet || !mobileSheetBody) return;
+      mobileSheet.hidden = false;
+      document.body.classList.add("cpe-p6-body--sheet-open");
+      mobileSheetBody.innerHTML =
+        '<span class="cpe-p6-frag-letter">' +
+        esc(L) +
+        '</span><span class="cpe-p6-frag-text">' +
+        (fragTextByLetter[L] || "") +
+        "</span>";
+    }
+
+    function closeMobileSheet() {
+      if (!mobileSheet) return;
+      mobileSheet.hidden = true;
+      document.body.classList.remove("cpe-p6-body--sheet-open");
     }
 
     function handleFragClick(e) {
       var el = e.target.closest("[data-letter]");
       if (!el || el.classList.contains("is-used")) return;
-      selectLetter(el.getAttribute("data-letter"));
+      var L = el.getAttribute("data-letter");
+      selectLetter(L);
       if (msgEl) msgEl.hidden = true;
+      if (isCompactLayout() && el.classList.contains("cpe-p6-dock-chip")) {
+        openMobileSheet(L);
+      }
     }
 
     function handleGapClick(e) {
@@ -195,9 +371,15 @@
       var gap = e.target.closest(".cpe-p6-gap[data-gap]");
       if (!gap) return;
       var n = gap.getAttribute("data-gap");
+      root.querySelectorAll(".cpe-p6-gap.is-target").forEach(function (g) {
+        g.classList.remove("is-target");
+      });
+      gap.classList.add("is-target");
       if (answers[n]) {
         delete answers[n];
         selectedLetter = null;
+        locked = false;
+        clearGrade();
         syncGaps();
         syncFrags();
         if (msgEl) msgEl.hidden = true;
@@ -206,6 +388,8 @@
       if (!selectedLetter) return;
       answers[n] = selectedLetter;
       selectedLetter = null;
+      locked = false;
+      clearGrade();
       syncGaps();
       syncFrags();
       if (msgEl) msgEl.hidden = true;
@@ -214,6 +398,21 @@
     if (fragsEl) fragsEl.addEventListener("click", handleFragClick);
     if (dockFrags) dockFrags.addEventListener("click", handleFragClick);
     if (passageEl) passageEl.addEventListener("click", handleGapClick);
+
+    if (bankUi && bankUi.previewClose) {
+      bankUi.previewClose.addEventListener("click", function () {
+        selectedLetter = null;
+        syncFrags();
+        updateSelectedPreview();
+      });
+    }
+
+    if (mobileSheetClose) mobileSheetClose.addEventListener("click", closeMobileSheet);
+    if (mobileSheet) {
+      mobileSheet.addEventListener("click", function (e) {
+        if (e.target === mobileSheet) closeMobileSheet();
+      });
+    }
 
     var checkBtn = document.getElementById("cpe-p6-check");
     if (checkBtn) {
@@ -249,11 +448,67 @@
           msgEl.textContent = "Use " + totalGaps + " different paragraph letters.";
           return;
         }
+
+        if (!answerKey) {
+          msgEl.className = "cpe-p6-msg is-ok";
+          msgEl.innerHTML =
+            "<strong>All " +
+            totalGaps +
+            " gaps filled.</strong> Seven paragraphs used — one letter (A–H) left over.";
+          locked = true;
+          syncGaps();
+          syncFrags();
+          return;
+        }
+
+        var correct = 0;
+        var wrongNums = [];
+        clearGrade();
+        for (n = 1; n <= totalGaps; n++) {
+          var got = String(answers[n] || "").toUpperCase();
+          var exp = String(answerKey[String(n)] || "").toUpperCase();
+          if (got && exp && got === exp) {
+            gradeByGap[String(n)] = "ok";
+            correct++;
+          } else {
+            gradeByGap[String(n)] = "bad";
+            wrongNums.push(n);
+          }
+        }
+
+        if (wrongNums.length) {
+          msgEl.className = "cpe-p6-msg is-warn";
+          var wrongHtml = wrongNums
+            .map(function (gn) {
+              var expL = answerKey[String(gn)] || "?";
+              return "gap " + gn + " → " + expL;
+            })
+            .join("; ");
+          msgEl.innerHTML =
+            "<strong>" +
+            correct +
+            " / " +
+            totalGaps +
+            " correct.</strong> Check: " +
+            wrongHtml +
+            ". Tap a filled gap to change it.";
+          locked = false;
+          syncGaps();
+          syncFrags();
+          return;
+        }
+
         msgEl.className = "cpe-p6-msg is-ok";
+        var spareBit = spareLetter
+          ? " Paragraph <strong>" + esc(spareLetter) + "</strong> is not used."
+          : "";
         msgEl.innerHTML =
-          "<strong>All " +
+          "<strong>All correct — " +
           totalGaps +
-          " gaps filled.</strong> Seven paragraphs used — one letter (A–H) left over. Compare with your coursebook key when you have it.";
+          " / " +
+          totalGaps +
+          ".</strong>" +
+          spareBit;
         locked = true;
         syncGaps();
         syncFrags();
@@ -266,14 +521,20 @@
         answers = {};
         selectedLetter = null;
         locked = false;
+        clearGrade();
         if (msgEl) msgEl.hidden = true;
         syncGaps();
         syncFrags();
+        updateSelectedPreview();
+        root.querySelectorAll(".cpe-p6-gap.is-target").forEach(function (g) {
+          g.classList.remove("is-target");
+        });
       });
     }
 
     syncGaps();
     syncFrags();
+    updateSelectedPreview();
   }
 
   W.CPE_UOE_PART6_GT = { mount: mount };

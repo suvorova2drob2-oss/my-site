@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 &mdash; Feelings: A joke too far (CPE Prep)</title>
+  <style>
+    :root {
+      --panel: #1d2b4a;
+      --line: #324a71;
+      --text: #e8f0ff;
+      --muted: #9bb0d3;
+      --accent: #56ccf2;
+      --ok: #36d399;
+      --bad: #f87171;
+      --rose: #fda4af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: linear-gradient(180deg, #09122a 0%, #101d3c 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+    }
+    .page {
+      width: min(920px, 100%);
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .top h1 { font-size: 1.22rem; line-height: 1.3; max-width: 36rem; }
+    .back { color: var(--accent); text-decoration: none; font-weight: 600; white-space: nowrap; }
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 8px;
+    }
+    .instr { font-size: 0.94rem; line-height: 1.6; color: #c5d4ef; margin-bottom: 18px; }
+    .story-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin-bottom: 14px;
+    }
+    .story {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #d8e4fb;
+    }
+    .story p { margin-bottom: 1rem; }
+    .story p:last-child { margin-bottom: 0; }
+    .gap-input {
+      display: inline-block;
+      width: 5.2rem;
+      max-width: 28vw;
+      padding: 4px 8px;
+      margin: 0 3px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    .gap-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(86, 204, 242, 0.25);
+    }
+    .gap-input.is-ok { border-color: var(--ok); background: rgba(54, 211, 153, 0.12); }
+    .gap-input.is-bad { border-color: var(--bad); background: rgba(248, 113, 113, 0.12); }
+    .gap-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      vertical-align: super;
+      margin-right: 1px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-check { background: linear-gradient(135deg, #0891b2, #2563eb); color: #fff; }
+    .btn-reset { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--line); }
+    .btn-sol { background: rgba(254, 240, 138, 0.15); color: #fef08a; border: 1px solid rgba(254, 240, 138, 0.35); display: none; }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { border: 1px solid rgba(54, 211, 153, 0.45); background: rgba(54, 211, 153, 0.1); }
+    .feedback.bad { border: 1px solid rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.08); }
+    details.reflect {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #c5d4ef;
+    }
+    details.reflect summary { cursor: pointer; font-weight: 700; color: #bae6fd; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div>
+        <p class="kicker">Vocabulary &middot; Feelings and emotions</p>
+        <h1>Exercise 2 &mdash; A joke too far</h1>
+      </div>
+      <a class="back" id="back-link" href="../index.html?course=cpe&amp;backLabel=Vocabulary%20%E2%80%94%20Level%201">&larr; Vocabulary</a>
+    </header>
+
+    <p class="instr">
+      <strong>2</strong> Complete the story with <strong>one word</strong> in each space. What do you notice about the middle paragraph?
+    </p>
+
+    <h2 class="story-title">A joke too far</h2>
+    <div class="story" id="story-root"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-check" id="btnCheck">Check answers</button>
+      <button type="button" class="btn btn-reset" id="btnReset">Reset</button>
+      <button type="button" class="btn btn-sol" id="btnSol">Show solution</button>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <details class="reflect" id="reflect" hidden>
+      <summary>What about the middle paragraph?</summary>
+      <p>
+        The first and last parts of the story are mainly in the <strong>past</strong>, but the middle paragraph (from &lsquo;So, when we spot him&hellip;&rsquo;) switches to the <strong>present</strong>
+        &mdash; as if the writer is reliving the prank moment by moment. That makes the scene feel more immediate and dramatic.
+      </p>
+    </details>
+  </main>
+
+  <script>
+(function () {
+  var KEY = {
+    1: "down",
+    2: "heels",
+    3: "in",
+    4: "out",
+    5: "bits",
+    6: "went",
+    7: "rage",
+  };
+
+  var PARAS = [
+    'Me and my mates are always playing pranks on each other. I guess it&rsquo;s a kind of male-bonding thing &ndash; it makes us feel like a close-knit group. A few weeks ago, we noticed that one of the guys, Adam, seemed a bit <span class="gap-num">1</span><input type="text" class="gap-input" id="gap-1" autocomplete="off" spellcheck="false" aria-label="Gap 1" /> in the dumps, so we decided to cheer him up with a prank. We considered sending him a message from an attractive stranger claiming to have fallen head over <span class="gap-num">2</span><input type="text" class="gap-input" id="gap-2" autocomplete="off" spellcheck="false" aria-label="Gap 2" /> in love with him, but figured he&rsquo;d see through that in no time. We wanted something more dramatic.',
+    'So, when we spot him sitting alone in the park, deeply engrossed <span class="gap-num">3</span><input type="text" class="gap-input" id="gap-3" autocomplete="off" spellcheck="false" aria-label="Gap 3" /> something on his phone, we spring into action. We sneak up behind him, throw a blanket over his head and start carrying him away. He&rsquo;s scared <span class="gap-num">4</span><input type="text" class="gap-input" id="gap-4" autocomplete="off" spellcheck="false" aria-label="Gap 4" /> of his wits &ndash; he genuinely believes he&rsquo;s being kidnapped. And of course, we&rsquo;re chuffed to <span class="gap-num">5</span><input type="text" class="gap-input" id="gap-5" autocomplete="off" spellcheck="false" aria-label="Gap 5" />, because our plan&rsquo;s worked. We&rsquo;ve even caught it on camera.',
+    'When he heard us all laughing, he quickly twigged what had happened, but instead of seeing the funny side, he actually <span class="gap-num">6</span><input type="text" class="gap-input" id="gap-6" autocomplete="off" spellcheck="false" aria-label="Gap 6" /> ballistic. I mean, he wasn&rsquo;t just a bit angry; he was absolutely apoplectic with <span class="gap-num">7</span><input type="text" class="gap-input" id="gap-7" autocomplete="off" spellcheck="false" aria-label="Gap 7" />. Our prank had backfired and we all felt deeply embarrassed. I was convinced our pranking days were over &hellip; until last week, when Adam got his revenge on us &hellip;',
+  ];
+
+  document.getElementById("story-root").innerHTML = PARAS.map(function (html) {
+    return "<p>" + html + "</p>";
+  }).join("");
+
+  function norm(s) {
+    return String(s || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\u2019/g, "'")
+      .replace(/\s+/g, " ");
+  }
+
+  var fb = document.getElementById("feedback");
+  var btnSol = document.getElementById("btnSol");
+  var reflect = document.getElementById("reflect");
+
+  for (var n = 1; n <= 7; n++) {
+    document.getElementById("gap-" + n).addEventListener("input", function () {
+      this.classList.remove("is-ok", "is-bad");
+      fb.className = "feedback";
+      fb.textContent = "";
+      btnSol.style.display = "none";
+      reflect.hidden = true;
+    });
+  }
+
+  document.getElementById("btnCheck").addEventListener("click", function () {
+    var ok = 0;
+    var missing = [];
+    for (var i = 1; i <= 7; i++) {
+      var el = document.getElementById("gap-" + i);
+      el.classList.remove("is-ok", "is-bad");
+      var raw = el.value;
+      if (!raw.trim()) {
+        missing.push(i);
+        continue;
+      }
+      if (norm(raw) === norm(KEY[i])) {
+        ok++;
+        el.classList.add("is-ok");
+      } else {
+        el.classList.add("is-bad");
+      }
+    }
+    if (missing.length) {
+      fb.textContent = "Fill gap(s): " + missing.join(", ") + ".";
+      fb.className = "feedback show bad";
+      return;
+    }
+    if (ok === 7) {
+      fb.innerHTML = "<strong>Excellent &mdash; 7 / 7.</strong> Open the note below about the middle paragraph.";
+      fb.className = "feedback show ok";
+      reflect.hidden = false;
+      btnSol.style.display = "none";
+    } else {
+      fb.innerHTML = "<strong>Score: " + ok + " / 7.</strong> Check the highlighted gaps.";
+      fb.className = "feedback show bad";
+      btnSol.style.display = "inline-block";
+    }
+  });
+
+  document.getElementById("btnReset").addEventListener("click", function () {
+    for (var i = 1; i <= 7; i++) {
+      var el = document.getElementById("gap-" + i);
+      el.value = "";
+      el.disabled = false;
+      el.classList.remove("is-ok", "is-bad");
+    }
+    fb.className = "feedback";
+    fb.textContent = "";
+    btnSol.style.display = "none";
+    reflect.hidden = true;
+  });
+
+  btnSol.addEventListener("click", function () {
+    for (var i = 1; i <= 7; i++) {
+      var el = document.getElementById("gap-" + i);
+      el.value = KEY[i];
+      el.disabled = true;
+      el.classList.add("is-ok");
+    }
+    fb.innerHTML = "<strong>Solution shown.</strong>";
+    fb.className = "feedback show ok";
+    reflect.hidden = false;
+    btnSol.style.display = "none";
+  });
+})();
+  </script>
+  <script src="../../../js/u1-vocab-course-context.js"></script>
+  <script src="../../../js/prep-course-profile.js"></script>
+</body>
+</html>
