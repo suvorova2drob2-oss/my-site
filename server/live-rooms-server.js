@@ -764,6 +764,10 @@ function staticCacheHeaders(res, filePath) {
       res.setHeader("Cache-Control", "no-cache");
       return;
     }
+    if (/mc1-u1-listening/i.test(filePath) && /\.js$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "no-cache");
+      return;
+    }
     res.setHeader("Cache-Control", "public, max-age=86400");
     return;
   }

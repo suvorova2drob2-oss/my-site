@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../../../css/mastering-b2-back-link.css" />
   <link rel="stylesheet" href="../../../../css/mastering-c1-strategy.css" />
   <link rel="stylesheet" href="../../../../css/unit1-lifestyle-phrases-drawer.css" />
+  <link rel="dns-prefetch" href="https://storage.yandexcloud.net" />
   <style>
     .mc1-track-mark { color: #e9a77f; font-weight: 800; }
     .mc1-l1-expect {
@@ -69,12 +70,15 @@
       <p>In the exam, you hear each extract twice before the next one is played.</p>
     </aside>
 
-    <section class="cpe-l3-audio cpe-l3-audio--pending" id="audio-section">
+    <section class="cpe-l3-audio" id="audio-section">
       <label for="track-audio">Audio &mdash; <span id="track-label">Track 1.1</span></label>
-      <p class="cpe-l3-audio-pending-note" id="audio-pending">
-        Audio will be added here soon. You can read the questions now; playback will appear when the track is ready.
-      </p>
-      <audio id="track-audio" controls preload="none" hidden></audio>
+      <audio
+        id="track-audio"
+        controls
+        preload="metadata"
+        src="https://storage.yandexcloud.net/cpeaudio/mastering%20c1/RfC1A_SB_Track%201.1.mp3"
+      ></audio>
+      <p class="cpe-l3-audio-pending-note" id="audio-load-err" hidden></p>
     </section>
 
     <p class="cpe-l3-instr" id="page-instr"></p>
@@ -87,25 +91,34 @@
     </section>
   </main>
 
-  <script src="../../../../js/mc1-u1-listening-p1-data.js"></script>
-  <script src="../../../../js/cpe-listening-p1-mc-engine.js"></script>
+  <script src="../../../../js/mc1-u1-listening-p1-data.js?v=mc1-audio-3"></script>
+  <script src="../../../../js/cpe-listening-p1-mc-engine.js?v=mc1-audio-3"></script>
   <script src="../../../../js/mastering-c1-strategy.js"></script>
   <script>
 (function () {
   var pack = window.MC1_U1_LISTENING_P1_PACK;
-  if (!pack || !window.CPE_LISTENING_P1_MC) return;
-
-  var audioSection = document.getElementById("audio-section");
-  var audioPending = document.getElementById("audio-pending");
+  var app = document.getElementById("mc1-l1-app");
   var audio = document.getElementById("track-audio");
+  var errEl = document.getElementById("audio-load-err");
 
-  if (pack.audioSrc) {
-    if (audioPending) audioPending.style.display = "none";
-    if (audio) {
-      audio.hidden = false;
-      audio.src = pack.audioSrc;
-    }
-    if (audioSection) audioSection.classList.remove("cpe-l3-audio--pending");
+  if (pack && pack.audioSrc && audio) audio.src = pack.audioSrc;
+  if (audio) {
+    audio.addEventListener("error", function () {
+      if (errEl) {
+        errEl.hidden = false;
+        errEl.textContent =
+          "Не удалось загрузить mp3 с storage.yandexcloud.net — проверьте интернет или VPN.";
+      }
+    });
+  }
+
+  if (!pack) {
+    if (app) app.innerHTML = "<p class=\"cpe-l3-instr\">Task data did not load. Refresh the page (Ctrl+F5).</p>";
+    return;
+  }
+  if (!window.CPE_LISTENING_P1_MC) {
+    if (app) app.innerHTML = "<p class=\"cpe-l3-instr\">Listening engine did not load. Refresh the page (Ctrl+F5).</p>";
+    return;
   }
 
   var instr = document.getElementById("page-instr");
