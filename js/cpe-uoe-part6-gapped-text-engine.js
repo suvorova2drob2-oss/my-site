@@ -102,20 +102,57 @@
     return html;
   }
 
+  var BANK_LAYOUT_KEY = "cpeP6BankLayoutV1";
+
+  function readBankLayout() {
+    try {
+      var raw = localStorage.getItem(BANK_LAYOUT_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeBankLayout(layout) {
+    try {
+      localStorage.setItem(BANK_LAYOUT_KEY, JSON.stringify(layout));
+    } catch (e) {}
+  }
+
+  function clamp(n, min, max) {
+    return Math.min(max, Math.max(min, n));
+  }
+
   function mountBankPanel(opts) {
     var bankCol = opts.bankCol;
     var bankEl = opts.bankEl;
     var fragsEl = opts.fragsEl;
     if (!bankCol || !bankEl || !fragsEl) return;
 
-    bankCol.classList.add("cpe-p6-bank-col--dock");
-    document.body.classList.remove("cpe-p6-body--bank-float");
+    var layout = readBankLayout() || {};
+    var mode = layout.mode === "dock" ? "dock" : "float";
+    var floatW = clamp(Number(layout.w) || 360, 280, 520);
+    var floatH = clamp(Number(layout.h) || 440, 280, 720);
+    var floatX = Number(layout.x);
+    var floatY = Number(layout.y);
+    if (!isFinite(floatX) || !isFinite(floatY)) {
+      floatX = Math.max(12, window.innerWidth - floatW - 20);
+      floatY = 96;
+    }
 
     var head = bankEl.querySelector(".cpe-p6-bank-head");
     if (!head) {
       head = document.createElement("div");
       head.className = "cpe-p6-bank-head";
-      head.innerHTML = '<h2>Paragraphs A&ndash;H</h2>';
+      head.innerHTML =
+        '<div class="cpe-p6-bank-head-main">' +
+        '<span class="cpe-p6-bank-drag-handle" title="Drag to move" aria-hidden="true">⠿</span>' +
+        "<h2>Paragraphs A&ndash;H</h2>" +
+        "</div>" +
+        '<div class="cpe-p6-bank-layout" role="group" aria-label="Panel position">' +
+        '<button type="button" class="cpe-p6-bank-layout-btn" data-layout="float" title="Floating panel">Float</button>' +
+        '<button type="button" class="cpe-p6-bank-layout-btn" data-layout="dock" title="Dock on the right">Dock</button>' +
+        "</div>";
       var hint = bankEl.querySelector(".cpe-p6-bank-hint");
       if (hint) bankEl.insertBefore(head, hint);
       else bankEl.insertBefore(head, fragsEl);
@@ -135,6 +172,137 @@
     }
     var previewBody = document.getElementById("cpe-p6-selected-preview-body");
     var previewClose = document.getElementById("cpe-p6-selected-preview-close");
+
+    function applyMode() {
+      if (isCompactLayout()) {
+        mode = "dock";
+      }
+      bankCol.classList.toggle("cpe-p6-bank-col--dock", mode === "dock");
+      bankCol.classList.toggle("cpe-p6-bank-col--float", mode === "float");
+      bankEl.classList.toggle("cpe-p6-bank--floating", mode === "float");
+      head.querySelectorAll("[data-layout]").forEach(function (btn) {
+        var on = btn.getAttribute("data-layout") === mode;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (mode === "float") {
+        bankCol.style.width = floatW + "px";
+        bankEl.style.width = "100%";
+        bankEl.style.height = floatH + "px";
+        bankCol.style.left = floatX + "px";
+        bankCol.style.top = floatY + "px";
+        document.body.classList.add("cpe-p6-body--bank-float");
+      } else {
+        bankCol.style.width = "";
+        bankCol.style.left = "";
+        bankCol.style.top = "";
+        bankEl.style.width = "";
+        bankEl.style.height = "";
+        document.body.classList.remove("cpe-p6-body--bank-float");
+      }
+      saveLayout();
+    }
+
+    function saveLayout() {
+      writeBankLayout({
+        mode: mode,
+        x: floatX,
+        y: floatY,
+        w: floatW,
+        h: floatH,
+      });
+    }
+
+    head.addEventListener("click", function (e) {
+      var layBtn = e.target.closest("[data-layout]");
+      if (!layBtn) return;
+      mode = layBtn.getAttribute("data-layout") === "dock" ? "dock" : "float";
+      applyMode();
+    });
+
+    var drag = { on: false, sx: 0, sy: 0, ox: 0, oy: 0 };
+    var resize = { on: false, sx: 0, sy: 0, ow: 0, oh: 0 };
+
+    head.addEventListener("pointerdown", function (e) {
+      if (mode !== "float") return;
+      if (e.target.closest("[data-layout], .cpe-p6-bank-layout-btn, button")) return;
+      if (!e.target.closest(".cpe-p6-bank-head-main, .cpe-p6-bank-drag-handle")) return;
+      drag.on = true;
+      drag.sx = e.clientX;
+      drag.sy = e.clientY;
+      drag.ox = floatX;
+      drag.oy = floatY;
+      head.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    head.addEventListener("pointermove", function (e) {
+      if (!drag.on || mode !== "float") return;
+      floatX = clamp(drag.ox + (e.clientX - drag.sx), 8, window.innerWidth - floatW - 8);
+      floatY = clamp(drag.oy + (e.clientY - drag.sy), 8, window.innerHeight - 48);
+      bankCol.style.left = floatX + "px";
+      bankCol.style.top = floatY + "px";
+    });
+    head.addEventListener("pointerup", function (e) {
+      if (!drag.on) return;
+      drag.on = false;
+      try {
+        head.releasePointerCapture(e.pointerId);
+      } catch (err) {}
+      saveLayout();
+    });
+    head.addEventListener("pointercancel", function () {
+      drag.on = false;
+      saveLayout();
+    });
+
+    var resizeHandle = bankEl.querySelector(".cpe-p6-bank-resize");
+    if (!resizeHandle) {
+      resizeHandle = document.createElement("div");
+      resizeHandle.className = "cpe-p6-bank-resize";
+      resizeHandle.setAttribute("aria-hidden", "true");
+      resizeHandle.title = "Resize";
+      bankEl.appendChild(resizeHandle);
+    }
+    resizeHandle.addEventListener("pointerdown", function (e) {
+      if (mode !== "float") return;
+      resize.on = true;
+      resize.sx = e.clientX;
+      resize.sy = e.clientY;
+      resize.ow = floatW;
+      resize.oh = floatH;
+      resizeHandle.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    resizeHandle.addEventListener("pointermove", function (e) {
+      if (!resize.on || mode !== "float") return;
+      floatW = clamp(resize.ow + (e.clientX - resize.sx), 280, 520);
+      floatH = clamp(resize.oh + (e.clientY - resize.sy), 280, 720);
+      bankCol.style.width = floatW + "px";
+      bankEl.style.height = floatH + "px";
+      floatX = clamp(floatX, 8, window.innerWidth - floatW - 8);
+      floatY = clamp(floatY, 8, window.innerHeight - 48);
+      bankCol.style.left = floatX + "px";
+      bankCol.style.top = floatY + "px";
+    });
+    resizeHandle.addEventListener("pointerup", function (e) {
+      if (!resize.on) return;
+      resize.on = false;
+      try {
+        resizeHandle.releasePointerCapture(e.pointerId);
+      } catch (err) {}
+      saveLayout();
+    });
+
+    window.addEventListener("resize", function () {
+      if (mode !== "float") return;
+      floatX = clamp(floatX, 8, window.innerWidth - floatW - 8);
+      floatY = clamp(floatY, 8, window.innerHeight - 48);
+      bankCol.style.left = floatX + "px";
+      bankCol.style.top = floatY + "px";
+    });
+
+    applyMode();
 
     return {
       setSelectedPreview: function (letter, htmlText) {
@@ -205,15 +373,22 @@
       spareLetterFromKey(answerKey, U.fragments);
     var answers = {};
     var selectedLetter = null;
+    var pendingGap = null;
     var locked = false;
+    var reviewMode = false;
     var gradeByGap = {};
     var msgEl = null;
 
     root.innerHTML =
-      '<div class="cpe-p6-workspace">' +
+      '<div class="cpe-p6-workspace" id="cpe-p6-workspace">' +
       '<div class="cpe-p6-passage-col">' +
+      '<div id="cpe-p6-review-bar" class="cpe-p6-review-bar" hidden>' +
+      "<p><strong>Full text</strong> — read with your paragraphs in place. Use <strong>Change</strong> on any block to edit that gap.</p>" +
+      '<button type="button" id="cpe-p6-exit-review" class="cpe-p6-btn cpe-p6-btn--reset">Back to exam mode</button>' +
+      "</div>" +
       '<article class="cpe-p6-passage" id="cpe-p6-passage" aria-label="Gapped text"></article>' +
       '<div class="cpe-p6-actions">' +
+      '<button type="button" id="cpe-p6-review" class="cpe-p6-btn cpe-p6-btn--review" disabled>Read full text</button>' +
       '<button type="button" id="cpe-p6-check" class="cpe-p6-btn cpe-p6-btn--check">Check</button>' +
       '<button type="button" id="cpe-p6-reset" class="cpe-p6-btn cpe-p6-btn--reset">Clear all</button>' +
       "</div>" +
@@ -235,6 +410,11 @@
     (U.fragments || []).forEach(function (fr) {
       fragTextByLetter[String(fr.letter).toUpperCase()] = fr.text;
     });
+
+    var workspaceEl = document.getElementById("cpe-p6-workspace");
+    var reviewBar = document.getElementById("cpe-p6-review-bar");
+    var reviewBtn = document.getElementById("cpe-p6-review");
+    var exitReviewBtn = document.getElementById("cpe-p6-exit-review");
 
     var bankUi = mountBankPanel({ bankCol: bankCol, bankEl: bankEl, fragsEl: fragsEl });
 
@@ -268,6 +448,109 @@
       return used;
     }
 
+    function filledGapCount() {
+      var c = 0;
+      var gi;
+      for (gi = 1; gi <= totalGaps; gi++) {
+        if (answers[String(gi)]) c++;
+      }
+      return c;
+    }
+
+    function syncPendingGaps() {
+      root.querySelectorAll(".cpe-p6-gap[data-gap]").forEach(function (gap) {
+        var n = gap.getAttribute("data-gap");
+        gap.classList.toggle("is-pending", !reviewMode && pendingGap === n);
+      });
+    }
+
+    function syncReviewBtn() {
+      if (!reviewBtn) return;
+      reviewBtn.disabled = filledGapCount() !== totalGaps || reviewMode;
+    }
+
+    function renderAssembledPassage() {
+      var html = "";
+      if (U.passageHead) {
+        html += '<p class="cpe-p6-passage-head">' + U.passageHead + "</p>";
+      }
+      (U.blocks || []).forEach(function (b) {
+        if (b.gap != null) {
+          var gn = String(b.gap);
+          var L = answers[gn] || "?";
+          var body = fragTextByLetter[L] || "";
+          html +=
+            '<section class="cpe-p6-review-insert" data-gap="' +
+            esc(gn) +
+            '">' +
+            '<div class="cpe-p6-review-insert__meta">Gap ' +
+            esc(gn) +
+            " · " +
+            esc(L) +
+            "</div>" +
+            '<div class="cpe-p6-review-insert__body">' +
+            body +
+            "</div>" +
+            '<button type="button" class="cpe-p6-review-change" data-gap="' +
+            esc(gn) +
+            '">Change paragraph</button>' +
+            "</section>";
+        } else if (b.html) {
+          html += "<p>" + b.html + "</p>";
+        }
+      });
+      if (U.sourceLine) {
+        html += '<p class="cpe-p6-source">' + U.sourceLine + "</p>";
+      }
+      return html;
+    }
+
+    function enterReviewMode() {
+      if (filledGapCount() !== totalGaps) return;
+      reviewMode = true;
+      selectedLetter = null;
+      pendingGap = null;
+      if (workspaceEl) workspaceEl.classList.add("is-review");
+      if (reviewBar) reviewBar.hidden = false;
+      if (passageEl) {
+        passageEl.classList.add("cpe-p6-passage--assembled");
+        passageEl.innerHTML = renderAssembledPassage();
+      }
+      syncReviewBtn();
+      syncFrags();
+      updateSelectedPreview();
+      if (msgEl) msgEl.hidden = true;
+    }
+
+    function exitReviewMode(focusGap) {
+      reviewMode = false;
+      if (workspaceEl) workspaceEl.classList.remove("is-review");
+      if (reviewBar) reviewBar.hidden = true;
+      if (passageEl) {
+        passageEl.classList.remove("cpe-p6-passage--assembled");
+        passageEl.innerHTML = renderPassageHtml(U);
+      }
+      syncGaps();
+      syncPendingGaps();
+      syncReviewBtn();
+      if (focusGap) {
+        locked = false;
+        clearGrade();
+        pendingGap = String(focusGap);
+        syncPendingGaps();
+        if (msgEl) {
+          msgEl.hidden = false;
+          msgEl.className = "cpe-p6-msg";
+          msgEl.textContent =
+            "Gap " + focusGap + " — choose a paragraph letter (or tap the gap again to cancel).";
+        }
+        var gapBtn = root.querySelector('.cpe-p6-gap[data-gap="' + focusGap + '"]');
+        if (gapBtn && gapBtn.scrollIntoView) {
+          gapBtn.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+      }
+    }
+
     function syncFrags() {
       var used = usedLetters();
       [fragsEl, dockFrags].forEach(function (container) {
@@ -277,7 +560,7 @@
           var isUsed = !!used[L] && selectedLetter !== L;
           el.classList.toggle("is-used", isUsed);
           el.classList.toggle("is-selected", selectedLetter === L);
-          if (el.disabled !== undefined) el.disabled = locked || isUsed;
+          el.setAttribute("aria-disabled", locked || reviewMode || isUsed ? "true" : "false");
         });
       });
       if (dockStatus) {
@@ -325,8 +608,42 @@
       bankUi.setSelectedPreview(selectedLetter, fragTextByLetter[selectedLetter] || "");
     }
 
+    function placeLetterInGap(gapNum, L) {
+      if (locked || reviewMode || !L) return false;
+      var gn = String(gapNum);
+      var used = usedLetters();
+      if (used[L] && answers[gn] !== L) return false;
+      answers[gn] = L;
+      selectedLetter = null;
+      pendingGap = null;
+      clearGrade();
+      syncGaps();
+      syncPendingGaps();
+      syncFrags();
+      syncReviewBtn();
+      updateSelectedPreview();
+      if (msgEl) msgEl.hidden = true;
+      return true;
+    }
+
     function selectLetter(L) {
-      if (locked) return;
+      if (locked || reviewMode) return;
+      var used = usedLetters();
+      if (used[L] && answers[pendingGap] !== L && selectedLetter !== L) {
+        if (msgEl) {
+          msgEl.hidden = false;
+          msgEl.className = "cpe-p6-msg is-warn";
+          msgEl.textContent =
+            "Paragraph " +
+            L +
+            " is already in a gap. Tap that filled gap to clear it first.";
+        }
+        return;
+      }
+      if (pendingGap) {
+        placeLetterInGap(pendingGap, L);
+        return;
+      }
       selectedLetter = selectedLetter === L ? null : L;
       syncFrags();
       updateSelectedPreview();
@@ -357,19 +674,31 @@
 
     function handleFragClick(e) {
       var el = e.target.closest("[data-letter]");
-      if (!el || el.classList.contains("is-used")) return;
+      if (!el || el.getAttribute("aria-disabled") === "true") return;
+      if (el.classList.contains("is-used")) return;
+      e.preventDefault();
+      e.stopPropagation();
       var L = el.getAttribute("data-letter");
       selectLetter(L);
-      if (msgEl) msgEl.hidden = true;
       if (isCompactLayout() && el.classList.contains("cpe-p6-dock-chip")) {
         openMobileSheet(L);
       }
     }
 
-    function handleGapClick(e) {
+    function handlePassageClick(e) {
+      if (reviewMode) {
+        var changeBtn = e.target.closest(".cpe-p6-review-change");
+        if (changeBtn) {
+          e.preventDefault();
+          exitReviewMode(changeBtn.getAttribute("data-gap"));
+        }
+        return;
+      }
       if (locked) return;
       var gap = e.target.closest(".cpe-p6-gap[data-gap]");
       if (!gap) return;
+      e.preventDefault();
+      e.stopPropagation();
       var n = gap.getAttribute("data-gap");
       root.querySelectorAll(".cpe-p6-gap.is-target").forEach(function (g) {
         g.classList.remove("is-target");
@@ -378,26 +707,35 @@
       if (answers[n]) {
         delete answers[n];
         selectedLetter = null;
+        pendingGap = null;
         locked = false;
         clearGrade();
         syncGaps();
+        syncPendingGaps();
         syncFrags();
+        syncReviewBtn();
         if (msgEl) msgEl.hidden = true;
         return;
       }
-      if (!selectedLetter) return;
-      answers[n] = selectedLetter;
-      selectedLetter = null;
-      locked = false;
-      clearGrade();
-      syncGaps();
-      syncFrags();
-      if (msgEl) msgEl.hidden = true;
+      if (selectedLetter) {
+        placeLetterInGap(n, selectedLetter);
+        gap.classList.remove("is-target");
+        return;
+      }
+      pendingGap = pendingGap === n ? null : n;
+      syncPendingGaps();
+      if (msgEl) {
+        msgEl.hidden = false;
+        msgEl.className = "cpe-p6-msg";
+        msgEl.textContent = pendingGap
+          ? "Gap " + n + " selected — now tap a paragraph letter."
+          : "Tap a gap, then a paragraph — or the other way round.";
+      }
     }
 
     if (fragsEl) fragsEl.addEventListener("click", handleFragClick);
     if (dockFrags) dockFrags.addEventListener("click", handleFragClick);
-    if (passageEl) passageEl.addEventListener("click", handleGapClick);
+    if (passageEl) passageEl.addEventListener("click", handlePassageClick);
 
     if (bankUi && bankUi.previewClose) {
       bankUi.previewClose.addEventListener("click", function () {
@@ -458,6 +796,7 @@
           locked = true;
           syncGaps();
           syncFrags();
+          syncReviewBtn();
           return;
         }
 
@@ -495,6 +834,7 @@
           locked = false;
           syncGaps();
           syncFrags();
+          syncReviewBtn();
           return;
         }
 
@@ -512,19 +852,35 @@
         locked = true;
         syncGaps();
         syncFrags();
+        syncReviewBtn();
+      });
+    }
+
+    if (reviewBtn) {
+      reviewBtn.addEventListener("click", function () {
+        if (!reviewBtn.disabled) enterReviewMode();
+      });
+    }
+    if (exitReviewBtn) {
+      exitReviewBtn.addEventListener("click", function () {
+        exitReviewMode();
       });
     }
 
     var resetBtn = document.getElementById("cpe-p6-reset");
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
+        if (reviewMode) exitReviewMode();
         answers = {};
         selectedLetter = null;
+        pendingGap = null;
         locked = false;
         clearGrade();
         if (msgEl) msgEl.hidden = true;
         syncGaps();
+        syncPendingGaps();
         syncFrags();
+        syncReviewBtn();
         updateSelectedPreview();
         root.querySelectorAll(".cpe-p6-gap.is-target").forEach(function (g) {
           g.classList.remove("is-target");
@@ -533,7 +889,9 @@
     }
 
     syncGaps();
+    syncPendingGaps();
     syncFrags();
+    syncReviewBtn();
     updateSelectedPreview();
   }
 

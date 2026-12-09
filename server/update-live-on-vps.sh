@@ -59,8 +59,9 @@ systemctl --no-pager --full status ege-live-rooms | head -n 12
 
 echo
 echo "OK. Open in Incognito (Ctrl+Shift+N):"
-echo "  http://77.110.113.165:8787/ege/ege-listening-matching.html"
-echo "  http://77.110.113.165:8787/games/GenkiUno/index.html"
-echo "  http://77.110.113.165:8787/clumsy/"
+echo "  http://213.165.60.8:8787/mastering-c1.html"
+echo "  http://213.165.60.8:8787/ege/ege-listening-matching.html"
+echo "  http://213.165.60.8:8787/games/GenkiUno/index.html"
+echo "  http://213.165.60.8:8787/clumsy/"
 echo "Live → Create room. Student link MUST contain ?room=CODE"
 echo "Hard refresh if needed: Ctrl+F5"

@@ -16,7 +16,7 @@ echo.
 echo  If login works you will see a Linux prompt. Type: exit
 echo  Then uploads will work with the same password.
 echo.
-echo  Host: ege  -^>  root@77.110.113.165
+echo  Host: ege  -^>  root@213.165.60.8
 echo.
 
 ssh -o PreferredAuthentications=password,keyboard-interactive -o PubkeyAuthentication=no ege

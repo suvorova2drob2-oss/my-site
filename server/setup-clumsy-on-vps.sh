@@ -33,4 +33,4 @@ systemctl restart ege-live-rooms
 curl -s http://127.0.0.1:8787/health
 echo
 curl -s -o /dev/null -w "clumsy: %{http_code}\n" http://127.0.0.1:8787/clumsy/
-echo "Open: http://77.110.113.165:8787/clumsy/"
+echo "Open: http://213.165.60.8:8787/clumsy/"
