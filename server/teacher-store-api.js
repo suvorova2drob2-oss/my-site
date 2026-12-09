@@ -826,6 +826,8 @@ function createTeacherStoreRouter(options) {
     if (!p.heistLv || typeof p.heistLv !== "object") p.heistLv = {};
     if (!p.drillLv || typeof p.drillLv !== "object") p.drillLv = {};
     if (!p.heistLevelPts || typeof p.heistLevelPts !== "object") p.heistLevelPts = {};
+    /* сколько раз за день пройден уровень Grammar Heist: ключ как у heistLevelPts */
+    if (!p.heistPlays || typeof p.heistPlays !== "object") p.heistPlays = {};
     return p;
   }
 
@@ -1753,8 +1755,16 @@ function createTeacherStoreRouter(options) {
     } else {
       heistKey = "tpl:" + tpl + ":lv" + lvKey + ":" + day;
     }
-    if (p.heistLevelPts[heistKey]) added = 0;
-    else p.heistLevelPts[heistKey] = per;
+    /* Очки за день по уровню:
+       · уровень 1 — один раз за день: per очков, повторно 0;
+       · остальные — по убыванию: 1-й раз per, 2-й per−1, 3-й per−2 … до 0. Завтра счёт заново. */
+    let plays = Math.floor(Number(p.heistPlays[heistKey]) || 0);
+    if (!plays && p.heistLevelPts[heistKey]) plays = 1; /* оплата до введения счётчика = одно прохождение */
+    added = level === 0 ? (plays ? 0 : per) : Math.max(0, per - plays);
+    plays += 1;
+    p.heistPlays[heistKey] = plays;
+    p.heistLevelPts[heistKey] = Math.max(0, Math.floor(Number(p.heistLevelPts[heistKey]) || 0)) + added;
+    const nextPoints = level === 0 ? 0 : Math.max(0, per - plays);
     if (added && ID_RE.test(aid) && ID_RE.test(iid)) {
       const sumKey = aid + ":" + iid;
       p.hwItemPoints[sumKey] = Math.min(9999, Math.max(0, Math.floor(Number(p.hwItemPoints[sumKey]) || 0) + added));
@@ -1766,7 +1776,7 @@ function createTeacherStoreRouter(options) {
     p.heistStars[tpl] = starBucket;
     const keys = Object.keys(p.heistLevelPts);
     if (keys.length > 800) {
-      keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; });
+      keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; delete p.heistPlays[k]; });
     }
     saveProgress(found.teacher.id, found.student.id, p);
     let levelsDone = 0;
@@ -1775,7 +1785,7 @@ function createTeacherStoreRouter(options) {
     }
     const allDone = ID_RE.test(aid) && ID_RE.test(iid) && levelsDone >= totalLevels;
     res.json({
-      ok: true, added: added, levelsDone: levelsDone, totalLevels: totalLevels,
+      ok: true, added: added, plays: plays, nextPoints: nextPoints, levelsDone: levelsDone, totalLevels: totalLevels,
       allDone: allDone, hwDone: p.hwDone, heistStars: p.heistStars[tpl]
     });
   });
