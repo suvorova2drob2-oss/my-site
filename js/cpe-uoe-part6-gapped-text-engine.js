@@ -102,57 +102,20 @@
     return html;
   }
 
-  var BANK_LAYOUT_KEY = "cpeP6BankLayoutV1";
-
-  function readBankLayout() {
-    try {
-      var raw = localStorage.getItem(BANK_LAYOUT_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function writeBankLayout(layout) {
-    try {
-      localStorage.setItem(BANK_LAYOUT_KEY, JSON.stringify(layout));
-    } catch (e) {}
-  }
-
-  function clamp(n, min, max) {
-    return Math.min(max, Math.max(min, n));
-  }
-
   function mountBankPanel(opts) {
     var bankCol = opts.bankCol;
     var bankEl = opts.bankEl;
     var fragsEl = opts.fragsEl;
     if (!bankCol || !bankEl || !fragsEl) return;
 
-    var layout = readBankLayout() || {};
-    var mode = layout.mode === "dock" ? "dock" : "float";
-    var floatW = clamp(Number(layout.w) || 360, 280, 520);
-    var floatH = clamp(Number(layout.h) || 440, 280, 720);
-    var floatX = Number(layout.x);
-    var floatY = Number(layout.y);
-    if (!isFinite(floatX) || !isFinite(floatY)) {
-      floatX = Math.max(12, window.innerWidth - floatW - 20);
-      floatY = 96;
-    }
+    bankCol.classList.add("cpe-p6-bank-col--dock");
+    document.body.classList.remove("cpe-p6-body--bank-float");
 
     var head = bankEl.querySelector(".cpe-p6-bank-head");
     if (!head) {
       head = document.createElement("div");
       head.className = "cpe-p6-bank-head";
-      head.innerHTML =
-        '<div class="cpe-p6-bank-head-main">' +
-        '<span class="cpe-p6-bank-drag-handle" title="Drag to move" aria-hidden="true">⠿</span>' +
-        "<h2>Paragraphs A&ndash;H</h2>" +
-        "</div>" +
-        '<div class="cpe-p6-bank-layout" role="group" aria-label="Panel position">' +
-        '<button type="button" class="cpe-p6-bank-layout-btn" data-layout="float" title="Floating panel">Float</button>' +
-        '<button type="button" class="cpe-p6-bank-layout-btn" data-layout="dock" title="Dock on the right">Dock</button>' +
-        "</div>";
+      head.innerHTML = "<h2>Paragraphs A&ndash;H</h2>";
       var hint = bankEl.querySelector(".cpe-p6-bank-hint");
       if (hint) bankEl.insertBefore(head, hint);
       else bankEl.insertBefore(head, fragsEl);
@@ -172,137 +135,6 @@
     }
     var previewBody = document.getElementById("cpe-p6-selected-preview-body");
     var previewClose = document.getElementById("cpe-p6-selected-preview-close");
-
-    function applyMode() {
-      if (isCompactLayout()) {
-        mode = "dock";
-      }
-      bankCol.classList.toggle("cpe-p6-bank-col--dock", mode === "dock");
-      bankCol.classList.toggle("cpe-p6-bank-col--float", mode === "float");
-      bankEl.classList.toggle("cpe-p6-bank--floating", mode === "float");
-      head.querySelectorAll("[data-layout]").forEach(function (btn) {
-        var on = btn.getAttribute("data-layout") === mode;
-        btn.classList.toggle("is-active", on);
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      if (mode === "float") {
-        bankCol.style.width = floatW + "px";
-        bankEl.style.width = "100%";
-        bankEl.style.height = floatH + "px";
-        bankCol.style.left = floatX + "px";
-        bankCol.style.top = floatY + "px";
-        document.body.classList.add("cpe-p6-body--bank-float");
-      } else {
-        bankCol.style.width = "";
-        bankCol.style.left = "";
-        bankCol.style.top = "";
-        bankEl.style.width = "";
-        bankEl.style.height = "";
-        document.body.classList.remove("cpe-p6-body--bank-float");
-      }
-      saveLayout();
-    }
-
-    function saveLayout() {
-      writeBankLayout({
-        mode: mode,
-        x: floatX,
-        y: floatY,
-        w: floatW,
-        h: floatH,
-      });
-    }
-
-    head.addEventListener("click", function (e) {
-      var layBtn = e.target.closest("[data-layout]");
-      if (!layBtn) return;
-      mode = layBtn.getAttribute("data-layout") === "dock" ? "dock" : "float";
-      applyMode();
-    });
-
-    var drag = { on: false, sx: 0, sy: 0, ox: 0, oy: 0 };
-    var resize = { on: false, sx: 0, sy: 0, ow: 0, oh: 0 };
-
-    head.addEventListener("pointerdown", function (e) {
-      if (mode !== "float") return;
-      if (e.target.closest("[data-layout], .cpe-p6-bank-layout-btn, button")) return;
-      if (!e.target.closest(".cpe-p6-bank-head-main, .cpe-p6-bank-drag-handle")) return;
-      drag.on = true;
-      drag.sx = e.clientX;
-      drag.sy = e.clientY;
-      drag.ox = floatX;
-      drag.oy = floatY;
-      head.setPointerCapture(e.pointerId);
-      e.preventDefault();
-    });
-    head.addEventListener("pointermove", function (e) {
-      if (!drag.on || mode !== "float") return;
-      floatX = clamp(drag.ox + (e.clientX - drag.sx), 8, window.innerWidth - floatW - 8);
-      floatY = clamp(drag.oy + (e.clientY - drag.sy), 8, window.innerHeight - 48);
-      bankCol.style.left = floatX + "px";
-      bankCol.style.top = floatY + "px";
-    });
-    head.addEventListener("pointerup", function (e) {
-      if (!drag.on) return;
-      drag.on = false;
-      try {
-        head.releasePointerCapture(e.pointerId);
-      } catch (err) {}
-      saveLayout();
-    });
-    head.addEventListener("pointercancel", function () {
-      drag.on = false;
-      saveLayout();
-    });
-
-    var resizeHandle = bankEl.querySelector(".cpe-p6-bank-resize");
-    if (!resizeHandle) {
-      resizeHandle = document.createElement("div");
-      resizeHandle.className = "cpe-p6-bank-resize";
-      resizeHandle.setAttribute("aria-hidden", "true");
-      resizeHandle.title = "Resize";
-      bankEl.appendChild(resizeHandle);
-    }
-    resizeHandle.addEventListener("pointerdown", function (e) {
-      if (mode !== "float") return;
-      resize.on = true;
-      resize.sx = e.clientX;
-      resize.sy = e.clientY;
-      resize.ow = floatW;
-      resize.oh = floatH;
-      resizeHandle.setPointerCapture(e.pointerId);
-      e.preventDefault();
-      e.stopPropagation();
-    });
-    resizeHandle.addEventListener("pointermove", function (e) {
-      if (!resize.on || mode !== "float") return;
-      floatW = clamp(resize.ow + (e.clientX - resize.sx), 280, 520);
-      floatH = clamp(resize.oh + (e.clientY - resize.sy), 280, 720);
-      bankCol.style.width = floatW + "px";
-      bankEl.style.height = floatH + "px";
-      floatX = clamp(floatX, 8, window.innerWidth - floatW - 8);
-      floatY = clamp(floatY, 8, window.innerHeight - 48);
-      bankCol.style.left = floatX + "px";
-      bankCol.style.top = floatY + "px";
-    });
-    resizeHandle.addEventListener("pointerup", function (e) {
-      if (!resize.on) return;
-      resize.on = false;
-      try {
-        resizeHandle.releasePointerCapture(e.pointerId);
-      } catch (err) {}
-      saveLayout();
-    });
-
-    window.addEventListener("resize", function () {
-      if (mode !== "float") return;
-      floatX = clamp(floatX, 8, window.innerWidth - floatW - 8);
-      floatY = clamp(floatY, 8, window.innerHeight - 48);
-      bankCol.style.left = floatX + "px";
-      bankCol.style.top = floatY + "px";
-    });
-
-    applyMode();
 
     return {
       setSelectedPreview: function (letter, htmlText) {
