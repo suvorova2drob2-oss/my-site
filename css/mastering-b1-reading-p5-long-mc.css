@@ -1,0 +1,250 @@
+/* Mastering B1 — Reading long text + A/B/C/D (split layout) */
+
+.mb1-ex.mb1-rp5-page .page {
+  width: min(1180px, 100%) !important;
+}
+
+.mb1-ex .mb1-rp5-layout {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .mb1-ex .mb1-rp5-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+    --mb1-rp5-pane-h: min(74vh, 780px);
+    max-height: var(--mb1-rp5-pane-h);
+    min-height: min(48vh, 440px);
+  }
+
+  .mb1-ex .mb1-rp5-passage,
+  .mb1-ex .mb1-rp5-questions {
+    min-height: 0;
+    max-height: var(--mb1-rp5-pane-h);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+}
+
+.mb1-ex .mb1-rp5-passage::-webkit-scrollbar,
+.mb1-ex .mb1-rp5-questions::-webkit-scrollbar {
+  width: 8px;
+}
+
+.mb1-ex .mb1-rp5-passage::-webkit-scrollbar-thumb,
+.mb1-ex .mb1-rp5-questions::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(120, 90, 60, 0.4);
+}
+
+.mb1-ex .mb1-rp5-passage {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(176, 140, 100, 0.28);
+  background: #f7f2ea;
+  color: #1e1812;
+}
+
+.mb1-ex .mb1-rp5-passage h2 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 12px 14px 10px;
+  background: linear-gradient(180deg, rgba(40, 28, 18, 0.12), transparent);
+  color: #3d2a18;
+  border-bottom: 1px solid rgba(60, 40, 24, 0.12);
+}
+
+.mb1-ex .mb1-rp5-deck {
+  margin: 0;
+  padding: 0 14px 10px;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #5a4030;
+  border-bottom: 1px solid rgba(60, 40, 24, 0.1);
+}
+
+.mb1-ex .mb1-rp5-body {
+  padding: 14px 16px 16px;
+  column-count: 1;
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+@media (min-width: 520px) {
+  .mb1-ex .mb1-rp5-body {
+    column-count: 2;
+    column-gap: 22px;
+  }
+  .mb1-ex .mb1-rp5-body p {
+    break-inside: avoid;
+  }
+}
+
+.mb1-ex .mb1-rp5-body p {
+  margin: 0 0 12px;
+}
+
+.mb1-ex .mb1-rp5-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mb1-ex .mb1-rp5-q {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(176, 140, 100, 0.28);
+  background: rgba(20, 16, 12, 0.45);
+}
+
+.mb1-ex .mb1-rp5-prompt {
+  margin: 0 0 10px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: #faf4ea;
+}
+
+.mb1-ex .mb1-rp5-num {
+  color: #e8b36a;
+  margin-right: 4px;
+}
+
+.mb1-ex .mb1-rp5-opts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.mb1-ex .mb1-rp5-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+}
+
+.mb1-ex .mb1-rp5-opt input {
+  margin-top: 3px;
+  accent-color: #e8b36a;
+  flex-shrink: 0;
+}
+
+.mb1-ex .mb1-rp5-opt label {
+  cursor: pointer;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #e8ddd0;
+}
+
+.mb1-ex .mb1-rp5-letter {
+  font-weight: 800;
+  color: #8fd4ff;
+}
+
+.mb1-ex .mb1-rp5-opt.is-ok {
+  border-color: rgba(88, 200, 130, 0.55);
+  background: rgba(40, 90, 60, 0.25);
+}
+
+.mb1-ex .mb1-rp5-opt.is-bad {
+  border-color: rgba(230, 100, 100, 0.5);
+  background: rgba(90, 30, 30, 0.25);
+}
+
+.mb1-ex .mb1-rp5-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.mb1-ex .mb1-rp5-btn-check,
+.mb1-ex .mb1-rp5-btn-reset {
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 180, 106, 0.45);
+  background: rgba(232, 180, 106, 0.15);
+  color: #f5e6c8;
+  cursor: pointer;
+}
+
+.mb1-ex .mb1-rp5-btn-reset {
+  border-color: rgba(176, 140, 100, 0.35);
+  background: transparent;
+  color: #c8bcb0;
+}
+
+.mb1-ex .mb1-rp5-feedback {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: #b0a08a;
+  display: none;
+}
+
+.mb1-ex .mb1-rp5-feedback.show {
+  display: block;
+  color: #d8ecff;
+}
+
+.mb1-ex .mb1-rp5-banner-img {
+  margin: 0 0 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(176, 140, 100, 0.25);
+  max-width: 720px;
+}
+
+.mb1-ex .mb1-rp5-banner-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mb1-ex .mb1-lp3-tip-list {
+  margin: 8px 0 0;
+  padding-left: 1.15em;
+}
+
+.mb1-ex .mb1-lp3-tip-list li + li {
+  margin-top: 6px;
+}
+
+.mb1-ex .mb1-giraffe-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.mb1-ex .mb1-giraffe-facts > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(176, 140, 100, 0.22);
+  background: rgba(18, 14, 10, 0.4);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.mb1-ex .mb1-giraffe-facts .fact-n {
+  font-weight: 800;
+  color: #e8b36a;
+  min-width: 1.2em;
+}

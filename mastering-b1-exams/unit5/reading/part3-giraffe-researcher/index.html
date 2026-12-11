@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering B1 Exams — Unit 5 Reading · Part 3</title>
+  <meta name="prep-page-track" content="b1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-exercise.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-grammar.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-reading-p2-matching.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-reading-p5-long-mc.css" />
+</head>
+<body class="mb1-ex mb1-rp5-page">
+  <main class="page">
+    <header class="top">
+      <div>
+        <div class="tag">Reading Part 3 &middot; Multiple choice</div>
+        <h1>Erick Inkangaa &ndash; giraffe researcher</h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Reading</a>
+    </header>
+
+    <section class="gr-block mb1-speak-block" id="mb1U5Rp3Ex1">
+      <h2><span class="num">1</span> <span class="speak-mark">SPEAK</span></h2>
+      <p class="gr-instr" id="mb1U5Rp3Ex1Instr"></p>
+      <ul class="mb1-giraffe-facts" id="mb1U5GiraffeFacts" role="radiogroup" aria-label="Which fact is false?"></ul>
+      <div class="gr-btn-row">
+        <button type="button" data-act="check-facts">Check</button>
+        <button type="button" data-act="reset-facts">Clear</button>
+      </div>
+      <div class="gap-feedback" id="mb1U5FactsFb" role="status" aria-live="polite"></div>
+      <p class="speak-cue" style="margin-top:12px;">Compare with your partner before you check.</p>
+    </section>
+
+    <section class="gr-block" id="mb1U5Rp3Ex2">
+      <h2><span class="num">2</span> First read</h2>
+      <p class="gr-instr" id="mb1U5Rp3Ex2Instr"></p>
+      <p class="speak-cue" style="margin-top:10px;">Read the article in Exercise 3 (left column), then answer the questions on the right.</p>
+    </section>
+
+    <section class="gr-block">
+      <h2><span class="num">3</span> Article &amp; questions 1&ndash;5</h2>
+      <div class="mb1-listen-tip" id="mb1U5Rp3Expect" role="note" style="margin-bottom:10px;"></div>
+      <div class="mb1-listen-tip" id="mb1U5Rp3How" role="note" style="margin-bottom:10px;"></div>
+      <p class="gr-instr" id="mb1U5Rp3McInstr"></p>
+      <div id="mb1-rp5-root" aria-label="Article and questions 1 to 5"></div>
+    </section>
+
+    <section class="gr-block mb1-speak-block">
+      <h2><span class="num">4</span> <span class="speak-mark">SPEAK</span></h2>
+      <p class="gr-instr" id="mb1U5Rp3Ex4"></p>
+    </section>
+
+    <p class="hub">
+      <a href="../../grammar/present-perfect-continuous/index.html">Grammar</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../index.html">&larr; Reading</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../../index.html">Unit 5</a>
+    </p>
+  </main>
+
+  <script src="../../../../js/mb1-u5-reading-p3-giraffe-data.js"></script>
+  <script src="../../../../js/mastering-b1-reading-p5-long-mc-engine.js"></script>
+  <script>
+    (function (D) {
+      var pack = window.MB1_U5_READING_P3_GIRAFFE;
+      if (!pack) return;
+
+      var ex1 = D.getElementById("mb1U5Rp3Ex1Instr");
+      if (ex1) ex1.textContent = pack.speakEx1 || "";
+      var ex2 = D.getElementById("mb1U5Rp3Ex2Instr");
+      if (ex2) ex2.textContent = pack.speakEx2 || "";
+      var expect = D.getElementById("mb1U5Rp3Expect");
+      if (expect) expect.innerHTML = pack.examExpectHtml || "";
+      var how = D.getElementById("mb1U5Rp3How");
+      if (how) how.innerHTML = pack.examHowHtml || "";
+      var mcI = D.getElementById("mb1U5Rp3McInstr");
+      if (mcI) mcI.innerHTML = pack.mcInstr || "";
+      var ex4 = D.getElementById("mb1U5Rp3Ex4");
+      if (ex4) ex4.textContent = pack.speakEx4 || "";
+
+      var factsUl = D.getElementById("mb1U5GiraffeFacts");
+      if (factsUl && pack.giraffeFacts) {
+        factsUl.innerHTML = pack.giraffeFacts
+          .map(function (text, i) {
+            var n = i + 1;
+            var id = "mb1-u5-fact-" + n;
+            return (
+              "<li><span class=\"fact-n\">" +
+              n +
+              ".</span> " +
+              text +
+              ' <label style="margin-left:auto;"><input type="radio" name="mb1-u5-false-fact" value="' +
+              n +
+              '" id="' +
+              id +
+              '"/> False?</label></li>';
+            );
+          })
+          .join("");
+      }
+
+      var fbFacts = D.getElementById("mb1U5FactsFb");
+      var btnCheckFacts = D.querySelector("[data-act=check-facts]");
+      var btnResetFacts = D.querySelector("[data-act=reset-facts]");
+      if (btnCheckFacts) {
+        btnCheckFacts.addEventListener("click", function () {
+          var picked = factsUl.querySelector('input[name="mb1-u5-false-fact"]:checked');
+          var val = picked ? String(picked.value) : "";
+          var key = String(pack.speakEx1Key || "3");
+          if (fbFacts) {
+            if (!val) {
+              fbFacts.textContent = "Choose which fact you think is false.";
+              fbFacts.classList.add("show");
+              return;
+            }
+            fbFacts.textContent =
+              val === key
+                ? "Fact " + key + " is false \u2713 (giraffes do communicate with sounds)."
+                : "Not fact " +
+                  val +
+                  ". The false one is fact " +
+                  key +
+                  " \u2014 giraffes do communicate with sounds.";
+            fbFacts.classList.add("show");
+          }
+        });
+      }
+      if (btnResetFacts) {
+        btnResetFacts.addEventListener("click", function () {
+          factsUl.querySelectorAll('input[type="radio"]').forEach(function (r) {
+            r.checked = false;
+          });
+          if (fbFacts) {
+            fbFacts.textContent = "";
+            fbFacts.classList.remove("show");
+          }
+        });
+      }
+
+      if (window.MB1_READING_P5_MC) {
+        window.MB1_READING_P5_MC.mount({ rootId: "mb1-rp5-root", pack: pack });
+      }
+    })(document);
+  </script>
+  <script src="../../../../js/mastering-b1-exams-live-tail.js"></script>
+</body>
+</html>

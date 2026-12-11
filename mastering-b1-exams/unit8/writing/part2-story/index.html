@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering B1 Exams — Unit 8 Writing · Part 2 Story</title>
+  <meta name="prep-page-track" content="b1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-exercise.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-grammar.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-writing-story.css" />
+  <style>
+    .mb1-ex .mb1-u8-story-prompt {
+      border: 4px solid #e8c840;
+      background: rgba(40, 36, 12, 0.55);
+      color: #faf4e8;
+      font-weight: 800;
+    }
+    .mb1-ex .mb1-w-wordcount { font-size: 0.88rem; margin-top: 8px; color: var(--b1-muted, #b0a08a); }
+    .mb1-ex .mb1-w-wordcount.is-ok strong { color: #7ee8a8; }
+    .mb1-ex .mb1-w-wordcount.is-warn strong { color: #f0a878; }
+  </style>
+</head>
+<body class="mb1-ex">
+  <main class="page wide" style="width:min(960px,100%);">
+    <header class="top">
+      <div>
+        <div class="tag">Writing Part 2 · Story</div>
+        <h1>Story writing</h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Writing</a>
+    </header>
+
+    <section class="gr-block">
+      <div class="mb1-w-story-layout">
+        <div>
+          <p class="gr-instr" id="mb1U8StoryIntro"></p>
+          <p class="mb1-w-story-prompt mb1-u8-story-prompt" id="mb1U8StoryOpening"></p>
+          <p class="gr-instr" id="mb1U8StoryLimit"></p>
+          <p class="gr-instr" style="font-size:0.88rem;color:#b0a08a;margin-top:8px;" id="mb1U8StoryRef"></p>
+        </div>
+        <aside class="mb1-w-story-rail">
+          <div class="mb1-w-dont-forget">
+            <h3>Don&rsquo;t forget!</h3>
+            <ol id="mb1U8StoryDontForget"></ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="gr-block" id="mb1-u8-story-write">
+      <h2>Your story</h2>
+      <div class="mb1-used-to-field" style="margin-top:6px;">
+        <label for="mb1U8StoryTitle">Draft</label>
+        <input type="text" id="mb1U8StoryTitle" autocomplete="off" spellcheck="true" placeholder="Title (optional)" style="width:100%;max-width:360px;margin-bottom:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(176,140,100,0.35);background:rgba(20,16,12,0.5);color:#f2ebe3;font:inherit;" />
+        <textarea id="mb1U8StoryWrite" rows="12" spellcheck="true"></textarea>
+        <p class="mb1-w-wordcount" id="mb1U8StoryWordCount" aria-live="polite">Words: <strong>0</strong> · aim for about 100</p>
+      </div>
+    </section>
+
+    
+
+    <p class="hub">
+      <a href="../part2-article/index.html">Part 2 · Article</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../../uoe/part5-mc-cloze-lucky-win/index.html">UoE · <em>A lucky win</em></a>
+      &nbsp;&middot;&nbsp;
+      <a href="../index.html">&larr; Writing</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../../index.html">Unit 8</a>
+    </p>
+  </main>
+
+  <script src="../../../../js/mb1-u8-writing-story-data.js"></script>
+  <script>
+    (function () {
+      var pack = window.MB1_U8_WRITING_STORY;
+      if (pack) {
+        var intro = document.getElementById("mb1U8StoryIntro");
+        if (intro) intro.textContent = pack.taskIntro || "";
+        var open = document.getElementById("mb1U8StoryOpening");
+        if (open) open.textContent = pack.openingSentence || "";
+        var lim = document.getElementById("mb1U8StoryLimit");
+        if (lim) lim.textContent = pack.wordLimit || "";
+        var ref = document.getElementById("mb1U8StoryRef");
+        if (ref) ref.innerHTML = pack.referencePage || "";
+        var df = document.getElementById("mb1U8StoryDontForget");
+        if (df && pack.dontForget) {
+          df.innerHTML = pack.dontForget.map(function (line) {
+            return "<li>" + line + "</li>";
+          }).join("");
+        }
+      }
+
+      var ta = document.getElementById("mb1U8StoryWrite");
+      var wc = document.getElementById("mb1U8StoryWordCount");
+      var opening = pack && pack.openingSentence ? pack.openingSentence : "";
+      if (ta && opening) {
+        ta.placeholder = opening + "\n\n…";
+        if (!ta.value.trim()) ta.value = opening + "\n\n";
+      }
+      if (ta && wc) {
+        function countWords() {
+          var t = ta.value.trim();
+          var n = t ? t.split(/\s+/).length : 0;
+          var cls = "";
+          if (n >= 85 && n <= 115) cls = " is-ok";
+          else if (n > 0 && (n < 70 || n > 130)) cls = " is-warn";
+          wc.className = "mb1-w-wordcount" + cls;
+          wc.innerHTML = "Words: <strong>" + n + "</strong> · aim for about 100";
+        }
+        ta.addEventListener("input", countWords);
+        countWords();
+      }
+    })();
+  </script>
+  <script src="../../../../js/mastering-b1-exams-live-tail.js"></script>
+</body>
+</html>

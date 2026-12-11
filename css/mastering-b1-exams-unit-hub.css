@@ -1,0 +1,232 @@
+/* Mastering B1 Exams — unit hub: skill folders */
+@import url("mastering-b2-back-link.css");
+
+:root {
+  --page-bg: #1a1712;
+  --panel-border: rgba(200, 160, 110, 0.2);
+  --card-bg: #2a241c;
+  --card-bg-2: #1f1a14;
+  --text: #f2ebe3;
+  --muted: #b0a08a;
+  --accent: #e8b36a;
+  --gold: #e8c47a;
+  --folder: #c99050;
+  --folder-tab: #f0d4a8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body.mb1-unit-hub {
+  min-height: 100vh;
+  padding: clamp(16px, 3vw, 28px);
+  color: var(--text);
+  font-family: Manrope, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(900px 480px at 8% -8%, rgba(180, 120, 60, 0.22), transparent 55%),
+    radial-gradient(700px 420px at 96% 6%, rgba(232, 196, 122, 0.08), transparent 50%),
+    linear-gradient(165deg, #241e16 0%, var(--page-bg) 45%, #14100c 100%);
+}
+
+body.mb1-unit-hub::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+.mb1-page {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  border-radius: 24px;
+  border: 1px solid var(--panel-border);
+  background: linear-gradient(145deg, rgba(80, 58, 36, 0.45) 0%, rgba(28, 22, 16, 0.94) 42%, rgba(20, 16, 12, 0.97) 100%);
+  padding: clamp(18px, 2.5vw, 28px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+}
+
+.mb1-page .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(200, 160, 110, 0.15);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+.mb1-page .brand-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.mb1-page .brand-kicker::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.75;
+}
+
+.mb1-page h1 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #fff8ee 8%, #e8c47a 42%, #ffd4a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mb1-theme-line {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+  line-height: 1.45;
+}
+
+.mb1-theme-line strong {
+  color: #f5e6d0;
+}
+
+.mb1-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.mb1-skill-folder {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(176, 140, 100, 0.26);
+  background: linear-gradient(165deg, rgba(90, 68, 44, 0.4) 0%, var(--card-bg) 48%, var(--card-bg-2) 100%);
+  padding: 14px 16px 16px;
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mb1-skill-folder::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 16px 0 0 16px;
+  background: linear-gradient(180deg, var(--accent), rgba(240, 180, 100, 0.65));
+}
+
+.mb1-skill-folder.is-soon {
+  opacity: 0.92;
+}
+
+.mb1-skill-folder.is-open {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mb1-skill-folder.is-open:hover {
+  transform: translateY(-3px);
+  border-color: rgba(232, 179, 106, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.mb1-open-hint {
+  margin-top: auto;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.mb1-folder-svg {
+  width: 46px;
+  height: 36px;
+  display: block;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 6px 10px hsl(var(--h, 38) 40% 10% / 0.5));
+}
+.mb1-folder-svg .back { fill: hsl(var(--h, 38) 28% 38%); }
+.mb1-folder-svg .front { fill: hsl(var(--h, 38) 38% 58%); }
+.mb1-folder-svg .shine { fill: hsl(var(--h, 38) 45% 88% / 0.4); }
+.mb1-skill-folder h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text);
+}
+
+.mb1-skill-folder p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.mb1-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e0c8a8;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px dashed rgba(232, 179, 106, 0.35);
+  background: rgba(20, 16, 12, 0.45);
+  width: fit-content;
+}
+
+.mb1-unit-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.mb1-unit-nav a {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 179, 106, 0.22);
+  background: rgba(20, 16, 12, 0.4);
+}
+
+.mb1-unit-nav a.is-current {
+  border-color: rgba(232, 196, 122, 0.45);
+  color: var(--gold);
+  background: rgba(232, 196, 122, 0.08);
+}
+
+.mb1-unit-nav a:hover {
+  border-color: rgba(232, 179, 106, 0.4);
+}

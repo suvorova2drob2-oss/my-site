@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering B1 Exams — Unit 5 Speaking · Heads or tails</title>
+  <meta name="prep-page-track" content="b1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-exercise.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-grammar.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-speaking-heads-tails.css" />
+</head>
+<body class="mb1-ex">
+  <main class="page wide" style="width:min(1040px,100%);">
+    <header class="top">
+      <div>
+        <div class="tag">Speaking · Class game</div>
+        <h1>Heads or tails</h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Speaking</a>
+    </header>
+
+    <section class="gr-block">
+      <div class="mb1-hot-layout">
+        <aside class="mb1-hot-panel">
+          <h2>How to play</h2>
+          <ol class="mb1-hot-rules" id="mb1HotRules"></ol>
+
+          <h2 style="margin-top:16px;">Players</h2>
+          <div class="mb1-hot-lobby">
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <input
+                type="text"
+                id="mb1HotName"
+                placeholder="Player name"
+                autocomplete="off"
+                style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(176,140,100,0.35);background:rgba(20,16,12,0.55);color:#f2ebe3;font:inherit;"
+              />
+              <button type="button" id="mb1HotAdd" style="font:inherit;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid rgba(232,180,106,0.45);background:rgba(232,180,106,0.15);color:#f5e6c8;cursor:pointer;">Add</button>
+            </div>
+            <div class="mb1-hot-players" id="mb1HotPlayers" aria-live="polite"></div>
+          </div>
+
+          <p style="margin:10px 0 0;font-size:0.85rem;color:#b0a08a;">Turn: <strong id="mb1HotTurnName">—</strong> · space <strong id="mb1HotPos">0</strong></p>
+
+          <div class="mb1-hot-coin-row" id="mb1HotCoinRow" hidden>
+            <button type="button" class="is-heads" data-coin="heads">Heads (+2)</button>
+            <button type="button" class="is-tails" data-coin="tails">Tails (+1)</button>
+          </div>
+          <button type="button" id="mb1HotStart" style="margin-top:8px;font:inherit;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid rgba(94,200,240,0.45);background:rgba(42,90,138,0.35);color:#d8ecff;cursor:pointer;">Start game</button>
+          <button type="button" id="mb1HotNext" hidden style="margin-top:8px;font:inherit;padding:8px 14px;border-radius:999px;border:1px solid rgba(176,140,100,0.35);background:transparent;color:#c8bcb0;cursor:pointer;">Next player</button>
+
+          <div class="mb1-hot-prompt" id="mb1HotPrompt" role="status">Add players and press Start. Toss a coin when it is your turn.</div>
+          <div class="mb1-hot-log" id="mb1HotLog" aria-live="polite"></div>
+        </aside>
+
+        <div>
+          <p class="mb1-hot-board-title" id="mb1HotTitle">HEADS OR TAILS</p>
+          <div class="mb1-hot-track" id="mb1HotTrack" aria-label="Game board"></div>
+          <figure class="mb1-hot-board-fig mb1-p2-photo is-missing" id="mb1HotFig">
+            <img src="img/heads-or-tails-board.png" alt="Heads or tails board " loading="lazy" onload="document.getElementById('mb1HotFig').classList.remove('is-missing');" onerror="document.getElementById('mb1HotFig').classList.add('is-missing');" />
+            
+          </figure>
+        </motion.div>
+      </div>
+    </section>
+
+    <p class="hub">
+      <a href="../part1-interview/index.html">Part 1</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../index.html">&larr; Speaking</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../../index.html">Unit 5</a>
+    </p>
+  </main>
+
+  <script src="../../../../js/mb1-u5-speaking-heads-or-tails-data.js"></script>
+  <script>
+    (function (D, W) {
+      var pack = W.MB1_U5_SPEAKING_HEADS_OR_TAILS;
+      if (!pack) return;
+
+      var spaces = pack.spaces;
+      var finish = spaces.length - 1;
+      var players = [];
+      var turn = 0;
+      var started = false;
+      var awaitingDiscuss = false;
+
+      var COLORS = ["#5ec8f0", "#e8b36a", "#c8a0e8", "#88d8a0"];
+
+      var rulesEl = D.getElementById("mb1HotRules");
+      if (rulesEl) {
+        rulesEl.innerHTML = (pack.rules || [])
+          .map(function (r) {
+            return "<li>" + r + "</li>";
+          })
+          .join("");
+      }
+
+      var titleEl = D.getElementById("mb1HotTitle");
+      if (titleEl && pack.title) titleEl.textContent = pack.title;
+
+      var track = D.getElementById("mb1HotTrack");
+      function cellClass(sp) {
+        if (sp.type === "start") return "t-start";
+        if (sp.type === "finish") return "t-finish";
+        if (sp.type === "penalty") return "t-penalty";
+        if (sp.type === "bonus") return "t-bonus";
+        return sp.tone === "purple" ? "t-q-purple" : "t-q-blue";
+      }
+      function cellText(sp) {
+        if (sp.label) return sp.label;
+        return sp.text || "";
+      }
+      function paintBoard() {
+        if (!track) return;
+        track.innerHTML = spaces
+          .map(function (sp) {
+            return (
+              '<article class="mb1-hot-cell ' +
+              cellClass(sp) +
+              '" data-cell="' +
+              sp.id +
+              '"><span class="cell-n">' +
+              sp.id +
+              "</span>" +
+              cellText(sp) +
+              "</article>"
+            );
+          })
+          .join("");
+        highlightPositions();
+      }
+
+      function highlightPositions() {
+        track.querySelectorAll(".mb1-hot-cell").forEach(function (c) {
+          c.classList.remove("is-here");
+        });
+        players.forEach(function (p) {
+          var cell = track.querySelector('[data-cell="' + p.pos + '"]');
+          if (cell) cell.classList.add("is-here");
+        });
+      }
+
+      function log(msg) {
+        var el = D.getElementById("mb1HotLog");
+        if (!el) return;
+        el.textContent = msg + (el.textContent ? " · " + el.textContent : "");
+      }
+
+      function currentPlayer() {
+        return players[turn] || null;
+      }
+
+      function updateTurnUi() {
+        var p = currentPlayer();
+        D.getElementById("mb1HotTurnName").textContent = p ? p.name : "—";
+        D.getElementById("mb1HotPos").textContent = p ? String(p.pos) : "0";
+        D.getElementById("mb1HotPlayers").innerHTML = players
+          .map(function (pl, i) {
+            return (
+              '<span class="mb1-hot-player' +
+              (i === turn && started ? " is-active" : "") +
+              '"><span class="mb1-hot-player-dot" style="background:' +
+              pl.color +
+              '"></span>' +
+              pl.name +
+              " · " +
+              pl.pos +
+              "</span>"
+            );
+          })
+          .join("");
+      }
+
+      function showPromptFor(pos, afterMove) {
+        var sp = spaces[pos];
+        var box = D.getElementById("mb1HotPrompt");
+        if (!box || !sp) return;
+        box.classList.remove("is-special", "is-bonus");
+        if (sp.type === "question") {
+          box.textContent = sp.text;
+          awaitingDiscuss = true;
+          D.getElementById("mb1HotNext").hidden = false;
+          D.getElementById("mb1HotCoinRow").hidden = true;
+          return;
+        }
+        if (sp.type === "penalty") {
+          box.classList.add("is-special");
+          box.textContent = sp.label;
+          if (sp.label.indexOf("MISS") !== -1) {
+            log(currentPlayer().name + ": miss a turn");
+            nextPlayer();
+            return;
+          }
+          if (afterMove && sp.delta) {
+            applyDelta(sp.delta, true);
+          }
+          return;
+        }
+        if (sp.type === "bonus") {
+          box.classList.add("is-bonus");
+          box.textContent = sp.label;
+          if (afterMove && sp.delta) {
+            applyDelta(sp.delta, true);
+          }
+          return;
+        }
+        if (sp.type === "finish") {
+          box.textContent = currentPlayer().name + " wins!";
+          log(currentPlayer().name + " reached FINISH");
+          D.getElementById("mb1HotCoinRow").hidden = true;
+          return;
+        }
+        box.textContent = "On START — toss a coin to begin.";
+      }
+
+      function clampPos(n) {
+        if (n < 0) return 0;
+        if (n > finish) return finish;
+        return n;
+      }
+
+      function applyDelta(delta, fromSpecial) {
+        var p = currentPlayer();
+        if (!p) return;
+        p.pos = clampPos(p.pos + delta);
+        highlightPositions();
+        updateTurnUi();
+        if (p.pos >= finish) {
+          showPromptFor(p.pos, false);
+          return;
+        }
+        if (fromSpecial) {
+          showPromptFor(p.pos, false);
+        }
+      }
+
+      function nextPlayer() {
+        if (!players.length) return;
+        turn = (turn + 1) % players.length;
+        awaitingDiscuss = false;
+        updateTurnUi();
+        D.getElementById("mb1HotNext").hidden = true;
+        D.getElementById("mb1HotCoinRow").hidden = false;
+        var p = currentPlayer();
+        showPromptFor(p.pos, false);
+      }
+
+      function doCoin(kind) {
+        if (!started || awaitingDiscuss) return;
+        var p = currentPlayer();
+        if (!p) return;
+        var step = kind === "heads" ? 2 : 1;
+        p.pos = clampPos(p.pos + step);
+        log(p.name + ": " + kind + " (+" + step + ")");
+        highlightPositions();
+        updateTurnUi();
+        if (p.pos >= finish) {
+          showPromptFor(p.pos, true);
+          return;
+        }
+        showPromptFor(p.pos, true);
+      }
+
+      D.getElementById("mb1HotAdd").addEventListener("click", function () {
+        var inp = D.getElementById("mb1HotName");
+        var name = inp && inp.value.trim();
+        if (!name || players.length >= 6) return;
+        players.push({
+          name: name,
+          pos: 0,
+          color: COLORS[players.length % COLORS.length],
+        });
+        inp.value = "";
+        updateTurnUi();
+      });
+
+      D.getElementById("mb1HotStart").addEventListener("click", function () {
+        if (!players.length) return;
+        started = true;
+        turn = 0;
+        players.forEach(function (p) {
+          p.pos = 0;
+        });
+        D.getElementById("mb1HotCoinRow").hidden = false;
+        updateTurnUi();
+        showPromptFor(0, false);
+        log("Game started");
+      });
+
+      D.querySelectorAll("[data-coin]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          doCoin(btn.getAttribute("data-coin"));
+        });
+      });
+
+      D.getElementById("mb1HotNext").addEventListener("click", nextPlayer);
+
+      paintBoard();
+      updateTurnUi();
+    })(document, window);
+  </script>
+  <script src="../../../../js/mastering-b1-exams-live-tail.js"></script>
+</body>
+</html>

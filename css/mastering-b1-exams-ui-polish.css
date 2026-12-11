@@ -1,0 +1,276 @@
+/* Mastering B1 — shared UX polish (exercise + hubs + course home) */
+
+/* Texture + depth (match unit hubs) */
+body.mb1-ex::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+body.mb1-ex {
+  position: relative;
+}
+
+body.mb1-ex .page,
+body.mb1-ex > main.page {
+  position: relative;
+  z-index: 1;
+}
+
+.mb1-ex .page {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 28px 80px rgba(0, 0, 0, 0.4);
+}
+
+.mb1-ex .page.mb1-page--960 {
+  width: min(960px, 100%);
+}
+
+.mb1-ex .top h1 {
+  font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+  background: linear-gradient(120deg, #fff8ee 6%, #e8c47a 48%, #f0d8b0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hints & footnotes */
+.mb1-ex .mb1-page-note,
+.mb1-ex .mb1-muted,
+.mb1-ex p.mb1-hint {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--b1-muted, #b0a08a);
+  margin-top: 12px;
+}
+
+.mb1-ex .gr-instr.mb1-hint {
+  font-size: 0.85rem;
+  margin-top: -4px;
+  margin-bottom: 12px;
+}
+
+.mb1-ex .mb1-key-label {
+  color: var(--b1-muted, #b0a08a);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Exam tips — one look everywhere */
+.mb1-ex .mb1-listen-tip,
+.mb1-ex .mb1-oc-tip {
+  border-radius: 14px;
+  border: 1px solid rgba(90, 159, 212, 0.38);
+  background: linear-gradient(125deg, rgba(42, 90, 138, 0.28) 0%, rgba(18, 14, 10, 0.55) 100%);
+  padding: 12px 14px 14px;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #dce8f4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.mb1-ex .mb1-listen-tip strong,
+.mb1-ex .mb1-oc-tip strong {
+  color: #a8d4f8;
+}
+
+/* Exercise cards (skill hubs inside units) */
+.mb1-ex a.ex-card {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.mb1-ex a.ex-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 16px 0 0 16px;
+  background: linear-gradient(180deg, var(--b1-accent, #e8b36a), rgba(240, 180, 100, 0.55));
+}
+
+.mb1-ex a.ex-card:focus-visible {
+  outline: 2px solid rgba(232, 196, 122, 0.75);
+  outline-offset: 3px;
+}
+
+.mb1-ex a.ex-card .go {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mb1-ex a.ex-card:hover .go {
+  gap: 8px;
+  transition: gap 0.2s ease;
+}
+
+.mb1-ex a.ex-card .go--soon,
+.mb1-ex a.ex-card .go[style*="b0a08a"] {
+  color: var(--b1-muted, #b0a08a) !important;
+}
+
+/* Section blocks */
+.mb1-ex .gr-block {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.mb1-ex .gr-block h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+.mb1-ex .mb1-speak-block h2 .speak-mark {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  background: rgba(90, 159, 212, 0.2);
+  border: 1px solid rgba(90, 159, 212, 0.35);
+  color: #9cc8f5;
+}
+
+/* Buttons */
+.mb1-ex .gr-btn-row button,
+.mb1-ex .mb1-lp1-btn-check,
+.mb1-ex .mb1-lp1-btn-reset,
+.mb1-ex .q-nav button {
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mb1-ex .gr-btn-row button:hover:not(:disabled),
+.mb1-ex .mb1-lp1-btn-check:hover,
+.mb1-ex .mb1-lp1-btn-reset:hover,
+.mb1-ex .q-nav button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.mb1-ex .gr-btn-row button:focus-visible,
+.mb1-ex .mb1-lp1-btn-check:focus-visible,
+.mb1-ex .mb1-lp1-btn-reset:focus-visible,
+.mb1-ex .q-nav button:focus-visible {
+  outline: 2px solid rgba(232, 196, 122, 0.7);
+  outline-offset: 2px;
+}
+
+.mb1-ex .gr-btn-row button[data-act="check"],
+.mb1-ex .gr-btn-row button[data-act="check-match"] {
+  box-shadow: 0 4px 14px rgba(53, 122, 82, 0.35);
+}
+
+/* Footer navigation */
+.mb1-ex .hub a {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 179, 106, 0.22);
+  background: rgba(20, 16, 12, 0.4);
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.mb1-ex .hub a:hover {
+  text-decoration: none;
+  border-color: rgba(232, 179, 106, 0.45);
+  background: rgba(232, 179, 106, 0.1);
+}
+
+.mb1-ex .hub a:focus-visible {
+  outline: 2px solid rgba(232, 196, 122, 0.65);
+  outline-offset: 2px;
+}
+
+/* Listening Part 1 — clearer choice cards */
+.mb1-ex .mb1-lp1-q {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.mb1-ex .mb1-lp1-opt {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.mb1-ex .mb1-lp1-opt:hover {
+  border-color: rgba(232, 179, 106, 0.5);
+  transform: translateY(-2px);
+}
+
+.mb1-ex .mb1-lp1-opt:focus-within {
+  outline: 2px solid rgba(232, 196, 122, 0.55);
+  outline-offset: 2px;
+}
+
+.mb1-ex .mb1-audio-wrap {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Course home — mobile-friendly scroll */
+@media (max-height: 720px), (max-width: 720px) {
+  body.mb1-home {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  body.mb1-home .mb1-app {
+    max-height: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  body.mb1-home .mb1-units {
+    overflow-y: visible;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  body.mb1-home .mb1-units {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mb1-home .mb1-name-edit {
+  margin-left: 4px;
+  border: 0;
+  background: transparent;
+  color: #f0c888;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.mb1-home .mb1-name-edit:hover {
+  background: rgba(232, 179, 106, 0.12);
+}
+
+.mb1-home .mb1-name-edit:focus-visible {
+  outline: 2px solid rgba(232, 196, 122, 0.65);
+  outline-offset: 2px;
+}
+
+/* Unit hub — keyboard focus on folders */
+.mb1-skill-folder.is-open:focus-visible {
+  outline: 2px solid rgba(232, 196, 122, 0.7);
+  outline-offset: 3px;
+}
+
+.mb1-unit-nav a:focus-visible {
+  outline: 2px solid rgba(232, 196, 122, 0.65);
+  outline-offset: 2px;
+}

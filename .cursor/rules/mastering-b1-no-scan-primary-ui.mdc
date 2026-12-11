@@ -1,0 +1,30 @@
+# Mastering B1 Exams — no coursebook scan as the task UI
+
+## Hard rule
+
+Learner-facing **MB1** pages must show **interactive tasks** (engines + data/HTML): picture MC rows, text MC, gaps, matching, etc.
+
+## Forbidden as primary content
+
+1. `<details open>` (or prominent) blocks showing **full page scans** instead of the exercise.
+2. Hero `<figure>` / large `<img>` of **`-scan.png`** where an engine mount exists or should exist.
+3. Instructions that tell the student to "use the scan below" as the only way to do the task.
+
+## Allowed
+
+- Scan PNGs in **`img/`** as **source assets** for cropping (`scripts/mb1-*-lp1-crop-scans.py` → `qN-x.jpg`).
+- Small non-scan illustrations (photos, banners, part2 extended-turn photos).
+
+## When adding a new MB1 exercise
+
+1. Put verbatim book text in **`js/mb1-u*-…-data.js`** (or gap JSON).
+2. Mount the shared engine (`mastering-b1-*-engine.js`).
+3. Do **not** add a Coursebook scan `<details>` block on the page.
+
+## Cleanup
+
+1. `scripts/mb1-strip-coursebook-scan-blocks.py` — removes `<details>` scan blocks and `-scan` hero figures.
+2. `scripts/mb1-purge-learner-scan-ui.py` — strips Coursebook page refs, scan figcaptions, U4 scan fallback UI; run after content fixes.
+3. `scripts/mb1-audit-pages.py` — fails CI-style if HTML still mentions scan / `page-ex` / `-scan.png`.
+
+Global CSS in `mastering-b1-exams-exercise.css` hides accidental `-scan` / `page-ex` image URLs on `.mb1-ex` pages.

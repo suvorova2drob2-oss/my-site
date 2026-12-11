@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering B1 Exams — Unit 2 Listening · Track 2.1</title>
+  <meta name="prep-page-track" content="b1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-exercise.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-listening-p1-picture-mc.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-listening-p2-situations-mc.css" />
+</head>
+<body class="mb1-ex">
+  <main class="page">
+    <header class="top">
+      <div>
+        <div class="tag">Listening · Track 2.1</div>
+        <h1>Six situations</h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Listening</a>
+    </header>
+
+    <div class="mb1-listen-tip" id="mb1ListenTip" role="note"></div>
+
+    <section class="mb1-listen-ex2" id="mb1ListenEx2"></section>
+
+    <div class="mb1-audio-wrap" id="mb1Lp2AudioWrap">
+      <label for="mb1Lp2Audio">Track 2.1</label>
+      <p class="mb1-audio-placeholder" id="mb1Lp2AudioPending">Audio will be added here when the recording is ready.</p>
+      <audio id="mb1Lp2Audio" controls preload="none" hidden></audio>
+    </div>
+
+    <h2 class="gr-instr" style="font-family:Fraunces,Georgia,serif;font-size:1.1rem;color:#e8c47a;margin:0 0 10px;">Exercise 3</h2>
+    <p class="mb1-lp2-instr" id="mb1Lp2Intro"></p>
+    <p class="mb1-lp2-note" id="mb1Lp2ExamNote"></p>
+
+    <div id="mb1-lp2-root"></div>
+
+    <p class="hub">
+      <a href="../index.html">&larr; Listening</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../../index.html">Unit 2</a>
+    </p>
+  </main>
+
+  <script src="../../../../js/mb1-u2-listening-track-2-1-data.js"></script>
+  <script src="../../../../js/mastering-b1-listening-p2-situations-mc-engine.js"></script>
+  <script>
+    (function () {
+      var pack = window.MB1_U2_LISTENING_TRACK_2_1;
+      if (!pack) return;
+
+      var tip = document.getElementById("mb1ListenTip");
+      if (tip && pack.examTip) tip.innerHTML = pack.examTip;
+
+      var ex2 = document.getElementById("mb1ListenEx2");
+      if (ex2 && pack.ex2) {
+        var items = (pack.ex2.items || [])
+          .map(function (t) {
+            return "<li>" + t + "</li>";
+          })
+          .join("");
+        ex2.innerHTML =
+          "<h2>" +
+          (pack.ex2.title || "Exercise 2") +
+          "</h2>" +
+          '<p class="mb1-listen-ex2-instr">' +
+          pack.ex2.instruction +
+          "</p>" +
+          "<ol>" +
+          items +
+          "</ol>" +
+          (pack.ex2.scriptNote
+            ? '<p class="mb1-listen-ex2-note">' + pack.ex2.scriptNote + "</p>"
+            : "");
+      }
+
+      var intro = document.getElementById("mb1Lp2Intro");
+      if (intro) intro.innerHTML = pack.introHtml;
+      var note = document.getElementById("mb1Lp2ExamNote");
+      if (note) note.innerHTML = pack.examNote;
+
+      var audio = document.getElementById("mb1Lp2Audio");
+      var pending = document.getElementById("mb1Lp2AudioPending");
+      if (pack.audioSrc && audio) {
+        audio.src = pack.audioSrc;
+        audio.hidden = false;
+        if (pending) pending.hidden = true;
+      }
+
+      if (window.MB1_LISTENING_P2_SIT) {
+        window.MB1_LISTENING_P2_SIT.mount({ rootId: "mb1-lp2-root", pack: pack });
+      }
+    })();
+  </script>
+
+  <script src="../../../../js/mastering-b1-exams-live-tail.js"></script>
+</body>
+</html>

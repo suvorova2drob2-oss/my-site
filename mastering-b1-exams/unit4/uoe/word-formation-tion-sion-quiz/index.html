@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering B1 Exams — Unit 4 · Quiz -sion / -tion</title>
+  <meta name="prep-page-track" content="b1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-exercise.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-grammar.css" />
+  <style>
+    .mb1-ex .mb1-wf-quiz-hero {
+      max-width: 720px;
+      margin: 0 0 16px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(176, 140, 100, 0.28);
+    }
+    .mb1-ex .mb1-wf-quiz-hero img { display: block; width: 100%; height: auto; max-height: 200px; object-fit: cover; }
+    .mb1-ex .mb1-wf-quiz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .mb1-ex .mb1-wf-quiz-list > li {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(176, 140, 100, 0.22);
+      background: rgba(18, 14, 10, 0.48);
+    }
+    .mb1-ex .mb1-wf-quiz-list .def { margin: 0 0 10px; line-height: 1.55; font-size: 0.94rem; color: #e8ddd0; }
+    .mb1-ex .mb1-wf-quiz-word-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e8c47a;
+    }
+    .mb1-ex .mb1-wf-quiz-word-row input.gap { font-weight: 600; color: #f2ebe3; min-width: 10rem; }
+    .mb1-ex .mb1-wf-quiz-example { color: #b0a08a; font-style: italic; }
+    .mb1-ex .mb1-wf-quiz-rules { margin: 10px 0 0; padding-left: 1.2rem; font-size: 0.92rem; color: #c8bcb0; }
+    .mb1-ex .mb1-wf-quiz-score { margin-top: 12px; font-size: 0.9rem; color: #b0a08a; }
+  </style>
+</head>
+<body class="mb1-ex">
+  <main class="page wide" style="width:min(920px,100%);">
+    <header class="top">
+      <div>
+        <div class="tag">Use of English · Word formation</div>
+        <h1 id="mb1QuizTitle">Quiz: -sion or -tion?</h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Use of English</a>
+    </header>
+
+    <figure class="mb1-wf-quiz-hero" id="mb1QuizHero" hidden>
+      <img src="img/quiz-bg.jpg" alt="" loading="lazy" id="mb1QuizBg" />
+    </figure>
+
+    <section class="gr-block mb1-speak-block">
+      <h2><span class="num">4</span> <span class="speak-mark">SPEAK</span></h2>
+      <p class="gr-instr" id="mb1QuizSpeak"></p>
+      <ol class="mb1-wf-quiz-rules" id="mb1QuizRules"></ol>
+      <p class="mb1-wf-quiz-score" id="mb1QuizScoring"></p>
+    </section>
+
+    <section class="gr-block" id="mb1-wf-quiz" data-gap-ex>
+      <p class="gr-instr">Type the ending after the first letter (or the whole word). Then check with your partner and practise pronunciation and stress.</p>
+      <ul class="mb1-wf-quiz-list" id="mb1QuizList"></ul>
+      <div class="gr-btn-row">
+        <button type="button" data-act="check">Check</button>
+        <button type="button" data-act="reset">Clear</button>
+      </div>
+      <div class="gap-feedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <p class="hub">
+      <a href="../word-formation-tion-sion-hearts/index.html">Exercise 2 · hearts</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../index.html">Use of English</a>
+    </p>
+  </main>
+
+  <script src="../../../../js/mb1-u4-uoe-wf-tion-sion-quiz-data.js"></script>
+  <script src="../../../../js/mastering-b1-gapfill.js"></script>
+  <script>
+    (function () {
+      var pack = window.MB1_U4_WF_TION_QUIZ;
+      if (!pack) return;
+      var title = document.getElementById("mb1QuizTitle");
+      if (title) title.textContent = pack.title;
+      var speak = document.getElementById("mb1QuizSpeak");
+      if (speak) speak.textContent = pack.speakIntro;
+      var rules = document.getElementById("mb1QuizRules");
+      if (rules && pack.rules) {
+        rules.innerHTML = pack.rules.map(function (r) { return "<li>" + r + "</li>"; }).join("");
+      }
+      var sc = document.getElementById("mb1QuizScoring");
+      if (sc) sc.textContent = pack.scoring;
+      var list = document.getElementById("mb1QuizList");
+      if (list && pack.items) {
+        var ex = pack.example;
+        var html =
+          '<li class="mb1-wf-quiz-example">' +
+          "<p class=\"def\">Example: " +
+          (ex ? "<strong>" + ex.letter + ex.suffix + "</strong> (" + ex.word + ")" : "") +
+          "</p></li>";
+        html += pack.items
+          .map(function (it) {
+            var ans = (it.answers || []).join("|");
+            return (
+              "<li>" +
+              '<p class="def"><strong>' +
+              it.num +
+              ".</strong> " +
+              it.def +
+              "</p>" +
+              '<div class="mb1-wf-quiz-word-row">' +
+              "<span>" +
+              it.letter +
+              "</span>" +
+              '<input class="gap" data-ans="' +
+              ans +
+              '" autocomplete="off" spellcheck="false" aria-label="Answer ' +
+              it.num +
+              '" size="18" />' +
+              "</div></li>"
+            );
+          })
+          .join("");
+        list.innerHTML = html;
+      }
+      var bg = document.getElementById("mb1QuizBg");
+      var hero = document.getElementById("mb1QuizHero");
+      if (bg && hero) {
+        bg.addEventListener("load", function () { hero.hidden = false; });
+        bg.addEventListener("error", function () { hero.hidden = true; });
+        if (bg.complete && bg.naturalWidth) hero.hidden = false;
+      }
+    })();
+  </script>
+  <script src="../../../../js/mastering-b1-exams-live-tail.js"></script>
+</body>
+</html>

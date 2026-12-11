@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering B1 Exams — Unit 10 Writing · Part 2 Article</title>
+  <meta name="prep-page-track" content="b1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-exercise.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-grammar.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-writing-article.css" />
+  <style>
+    .mb1-ex .mb1-w-plan {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(176, 140, 100, 0.28);
+      background: rgba(18, 14, 10, 0.45);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .mb1-ex .mb1-w-model {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f7f2ea;
+      color: #1e1812;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+    .mb1-ex .mb1-w-model h3 {
+      font-family: Fraunces, Georgia, serif;
+      margin: 0 0 10px;
+      letter-spacing: 0.03em;
+    }
+    .mb1-ex textarea.mb1-w-draft {
+      width: 100%;
+      min-height: 140px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(176, 140, 100, 0.35);
+      background: rgba(20, 16, 12, 0.5);
+      color: #f2ebe3;
+      font: inherit;
+      line-height: 1.55;
+    }
+    .mb1-ex .mb1-w-wordcount { font-size: 0.88rem; margin-top: 8px; color: var(--b1-muted, #b0a08a); }
+  </style>
+</head>
+<body class="mb1-ex">
+  <main class="page wide" style="width:min(960px,100%);">
+    <header class="top">
+      <div>
+        <div class="tag">Unit 10 &middot; Writing Part 2</div>
+        <h1>Staying healthy</h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Writing</a>
+    </header>
+
+    <section class="gr-block mb1-speak-block">
+      <h2><span class="num">1</span> <span class="speak-mark">SPEAK</span></h2>
+      <p class="gr-instr" id="mb1WEx1"></p>
+    </section>
+
+    <section class="gr-block">
+      <h2><span class="num">2</span> Task and plan</h2>
+      <p class="gr-instr" id="mb1WEx2Intro"></p>
+      <ol class="gr-verb-list" id="mb1WPlanQs" style="margin-top:8px;"></ol>
+      <p class="mb1-w-email-intro" style="margin-top:14px;">You see this notice on an English-language website.</p>
+      <div class="mb1-w-article-announce" id="mb1WTaskBox"></div>
+      <p class="mb1-w-article-wordlimit" id="mb1WWordLimit"></p>
+      <div class="mb1-w-plan" id="mb1WPlan"></div>
+    </section>
+
+    <section class="gr-block">
+      <h2><span class="num">3</span> Model article</h2>
+      <p class="gr-instr" id="mb1WEx3Intro"></p>
+      <div class="mb1-w-model" id="mb1WModel"></div>
+    </section>
+
+    <section class="gr-block">
+      <h2><span class="num">4</span> Develop your ideas</h2>
+      <p class="gr-instr" id="mb1WEx5Intro"></p>
+      <ul class="gr-verb-list" id="mb1WEx5Stems" style="margin-top:10px;"></ul>
+    </section>
+
+    <section class="gr-block">
+      <h2><span class="num">5</span> Your article</h2>
+      <p class="gr-instr" id="mb1WEx6Instr"></p>
+      <div class="mb1-listen-tip" id="mb1WDontForget" role="note" style="margin:12px 0;"></div>
+      <label class="gr-instr" for="mb1WDraft">Draft (about 100 words)</label>
+      <textarea id="mb1WDraft" class="mb1-w-draft" spellcheck="true" aria-label="Your article draft"></textarea>
+      <p class="mb1-w-wordcount" id="mb1WWordCount" aria-live="polite"></p>
+    </section>
+
+    <p class="hub">
+      <a href="../index.html">&larr; Writing</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../../index.html">Unit 10</a>
+    </p>
+  </main>
+
+  <script src="../../../../js/mb1-u10-writing-article-healthy-data.js"></script>
+  <script>
+    (function () {
+      var pack = window.MB1_U10_WRITING_ARTICLE;
+      if (!pack) return;
+
+      var set = function (id, html) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = html || "";
+      };
+      set("mb1WEx1", pack.speakEx1Intro);
+      set("mb1WEx2Intro", pack.ex2Intro);
+      var pqs = document.getElementById("mb1WPlanQs");
+      if (pqs && pack.planQuestions) {
+        pqs.innerHTML = pack.planQuestions.map(function (q, i) {
+          return "<li>" + (i + 1) + " " + q + "</li>";
+        }).join("");
+      }
+      var task =
+        "<h3 style=\"margin:0 0 8px;font-family:Fraunces,Georgia,serif;\">" +
+        pack.taskHeading +
+        "</h3>" +
+        "<p><strong>" +
+        pack.taskSubheading +
+        "</strong></p><ul>" +
+        pack.taskBullets.map(function (b) {
+          return "<li>" + b + "</li>";
+        }).join("") +
+        "</ul><p>" +
+        pack.taskFooter +
+        "</p>";
+      set("mb1WTaskBox", task);
+      set("mb1WWordLimit", pack.wordLimit);
+      set(
+        "mb1WPlan",
+        "<p><strong>" +
+          pack.planHeading +
+          "</strong></p><ul>" +
+          pack.planLines
+            .map(function (ln) {
+              return "<li>" + ln + "</li>";
+            })
+            .join("") +
+          "</ul>"
+      );
+      set("mb1WEx3Intro", pack.ex3Intro);
+      set(
+        "mb1WModel",
+        "<h3>" +
+          pack.modelTitle +
+          "</h3>" +
+          pack.modelParagraphs
+            .map(function (p) {
+              return "<p>" + p + "</p>";
+            })
+            .join("")
+      );
+      set("mb1WEx5Intro", pack.ex5Intro);
+      var stems = document.getElementById("mb1WEx5Stems");
+      if (stems && pack.ex5Stems) {
+        stems.innerHTML = pack.ex5Stems
+          .map(function (s, i) {
+            return "<li>" + (i + 1) + " " + s + "</li>";
+          })
+          .join("");
+      }
+      set("mb1WEx6Instr", pack.ex6Instr);
+      set(
+        "mb1WDontForget",
+        "<strong>Don&rsquo;t forget!</strong> " + pack.dontForgetWrite
+      );
+
+      var ta = document.getElementById("mb1WDraft");
+      var wc = document.getElementById("mb1WWordCount");
+      function update() {
+        if (!ta || !wc) return;
+        var n = String(ta.value || "")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean).length;
+        wc.innerHTML = "Words: <strong>" + n + "</strong> · aim for about 100";
+      }
+      if (ta) {
+        ta.addEventListener("input", update);
+        update();
+      }
+    })();
+  </script>
+  <script src="../../../../js/mastering-b1-exams-live-tail.js"></script>
+</body>
+</html>

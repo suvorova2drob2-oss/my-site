@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering B1 Exams — Unit 9 Vocabulary · Different types of study</title>
+  <meta name="prep-page-track" content="b1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-exercise.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b1-exams-grammar.css" />
+  <style>
+    .mb1-ex .mb1-u9-study-bubbles {
+      display: grid;
+      gap: 14px;
+      margin: 12px 0 18px;
+    }
+    @media (min-width: 720px) {
+      .mb1-ex .mb1-u9-study-bubbles { grid-template-columns: 1fr 1fr; }
+    }
+    .mb1-ex .mb1-u9-study-bubble {
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #1a1410;
+      border: 2px solid rgba(0, 0, 0, 0.08);
+    }
+    .mb1-ex .mb1-u9-study-bubble--p { background: #c8b0e8; }
+    .mb1-ex .mb1-u9-study-bubble--b { background: #9ec8f0; }
+    .mb1-ex .mb1-u9-study-bubble--o { background: #f0a878; }
+    .mb1-ex .mb1-u9-study-bubble--g { background: #b8e8b0; }
+    .mb1-ex .mb1-u9-study-bubble strong { font-weight: 800; }
+    .mb1-ex .mb1-u9-study-bubble .who {
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      color: rgba(0, 0, 0, 0.55);
+    }
+    .mb1-ex .mb1-u9-def-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      line-height: 2.1;
+      font-size: 0.94rem;
+    }
+    .mb1-ex .mb1-u9-def-list input.gap { max-width: 12em; }
+    .mb1-ex .mb1-u9-page199 {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #b0a08a;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body class="mb1-ex">
+  <main class="page wide" style="width:min(960px,100%);">
+    <header class="top">
+      <div>
+        <div class="tag">Vocabulary · Lifelong learning</div>
+        <h1>Different types of study</h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Vocabulary</a>
+    </header>
+
+    <section class="gr-block" data-gap-ex id="mb1-u9-study-ex1">
+      <h2><span class="num">1</span></h2>
+      <p class="gr-instr" id="mb1U9StudyEx1Instr"></p>
+      
+      <div class="mb1-u9-study-bubbles" id="mb1U9StudyBubbles" aria-label="Statements"></div>
+      <ol class="mb1-u9-def-list" id="mb1U9StudyDefs"></ol>
+      <div class="gr-btn-row">
+        <button type="button" data-act="check">Check</button>
+        <button type="button" data-act="reset">Clear</button>
+      </div>
+      <div class="gap-feedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="gr-block">
+      <h2><span class="num">2</span></h2>
+      <p class="mb1-u9-page199" id="mb1U9StudyPage199"></p>
+    </section>
+
+    <p class="hub">
+      <a href="../student-life/index.html">Student life</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../index.html">&larr; Vocabulary</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../../index.html">Unit 9</a>
+    </p>
+  </main>
+
+  <script src="../../../../js/mb1-u9-voc-types-of-study-data.js"></script>
+  <script>
+    (function () {
+      var pack = window.MB1_U9_VOC_STUDY_TYPES;
+      if (!pack) return;
+
+      var instr = document.getElementById("mb1U9StudyEx1Instr");
+      if (instr) instr.innerHTML = pack.ex1Instr || "";
+
+      var bubbles = document.getElementById("mb1U9StudyBubbles");
+      if (bubbles && pack.bubbles) {
+        bubbles.innerHTML = pack.bubbles
+          .map(function (b) {
+            return (
+              '<article class="mb1-u9-study-bubble mb1-u9-study-bubble--' +
+              b.tone +
+              '">' +
+              '<p class="who">' +
+              b.name +
+              "</p><p style=\"margin:0;\">" +
+              b.text +
+              "</p></article>"
+            );
+          })
+          .join("");
+      }
+
+      function gapInput(ans, label) {
+        return (
+          '<input class="gap" type="text" autocomplete="off" spellcheck="false" data-ans="' +
+          ans.replace(/"/g, "&quot;") +
+          '" aria-label="' +
+          label +
+          '" />'
+        );
+      }
+
+      var defs = document.getElementById("mb1U9StudyDefs");
+      if (defs && pack.definitions) {
+        defs.innerHTML = pack.definitions
+          .map(function (d) {
+            var inner;
+            if (d.gaps) {
+              if (d.gaps.length === 2) {
+                inner =
+                  d.before +
+                  gapInput(d.gaps[0], "Definition " + d.num + " gap 1") +
+                  (d.mid || "") +
+                  gapInput(d.gaps[1], "Definition " + d.num + " gap 2") +
+                  (d.after || "");
+              } else {
+                inner = d.before || "";
+              }
+            } else {
+              inner =
+                (d.before || "") +
+                gapInput(d.ans, "Definition " + d.num) +
+                (d.after || "");
+            }
+            return "<li>" + inner + "</li>";
+          })
+          .join("");
+      }
+
+      var note = document.getElementById("mb1U9StudyPage199");
+      if (note) note.innerHTML = pack.page199Note || "";
+    })();
+  </script>
+  <script src="../../../../js/mastering-b1-gapfill.js"></script>
+  <script src="../../../../js/mastering-b1-exams-live-tail.js"></script>
+</body>
+</html>
