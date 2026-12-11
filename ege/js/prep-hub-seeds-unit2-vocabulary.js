@@ -5,6 +5,16 @@
 (function (W) {
     "use strict";
 
+    var travelBoxAndNouns = {
+        id: "u2_travel_box_nouns_seed",
+        title: "Vocabulary Travel — box & nouns",
+        subtitle: "Exercises 1–2 · adjective box · crowds, culture shock, landmark …",
+        kind: "prep-link",
+        href:
+            "unit2-vocabulary/cpe/travel/index.html?course=cpe&backLabel=" +
+            encodeURIComponent("Vocabulary — Level 2"),
+    };
+
     var travelSentenceAlternatives = {
         id: "u2_travel_sentence_alternatives_seed",
         title: "Travel — correct alternative (sentences 1–6)",
@@ -50,13 +60,21 @@
             title: "Vocabulary",
             subtitle: "Unit 2 · Travel · idioms · collocations · sentence choice",
         },
-        seededTasks: [travelSentenceAlternatives, travelCollocations, travelBoxCollocations, storyIdioms],
+        seededTasks: [
+            travelBoxAndNouns,
+            travelSentenceAlternatives,
+            travelCollocations,
+            travelBoxCollocations,
+            storyIdioms,
+        ],
         taskIdsOrdered: [
+            travelBoxAndNouns.id,
             travelSentenceAlternatives.id,
             travelCollocations.id,
             travelBoxCollocations.id,
             storyIdioms.id,
         ],
+        travelBoxAndNounsTask: travelBoxAndNouns,
         travelSentenceAlternativesTask: travelSentenceAlternatives,
         travelCollocationsTask: travelCollocations,
         travelBoxCollocationsTask: travelBoxCollocations,

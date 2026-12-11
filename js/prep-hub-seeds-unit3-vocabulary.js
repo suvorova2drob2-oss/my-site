@@ -10,6 +10,24 @@
 
 
 
+    var phrasalNounCollocations = {
+
+        id: "u3_phrasal_noun_collocations_seed",
+
+        title: "Phrasal verbs and noun collocations",
+
+        subtitle: "Exercises 1\u20132 \u00b7 weak collocations \u00b7 verb + particle boxes",
+
+        kind: "prep-link",
+
+        href:
+
+            "unit3-vocabulary/cpe/phrasal-noun-collocations/index.html?course=cpe&backLabel=" +
+
+            encodeURIComponent("Vocabulary \u2014 Level 3"),
+
+    };
+
     var idiomsMatching = {
 
         id: "u3_idioms_matching_seed",
@@ -110,6 +128,24 @@
 
 
 
+    var prepPhrasesInAtOn = {
+
+        id: "u3_prep_phrases_in_at_on_seed",
+
+        title: "Prepositional phrases \u2014 in / at / on / under",
+
+        subtitle: "9 sentences \u00b7 25 gaps \u00b7 fixed collocations",
+
+        kind: "prep-link",
+
+        href:
+
+            "unit3-vocabulary/cpe/prep-phrases-in-at-on/index.html?course=cpe&backLabel=" +
+
+            encodeURIComponent("Vocabulary \u2014 Level 3"),
+
+    };
+
     var prepPhrasesSpeak = {
 
         id: "u3_prep_phrases_speaking_seed",
@@ -182,6 +218,8 @@
 
         seededTasks: [
 
+            phrasalNounCollocations,
+
             idiomsMatching,
 
             readingPhrasalVerbs,
@@ -191,6 +229,8 @@
             phrasalMeanings,
 
             phrasalGaps,
+
+            prepPhrasesInAtOn,
 
             prepPhrasesSpeak,
 
@@ -202,6 +242,8 @@
 
         taskIdsOrdered: [
 
+            phrasalNounCollocations.id,
+
             idiomsMatching.id,
 
             readingPhrasalVerbs.id,
@@ -212,6 +254,8 @@
 
             phrasalGaps.id,
 
+            prepPhrasesInAtOn.id,
+
             prepPhrasesSpeak.id,
 
             prepPhrasesGrid.id,
@@ -219,6 +263,8 @@
             prepPhrasesGaps.id,
 
         ],
+
+        phrasalNounCollocationsTask: phrasalNounCollocations,
 
         idiomsMatchingTask: idiomsMatching,
 
@@ -229,6 +275,8 @@
         phrasalMeaningsTask: phrasalMeanings,
 
         phrasalGapsTask: phrasalGaps,
+
+        prepPhrasesInAtOnTask: prepPhrasesInAtOn,
 
         prepPhrasesSpeakTask: prepPhrasesSpeak,
 

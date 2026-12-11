@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 2 Grammar &mdash; Talking about the past (CPE Prep)</title>
+  <style>
+    :root {
+      --panel: #1d2b4a;
+      --panel-soft: #223657;
+      --line: #324a71;
+      --text: #e8f0ff;
+      --muted: #9bb0d3;
+      --accent: #56ccf2;
+      --gram: #f472b6;
+      --ok: #36d399;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: linear-gradient(180deg, #09122a 0%, #101d3c 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+      line-height: 1.65;
+    }
+    .page {
+      width: min(920px, 100%);
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 24px 28px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+    }
+    .top h1 { font-size: 1.15rem; line-height: 1.25; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fbcfe8;
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      padding: 3px 8px;
+      border-radius: 8px;
+      margin-top: 6px;
+      display: inline-block;
+    }
+    .back { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .back:hover { text-decoration: underline; }
+    .gram-nav {
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .gram-nav a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .gram-nav a:hover { text-decoration: underline; }
+    .instr {
+      font-size: 0.94rem;
+      color: #d5e2f8;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .text-block {
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px 16px;
+      background: rgba(20, 32, 58, 0.55);
+      margin-bottom: 14px;
+    }
+    .text-block__num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gram);
+      margin-bottom: 8px;
+    }
+    .passage {
+      font-size: 0.94rem;
+      line-height: 2.05;
+      color: #f1f5ff;
+    }
+    .gap-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+    }
+    .gap-input {
+      min-width: 9rem;
+      max-width: 14rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 2px solid var(--line);
+      background: #132544;
+      color: #fef08a;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .gap-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(86, 204, 242, 0.3);
+    }
+    .gap-input.is-ok { border-color: var(--ok); color: #bbf7d0; }
+    .gap-input.is-bad { border-color: var(--bad); color: #fecaca; }
+    .verb-hint {
+      font-size: 0.68rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .btn-row { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .btn-check { background: var(--ok); color: #05271a; }
+    .btn-reset { background: #3d4f6f; color: var(--text); }
+    .btn-sol {
+      background: rgba(254, 240, 138, 0.12);
+      color: #fef08a;
+      border: 1px solid rgba(254, 240, 138, 0.35);
+      display: none;
+    }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #1a2c49;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      min-height: 1.5em;
+    }
+    .fb-line { margin: 6px 0 0; font-size: 0.84rem; color: #c5d4ef; }
+    @media (max-width: 560px) {
+      .gap-input { min-width: 6.5rem; max-width: 100%; }
+      .verb-hint { white-space: normal; text-align: center; max-width: 10rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div>
+        <h1>Language focus &mdash; Talking about the past</h1>
+        <p class="badge">Grammar &middot; Unit 2</p>
+      </div>
+      <a class="back" id="back-link" href="../index.html?course=cpe&amp;backLabel=Grammar%20%E2%80%94%20Level%202">&larr; Grammar</a>
+    </header>
+
+    <nav class="gram-nav" aria-label="Talking about the past">
+      <span style="font-weight:700;color:var(--text);">Exercise 1 &mdash; sentences</span>
+      <span> &middot; </span>
+      <a href="exercise-2.html?course=cpe">Exercise 2 &mdash; A journey to remember</a>
+    </nav>
+
+    <p class="instr">
+      <strong>1</strong> Complete the sentences with a suitable <strong>past</strong> form of the words in brackets. Sometimes more than one answer is possible.
+    </p>
+
+    <div class="text-block">
+      <div class="text-block__num">1</div>
+      <p class="passage" id="passage-1"></p>
+    </div>
+    <div class="text-block">
+      <div class="text-block__num">2</div>
+      <p class="passage" id="passage-2"></p>
+    </div>
+    <div class="text-block">
+      <div class="text-block__num">3</div>
+      <p class="passage" id="passage-3"></p>
+    </div>
+    <div class="text-block">
+      <div class="text-block__num">4</div>
+      <p class="passage" id="passage-4"></p>
+    </div>
+    <div class="text-block">
+      <div class="text-block__num">5</div>
+      <p class="passage" id="passage-5"></p>
+    </div>
+    <div class="text-block">
+      <div class="text-block__num">6</div>
+      <p class="passage" id="passage-6"></p>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-check" id="btnCheck">Check answers</button>
+      <button type="button" class="btn-reset" id="btnReset">Reset</button>
+      <button type="button" class="btn-sol" id="btnSol">Show solution</button>
+    </div>
+    <p class="feedback" id="feedback"></p>
+  </main>
+
+  <script>
+(function () {
+  var TEXTS = [
+    {
+      id: "passage-1",
+      segments: [
+        { t: "That budget airline used to be terrible &ndash; they " },
+        {
+          n: 1,
+          hint: "always / lose",
+          accept: [
+            "would always lose",
+            "were always losing",
+            "used to always lose",
+            "always used to lose",
+          ],
+          display: "would always lose / were always losing",
+        },
+        { t: " my bags when I flew with them &ndash; but now they&rsquo;re much better." },
+      ],
+    },
+    {
+      id: "passage-2",
+      segments: [
+        { t: "The boat trip " },
+        {
+          n: 2,
+          hint: "mean / depart",
+          accept: ["was meant to depart", "was supposed to depart"],
+          display: "was meant to depart",
+        },
+        { t: " at dawn, but due to the rain, it didn&rsquo;t leave till mid-morning." },
+      ],
+    },
+    {
+      id: "passage-3",
+      segments: [
+        { t: "Do you have five minutes? I " },
+        {
+          n: 3,
+          hint: "hope / speak",
+          accept: ["was hoping to speak", "hoped to speak"],
+          display: "was hoping to speak",
+        },
+        { t: " to you about the possibility of some financial support." },
+      ],
+    },
+    {
+      id: "passage-4",
+      segments: [
+        { t: "There&rsquo;s no time like the present, as my mother " },
+        {
+          n: 4,
+          hint: "say",
+          accept: ["would say", "used to say"],
+          display: "would say / used to say",
+        },
+        { t: " whenever she had an important job to do." },
+      ],
+    },
+    {
+      id: "passage-5",
+      segments: [
+        { t: "We " },
+        {
+          n: 5,
+          hint: "be / give",
+          accept: ["were meant to be given", "were supposed to be given"],
+          display: "were meant to be given",
+        },
+        { t: " a free in-flight meal, but they seem to have forgotten us." },
+      ],
+    },
+    {
+      id: "passage-6",
+      segments: [
+        { t: "Everybody screamed because the boat " },
+        {
+          n: 6,
+          hint: "about / crash",
+          accept: ["was about to crash"],
+          display: "was about to crash",
+        },
+        { t: ", but somehow the captain managed to avoid a collision." },
+      ],
+    },
+  ];
+
+  var GAPS = [];
+  TEXTS.forEach(function (block) {
+    block.segments.forEach(function (seg) {
+      if (seg.n != null) GAPS.push(seg);
+    });
+  });
+
+  function norm(s) {
+    return String(s || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\u2019/g, "'")
+      .replace(/\s+/g, " ");
+  }
+
+  function matchesGap(g, raw) {
+    var u = norm(raw);
+    if (!u) return false;
+    for (var i = 0; i < g.accept.length; i++) {
+      if (norm(g.accept[i]) === u) return true;
+    }
+    return false;
+  }
+
+  TEXTS.forEach(function (block) {
+    var passage = document.getElementById(block.id);
+    if (!passage) return;
+    block.segments.forEach(function (seg) {
+      if (seg.t) {
+        passage.insertAdjacentHTML("beforeend", seg.t);
+        return;
+      }
+      var id = "gap-" + seg.n;
+      seg.domId = id;
+      passage.insertAdjacentHTML(
+        "beforeend",
+        '<span class="gap-wrap">' +
+          '<input type="text" class="gap-input" id="' +
+          id +
+          '" autocomplete="off" spellcheck="false" aria-label="Gap ' +
+          seg.n +
+          '" />' +
+          '<span class="verb-hint">(' +
+          seg.hint +
+          ")</span></span>"
+      );
+    });
+  });
+
+  var fb = document.getElementById("feedback");
+  var btnSol = document.getElementById("btnSol");
+
+  GAPS.forEach(function (g) {
+    var el = document.getElementById(g.domId);
+    if (!el) return;
+    el.addEventListener("input", function () {
+      this.classList.remove("is-ok", "is-bad");
+      fb.textContent = "";
+      btnSol.style.display = "none";
+    });
+  });
+
+  document.getElementById("btnCheck").addEventListener("click", function () {
+    var ok = 0;
+    var html = "";
+    var missing = [];
+    GAPS.forEach(function (g) {
+      var el = document.getElementById(g.domId);
+      if (!el) return;
+      var raw = el.value;
+      el.classList.remove("is-ok", "is-bad");
+      if (!raw.trim()) {
+        missing.push(g.n);
+        return;
+      }
+      if (matchesGap(g, raw)) {
+        ok++;
+        el.classList.add("is-ok");
+      } else {
+        el.classList.add("is-bad");
+        html +=
+          '<p class="fb-line"><strong>' +
+          g.n +
+          ".</strong> Example: <em>" +
+          g.display +
+          "</em></p>";
+      }
+    });
+    if (missing.length) {
+      fb.textContent = "Fill gap(s): " + missing.join(", ") + ".";
+      btnSol.style.display = "none";
+      return;
+    }
+    fb.innerHTML =
+      "<strong>Score: " +
+      ok +
+      " / " +
+      GAPS.length +
+      ".</strong>" +
+      (ok < GAPS.length ? html : " &mdash; Well done.");
+    btnSol.style.display = ok < GAPS.length ? "inline-block" : "none";
+  });
+
+  document.getElementById("btnReset").addEventListener("click", function () {
+    GAPS.forEach(function (g) {
+      var el = document.getElementById(g.domId);
+      if (!el) return;
+      el.value = "";
+      el.classList.remove("is-ok", "is-bad");
+      el.disabled = false;
+    });
+    fb.textContent = "";
+    btnSol.style.display = "none";
+  });
+
+  btnSol.addEventListener("click", function () {
+    GAPS.forEach(function (g) {
+      var el = document.getElementById(g.domId);
+      if (!el) return;
+      el.value = g.accept[0];
+      el.disabled = true;
+      el.classList.remove("is-bad");
+      el.classList.add("is-ok");
+    });
+    fb.innerHTML = "<strong>Solution shown.</strong>";
+    btnSol.style.display = "none";
+  });
+})();
+  </script>
+  <script src="../../../js/prep-hub-unit2-nests.js"></script>
+  <script src="../../../js/unit2-cpe-grammar-back.js"></script>
+  <script>wireUnit2CpeGrammarBack({ hubDepth: 4 });</script>
+</body>
+</html>

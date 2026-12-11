@@ -16,6 +16,28 @@
 
 
 
+    var part2DePrinter = {
+
+        id: "u3_uoe_part2_de_printer",
+
+        title: "Open cloze — The de-printer",
+
+        subtitle: "Part 2 · example (0) HAVE + gaps 1\u20138",
+
+        kind: "prep-link",
+
+        href:
+
+            "use-of-english/part2-open-cloze/index.html?course=cpe&context=unit3-p2-de-printer&back=" +
+
+            uoeBack +
+
+            "&backLabel=" +
+
+            encodeURIComponent("Use of English \u2014 Level 3"),
+
+    };
+
     var part2Gps = {
 
         id: "u3_uoe_part2_gps",
@@ -98,9 +120,11 @@
 
         },
 
-        seededTasks: [part2Gps, part3NicaraguanSl, part4Kwt],
+        seededTasks: [part2DePrinter, part2Gps, part3NicaraguanSl, part4Kwt],
 
-        taskIdsOrdered: [part2Gps.id, part3NicaraguanSl.id, part4Kwt.id],
+        taskIdsOrdered: [part2DePrinter.id, part2Gps.id, part3NicaraguanSl.id, part4Kwt.id],
+
+        part2DePrinterTask: part2DePrinter,
 
         part2GpsTask: part2Gps,
 

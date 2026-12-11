@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 4 &middot; Listening Part 3 &mdash; Empathy (CPE Prep)</title>
+  <link rel="stylesheet" href="../../../css/cpe-listening-p3-mc-shell.css" />
+  <style>
+    .cpe-l3-tips {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--cpe-l3-muted, #9bb0d3);
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border: 1px solid var(--cpe-l3-line, #324a71);
+      border-radius: 12px;
+      background: rgba(10, 20, 38, 0.35);
+    }
+    .cpe-l3-tips strong { color: var(--cpe-l3-text, #e8f0ff); }
+    .cpe-l3-tips ul { margin: 8px 0 0 1.1rem; }
+    .cpe-l3-audio-pending-note {
+      font-size: 0.9rem;
+      color: var(--cpe-l3-muted, #9bb0d3);
+      margin: 8px 0 0;
+    }
+    .cpe-l3-audio--pending label { margin-bottom: 6px; }
+  </style>
+</head>
+<body class="cpe-l3-body">
+  <main class="cpe-l3-page">
+    <header class="cpe-l3-top">
+      <div>
+        <span class="cpe-l3-tag">CPE Unit 4 &middot; Listening &middot; Part 3</span>
+        <h1>Empathy in the workplace</h1>
+        <p class="cpe-l3-lead" id="page-lead">Joanna (HR) &amp; Duncan &middot; five questions A&ndash;D</p>
+      </div>
+      <a class="cpe-l3-back" id="back-link" href="../index.html?course=cpe&amp;backLabel=Listening%20%E2%80%94%20Level%204">&larr; Listening</a>
+    </header>
+
+    <section class="cpe-l3-audio cpe-l3-audio--pending" id="audio-section">
+      <label for="track-audio">Audio &mdash; <span id="track-label">Track pending</span></label>
+      <p class="cpe-l3-audio-pending-note" id="audio-pending">
+        MP3 not on the site host yet. You can answer the questions now; playback will be wired when the file is uploaded.
+      </p>
+      <audio id="track-audio" controls preload="none" hidden></audio>
+    </section>
+
+    <p class="cpe-l3-instr" id="page-instr"></p>
+
+    <div class="cpe-l3-tips" role="note">
+      <strong>Don&rsquo;t forget!</strong>
+      <ul>
+        <li>Focus on the questions more than the options &mdash; distractors are easier to miss that way.</li>
+        <li>&ldquo;Why did &hellip;?&rdquo; questions may need the <em>whole</em> conversation; the reason is not always stated once.</li>
+        <li>Purpose can shift during the talk &mdash; match the wording of each question to the right moment.</li>
+      </ul>
+    </div>
+
+    <div id="cpe-l3-app" class="cpe-l3-app" aria-live="polite"></div>
+  </main>
+
+  <script src="../../../js/cpe-listening-p3-mc-data.js"></script>
+  <script src="../../../js/unit4-listening-sb-p3-empathy-data.js"></script>
+  <script src="../../../js/cpe-listening-p3-mc-hunt.js"></script>
+  <script src="../../../js/cpe-listening-p3-mc-engine.js"></script>
+  <script src="../../../js/prep-hub-unit4-nests.js"></script>
+  <script>
+(function () {
+  var pack = null;
+  var boot = window.__CPE_LISTENING_P3_MC__;
+  if (boot && boot.units) {
+    for (var i = 0; i < boot.units.length; i++) {
+      if (boot.units[i] && boot.units[i].id === "u4-sb-p3-empathy") {
+        pack = boot.units[i];
+        break;
+      }
+    }
+  }
+
+  if (!pack || !window.CPE_LISTENING_P3_MC) return;
+
+  var audioSection = document.getElementById("audio-section");
+  var audioPending = document.getElementById("audio-pending");
+  var audio = document.getElementById("track-audio");
+
+  if (pack.audioSrc) {
+    if (audioPending) audioPending.style.display = "none";
+    if (audio) {
+      audio.hidden = false;
+      audio.src = pack.audioSrc;
+    }
+    if (audioSection) audioSection.classList.remove("cpe-l3-audio--pending");
+  }
+
+  var instr = document.getElementById("page-instr");
+  if (instr && pack.instructionHtml) instr.innerHTML = pack.instructionHtml;
+
+  var trackLabel = document.getElementById("track-label");
+  if (trackLabel && pack.trackLabel) trackLabel.textContent = pack.trackLabel;
+
+  window.CPE_LISTENING_P3_MC.mount({ rootId: "cpe-l3-app", pack: pack });
+
+  var back = document.getElementById("back-link");
+  if (back) {
+    var params = new URLSearchParams(location.search);
+    if (params.get("course") === "cpe" || params.get("prep_stay") === "1") {
+      var folderId =
+        typeof PREP_LEGACY_U4_LISTENING_FOLDER_ID !== "undefined"
+          ? PREP_LEGACY_U4_LISTENING_FOLDER_ID
+          : "prep_legacy_u4_listening";
+      back.href =
+        "../../../index.html?prep_stay=1&screen=unit4&prep_open_folder=" + encodeURIComponent(folderId);
+      var lbl = params.get("backLabel");
+      back.textContent = lbl ? "\u2190 " + lbl : "\u2190 Listening \u00b7 Level 4";
+    }
+  }
+})();
+  </script>
+</body>
+</html>

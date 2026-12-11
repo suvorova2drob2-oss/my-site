@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 3 &mdash; Prepositional phrases · in / at / on / under (CPE Prep)</title>
+  <link rel="stylesheet" href="../../../css/cpe-uoe-part3-wf-shell.css" />
+  <style>
+    .page { width: min(920px, 100%); }
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fda4af;
+      margin-bottom: 8px;
+    }
+    .section-head {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--cpe-p3-muted);
+      margin-bottom: 12px;
+    }
+    .prep-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: var(--cpe-p3-muted-dim);
+    }
+    .prep-key span {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--cpe-p3-line);
+      background: var(--cpe-p3-gap-bg);
+      font-weight: 700;
+      color: #fef9c3;
+    }
+    .item {
+      border: 1px solid var(--cpe-p3-line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      background: var(--cpe-p3-panel-soft);
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+      line-height: 1.85;
+    }
+    .item__n {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cpe-p3-muted-dim);
+      margin-bottom: 8px;
+    }
+  .coll { font-weight: 700; color: #e2e8f8; }
+    .gap-sel {
+      display: inline-block;
+      vertical-align: baseline;
+      margin: 0 2px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--cpe-p3-line);
+      background: var(--cpe-p3-gap-bg);
+      color: var(--cpe-p3-text);
+      font: inherit;
+      font-size: 0.88rem;
+      max-width: 5.5rem;
+    }
+    .gap-sel:focus { outline: none; border-color: var(--cpe-p3-accent); }
+    .gap-sel.is-ok { border-color: var(--cpe-p3-ok); }
+    .gap-sel.is-bad { border-color: var(--cpe-p3-bad); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--cpe-p3-line);
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn--primary { background: var(--cpe-p3-accent); color: #0b1a33; }
+    .btn--ghost {
+      background: transparent;
+      color: var(--cpe-p3-muted-dim);
+      border: 1px solid var(--cpe-p3-line);
+    }
+    .btn--sol {
+      display: none;
+      background: rgba(254, 240, 138, 0.12);
+      color: #fef08a;
+      border: 1px solid rgba(254, 240, 138, 0.35);
+    }
+    .feedback {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { color: #bbf7d0; }
+    .feedback.bad { color: #fecaca; }
+  </style>
+</head>
+<body class="cpe-p3-body">
+  <main class="page">
+    <header class="top">
+      <div>
+        <p class="kicker">Vocabulary &middot; Prepositional phrases</p>
+        <h1><em>In</em>, <em>at</em>, <em>on</em> and <em>under</em></h1>
+      </div>
+      <a class="back back-link" id="back-link" data-u3-vocab-hub-depth="1" data-u3-levels-depth="3" href="../index.html?course=cpe&amp;backLabel=Vocabulary%20%E2%80%94%20Level%203">&larr; Vocabulary</a>
+    </header>
+
+    <p class="section-head">
+      Complete each gap with <strong><em>in</em></strong>, <strong><em>at</em></strong>, <strong><em>on</em></strong> or <strong><em>under</em></strong>.
+    </p>
+    <p class="prep-key" aria-hidden="true">
+      <span>in</span><span>at</span><span>on</span><span>under</span>
+    </p>
+
+    <div id="items-root"></div>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn--primary" id="btn-check">Check</button>
+      <button type="button" class="btn btn--ghost" id="btn-reset">Reset</button>
+      <button type="button" class="btn btn--sol" id="btn-sol">Show solution</button>
+    </div>
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="../../../js/u3-vocab-course-context.js"></script>
+  <script src="../../../js/prep-course-profile.js"></script>
+  <script>
+(function () {
+  "use strict";
+
+  var PREPS = ["", "in", "at", "on", "under"];
+
+  /** Each gap: after HTML chunk uses <select class="gap-sel" data-id="…"> */
+  var SENTENCES = [
+    {
+      n: 1,
+      parts: [
+        "Our research has put us ",
+        { id: "1a", key: "at" },
+        " <span class=\"coll\">the forefront</span> of VR technology, but now that progress is ",
+        { id: "1b", key: "under" },
+        " <span class=\"coll\">threat</span> as a result of budget cuts, with dozens of jobs in R&amp;D now ",
+        { id: "1c", key: "in" },
+        " <span class=\"coll\">jeopardy</span>.",
+      ],
+    },
+    {
+      n: 2,
+      parts: [
+        "I&rsquo;m ",
+        { id: "2a", key: "in" },
+        " <span class=\"coll\">awe of</span> your ability to remain calm when you&rsquo;re ",
+        { id: "2b", key: "under" },
+        " <span class=\"coll\">attack</span> from hostile questioners. How do you do it?",
+      ],
+    },
+    {
+      n: 3,
+      parts: [
+        "I made a cheeky comment that was intended to be funny, but ",
+        { id: "3a", key: "in" },
+        " <span class=\"coll\">retrospect</span>, now realise it was ",
+        { id: "3b", key: "in" },
+        " <span class=\"coll\">rather poor taste</span> and ",
+        { id: "3c", key: "at" },
+        " <span class=\"coll\">odds with</span> the standards that you expect from me. I would now like to apologise unequivocally.",
+      ],
+    },
+    {
+      n: 4,
+      parts: [
+        "The company has come ",
+        { id: "4a", key: "under" },
+        " <span class=\"coll\">scrutiny</span> on social media ",
+        { id: "4b", key: "in" },
+        " <span class=\"coll\">a big way</span> for prioritising profitability ",
+        { id: "4c", key: "at" },
+        " <span class=\"coll\">the expense of</span> the well-being of its employees.",
+      ],
+    },
+    {
+      n: 5,
+      parts: [
+        "Their newest phone is a huge disappointment. ",
+        { id: "5a", key: "at" },
+        " <span class=\"coll\">best</span>, it might be described as ",
+        { id: "5b", key: "on" },
+        " <span class=\"coll\">a par with</span> their main competitor&rsquo;s model that came ",
+        { id: "5c", key: "on" },
+        " <span class=\"coll\">the market</span> last year.",
+      ],
+    },
+    {
+      n: 6,
+      parts: [
+        "We are keeping our latest innovation ",
+        { id: "6a", key: "under" },
+        " <span class=\"coll\">wraps</span> for now, with a strict policy of confidentiality ",
+        { id: "6b", key: "in" },
+        " <span class=\"coll\">force</span> for all employees, but we expect our exciting new product to be ",
+        { id: "6c", key: "on" },
+        " <span class=\"coll\">display</span> at next year&rsquo;s tech conference.",
+      ],
+    },
+    {
+      n: 7,
+      parts: [
+        "We are always ",
+        { id: "7a", key: "on" },
+        " <span class=\"coll\">the lookout for</span> brilliant people to join our research team and ",
+        { id: "7b", key: "in" },
+        " <span class=\"coll\">all likelihood</span>, will be recruiting several additional engineers over the coming months.",
+      ],
+    },
+    {
+      n: 8,
+      parts: [
+        "Enormous investment is being made ",
+        { id: "8a", key: "in" },
+        " <span class=\"coll\">the field of</span> medical research, with billions of dollars ",
+        { id: "8b", key: "at" },
+        " <span class=\"coll\">stake</span> for companies attempting to make a breakthrough, so it&rsquo;s no wonder so many investors are ",
+        { id: "8c", key: "on" },
+        " <span class=\"coll\">edge</span>.",
+      ],
+    },
+    {
+      n: 9,
+      parts: [
+        "The company director was ",
+        { id: "9a", key: "at" },
+        " <span class=\"coll\">a loss for</span> words when the lawyer put her ",
+        { id: "9b", key: "on" },
+        " <span class=\"coll\">the spot</span> by presenting damning evidence of the company&rsquo;s malpractices. Unwilling to lie ",
+        { id: "9c", key: "under" },
+        " <span class=\"coll\">oath</span>, she simply shrugged her shoulders.",
+      ],
+    },
+  ];
+
+  var KEY = {};
+  SENTENCES.forEach(function (sent) {
+    sent.parts.forEach(function (p) {
+      if (p && typeof p === "object" && p.id) KEY[p.id] = p.key;
+    });
+  });
+  var GAP_IDS = Object.keys(KEY);
+
+  function selectHtml(id) {
+    var opts = PREPS.map(function (p) {
+      var label = p || "\u2014";
+      return '<option value="' + p + '">' + label + "</option>";
+    }).join("");
+    return '<select class="gap-sel" data-id="' + id + '" aria-label="Gap ' + id + '">' + opts + "</select>";
+  }
+
+  function render() {
+    var root = document.getElementById("items-root");
+    root.innerHTML = SENTENCES.map(function (sent) {
+      var body = sent.parts
+        .map(function (p) {
+          if (typeof p === "string") return p;
+          return selectHtml(p.id);
+        })
+        .join("");
+      return (
+        '<article class="item">' +
+        '<div class="item__n">' + sent.n + "</div>" +
+        "<p>" + body + "</p></article>"
+      );
+    }).join("");
+  }
+
+  function norm(s) {
+    return String(s || "").trim().toLowerCase();
+  }
+
+  var btnSol = document.getElementById("btn-sol");
+
+  document.getElementById("btn-check").addEventListener("click", function () {
+    var ok = 0;
+    var missing = 0;
+    var fb = document.getElementById("feedback");
+    btnSol.style.display = "none";
+
+    GAP_IDS.forEach(function (id) {
+      var el = document.querySelector('.gap-sel[data-id="' + id + '"]');
+      el.classList.remove("is-ok", "is-bad");
+      var val = norm(el.value);
+      if (!val) {
+        missing++;
+        return;
+      }
+      if (val === KEY[id]) {
+        ok++;
+        el.classList.add("is-ok");
+      } else {
+        el.classList.add("is-bad");
+      }
+    });
+
+    if (missing) {
+      fb.textContent = "Choose a preposition for every gap (" + missing + " still empty).";
+      fb.className = "feedback show bad";
+      return;
+    }
+
+    if (ok === GAP_IDS.length) {
+      fb.innerHTML = "<strong>Excellent &mdash; " + ok + " / " + GAP_IDS.length + ".</strong>";
+      fb.className = "feedback show ok";
+    } else {
+      fb.innerHTML = "<strong>Score: " + ok + " / " + GAP_IDS.length + ".</strong>";
+      fb.className = "feedback show bad";
+      btnSol.style.display = "inline-block";
+    }
+  });
+
+  btnSol.addEventListener("click", function () {
+    GAP_IDS.forEach(function (id) {
+      var el = document.querySelector('.gap-sel[data-id="' + id + '"]');
+      el.value = KEY[id];
+      el.classList.add("is-ok");
+      el.classList.remove("is-bad");
+    });
+    document.getElementById("feedback").innerHTML = "<strong>Solution shown.</strong>";
+    document.getElementById("feedback").className = "feedback show ok";
+    btnSol.style.display = "none";
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    document.querySelectorAll(".gap-sel").forEach(function (el) {
+      el.value = "";
+      el.classList.remove("is-ok", "is-bad");
+    });
+    var fb = document.getElementById("feedback");
+    fb.className = "feedback";
+    fb.textContent = "";
+    btnSol.style.display = "none";
+  });
+
+  render();
+})();
+  </script>
+</body>
+</html>

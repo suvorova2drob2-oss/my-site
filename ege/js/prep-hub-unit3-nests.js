@@ -1,11 +1,12 @@
 /**
  * Prep hub — Level 3 linked folders (CPE Levels hub).
- * Load after prep-hub-seeds-unit3-vocabulary.js, prep-hub-seeds-unit3-reading.js, prep-hub-seeds-unit3-listening.js, prep-hub-seeds-unit3-uoe.js and prep-site-content.js.
+ * Load after prep-hub-seeds-unit3-vocabulary.js, prep-hub-seeds-unit3-grammar.js, prep-hub-seeds-unit3-reading.js, prep-hub-seeds-unit3-listening.js, prep-hub-seeds-unit3-uoe.js and prep-site-content.js.
  */
-(function (W) {
+ * Load after prep-hub-seeds-unit3-vocabulary.js, prep-hub-seeds-unit3-grammar.js, prep-hub-seeds-unit3-reading.js, prep-hub-seeds-unit3-listening.js, prep-hub-seeds-unit3-uoe.js, prep-hub-seeds-unit3-writing.js and prep-site-content.js.
     "use strict";
 
     W.PREP_LEGACY_U3_VOCAB_FOLDER_ID = "prep_legacy_u3_vocab";
+    W.PREP_LEGACY_U3_GRAMMAR_FOLDER_ID = "prep_legacy_u3_grammar";
     W.PREP_LEGACY_U3_READING_FOLDER_ID = "prep_legacy_u3_reading";
     W.PREP_LEGACY_U3_LISTENING_FOLDER_ID = "prep_legacy_u3_listening";
     W.PREP_LEGACY_U3_UOE_FOLDER_ID = "prep_legacy_u3_uoe";
@@ -14,9 +15,15 @@
         return W.PREP_HUB_U3_VOCAB_SEEDS || null;
     }
 
+    function getU3GrammarPack() {
+        return W.PREP_HUB_U3_GRAMMAR_SEEDS || null;
+    }
+
     function getU3ReadingPack() {
         return W.PREP_HUB_U3_READING_SEEDS || null;
     }
+    W.PREP_LEGACY_U3_WRITING_FOLDER_ID = "prep_legacy_u3_writing";
+
 
     function getU3ListeningPack() {
         return W.PREP_HUB_U3_LISTENING_SEEDS || null;
@@ -59,6 +66,14 @@
             var f = d.folders[i];
             var changed = false;
             if (Number(f.linkedUnit) !== linkedUnit) {
+    function getU3WritingPack() {
+
+        return W.PREP_HUB_U3_WRITING_SEEDS || null;
+
+    }
+
+
+
                 f.linkedUnit = linkedUnit;
                 changed = true;
             }
@@ -96,9 +111,10 @@
     W.hubLegacyU3LinkedFolderSortKey = function (folderId) {
         var s = String(folderId == null ? "" : folderId);
         if (s === String(W.PREP_LEGACY_U3_VOCAB_FOLDER_ID)) return 0;
-        if (s === String(W.PREP_LEGACY_U3_READING_FOLDER_ID)) return 1;
-        if (s === String(W.PREP_LEGACY_U3_LISTENING_FOLDER_ID)) return 2;
-        if (s === String(W.PREP_LEGACY_U3_UOE_FOLDER_ID)) return 3;
+        if (s === String(W.PREP_LEGACY_U3_GRAMMAR_FOLDER_ID)) return 1;
+        if (s === String(W.PREP_LEGACY_U3_READING_FOLDER_ID)) return 2;
+        if (s === String(W.PREP_LEGACY_U3_LISTENING_FOLDER_ID)) return 3;
+        if (s === String(W.PREP_LEGACY_U3_UOE_FOLDER_ID)) return 4;
         return 10;
     };
 
@@ -116,6 +132,24 @@
             seeds: Array.isArray(pack.seededTasks)
                 ? pack.seededTasks
                 : [pack.readingPhrasalVerbsTask, pack.semmelweisMatchingTask].filter(Boolean),
+            linkedUnit: 3,
+        });
+    };
+
+    W.ensurePrepUnit3GrammarFolder = function () {
+        var pack = getU3GrammarPack();
+        if (!pack) {
+            try {
+                console.warn("[Prep hub] Missing PREP_HUB_U3_GRAMMAR_SEEDS — load js/prep-hub-seeds-unit3-grammar.js");
+            } catch (eSeed) {}
+            return false;
+        }
+        return ensureLinkedFolder({
+            folderId: W.PREP_LEGACY_U3_GRAMMAR_FOLDER_ID,
+            shell: pack.folderGrammar,
+            seeds: Array.isArray(pack.seededTasks)
+                ? pack.seededTasks
+                : [pack.talkingAboutTheFutureTask].filter(Boolean),
             linkedUnit: 3,
         });
     };
@@ -172,6 +206,7 @@
 
     W.ensurePrepUnit3LinkedShells = function () {
         W.ensurePrepUnit3VocabularyFolder();
+        W.ensurePrepUnit3GrammarFolder();
         W.ensurePrepUnit3ReadingFolder();
         W.ensurePrepUnit3ListeningFolder();
         W.ensurePrepUnit3UoeFolder();
@@ -183,6 +218,12 @@
         if (fid === String(W.PREP_LEGACY_U3_VOCAB_FOLDER_ID)) {
             W.ensurePrepUnit3VocabularyFolder();
             return true;
+        }
+        if (fid === String(W.PREP_LEGACY_U3_GRAMMAR_FOLDER_ID)) {
+            W.ensurePrepUnit3GrammarFolder();
+            return true;
+        if (s === String(W.PREP_LEGACY_U3_WRITING_FOLDER_ID)) return 5;
+
         }
         if (fid === String(W.PREP_LEGACY_U3_READING_FOLDER_ID)) {
             W.ensurePrepUnit3ReadingFolder();
@@ -203,6 +244,9 @@
         var fid = String(folderId || "");
         if (fid === String(W.PREP_LEGACY_U3_VOCAB_FOLDER_ID)) {
             return "unit3-vocabulary/cpe/index.html?course=cpe&backLabel=" + encodeURIComponent("Level 3");
+        }
+        if (fid === String(W.PREP_LEGACY_U3_GRAMMAR_FOLDER_ID)) {
+            return "unit3-grammar/cpe/index.html?course=cpe&backLabel=" + encodeURIComponent("Level 3");
         }
         if (fid === String(W.PREP_LEGACY_U3_READING_FOLDER_ID)) {
             return "unit3-reading/cpe/index.html?course=cpe&backLabel=" + encodeURIComponent("Level 3");

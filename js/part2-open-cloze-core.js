@@ -32,6 +32,9 @@
   if (!dataSrc && contextId === "unit3-p2-gps") {
     dataSrc = "published-unit3-p2-gps.json";
   }
+  if (!dataSrc && contextId === "unit3-p2-de-printer") {
+    dataSrc = "published-unit3-p2-de-printer.json";
+  }
   if (!dataSrc && contextId === "unit7-p2-giant-jigsaw") {
     dataSrc = "published-unit7-p2-giant-jigsaw.json";
   }
@@ -186,6 +189,9 @@
   var bundledUnit3Gps =
     String(contextId) === "unit3-p2-gps" ||
     /published-unit3-p2-gps\.json\s*$/i.test(dataSrc);
+  var bundledUnit3DePrinter =
+    String(contextId) === "unit3-p2-de-printer" ||
+    /published-unit3-p2-de-printer\.json\s*$/i.test(dataSrc);
   var bundledUnit7GiantJigsaw =
     String(contextId) === "unit7-p2-giant-jigsaw" ||
     /published-unit7-p2-giant-jigsaw\.json\s*$/i.test(dataSrc);
@@ -315,6 +321,16 @@
         try {
           return JSON.parse(elU2sl.textContent.trim());
         } catch (eU2sl) {
+          return null;
+        }
+      }
+    }
+    if (bundledUnit3DePrinter) {
+      var elU3dp = document.getElementById("part2-open-bundled-unit3-de-printer");
+      if (elU3dp) {
+        try {
+          return JSON.parse(elU3dp.textContent.trim());
+        } catch (eU3dp) {
           return null;
         }
       }

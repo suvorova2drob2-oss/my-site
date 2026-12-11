@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 4 Vocabulary &mdash; Noun phrases and nominal clauses (CPE Prep)</title>
+  <link rel="stylesheet" href="../../../../css/cpe-uoe-part3-wf-shell.css" />
+  <link rel="stylesheet" href="../../../../css/part2-open-cloze.css" />
+  <style>
+    body.cpe-p3-body { padding-bottom: 40px; }
+    .page { width: min(1100px, 100%); }
+    .lead { color: var(--cpe-p3-muted-dim); font-size: 0.94rem; line-height: 1.55; margin-bottom: 20px; }
+  .ex-block {
+      border: 1px solid var(--cpe-p3-line);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--cpe-p3-panel-soft);
+      margin-bottom: 22px;
+    }
+    .ex-block h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--cpe-p3-muted);
+    }
+    .ex-instr {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--cpe-p3-muted-dim);
+      margin-bottom: 14px;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      border: 1px dashed rgba(94, 200, 240, 0.35);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      min-height: 48px;
+    }
+    .word-bank__label {
+      width: 100%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cpe-p3-accent);
+    }
+    .n-chip {
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(94, 200, 240, 0.35);
+      background: rgba(15, 28, 45, 0.8);
+      color: #e8f0ff;
+      cursor: pointer;
+      user-select: none;
+    }
+    .n-chip.is-selected {
+      border-color: #f472b6;
+      box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.35);
+    }
+    .n-chip.is-placed { opacity: 0.92; }
+    .sort-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .sort-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .sort-grid { grid-template-columns: 1fr; }
+    }
+    .sort-col {
+      border: 1px solid var(--cpe-p3-line);
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 120px;
+      background: rgba(10, 18, 32, 0.35);
+      cursor: pointer;
+    }
+    .sort-col.is-target {
+      border-color: var(--cpe-p3-accent);
+      box-shadow: inset 0 0 0 1px rgba(94, 200, 240, 0.25);
+    }
+    .sort-col h3 {
+      font-size: 0.68rem;
+      line-height: 1.35;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #fbcfe8;
+      margin-bottom: 8px;
+      min-height: 2.7em;
+    }
+    .sort-col__chips {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .sort-col__chips .n-chip {
+      width: 100%;
+      text-align: center;
+      border-radius: 8px;
+    }
+    .sort-col.is-ok { border-color: #36d399; }
+    .sort-col.is-bad { border-color: #f87171; }
+    .hint-sort {
+      font-size: 0.82rem;
+      color: var(--cpe-p3-muted-dim);
+      margin-bottom: 10px;
+    }
+    .nom-item {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(74, 104, 152, 0.35);
+    }
+    .nom-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .nom-src {
+      font-size: 0.88rem;
+      color: var(--cpe-p3-muted-dim);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .nom-line {
+      font-size: 0.94rem;
+      line-height: 2.1;
+      color: #f1f5ff;
+    }
+    .part2-open-task .gap-input {
+      min-width: 7rem;
+      max-width: 14rem;
+      font-size: 0.84rem;
+    }
+    .part2-open-task .gap-input.gap-input--wide { min-width: 10rem; max-width: 18rem; }
+    .gap-input.is-correct { border-color: #36d399; color: #bbf7d0; }
+    .gap-input.is-wrong { border-color: #f87171; color: #fecaca; }
+    .btn-row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .part2-btn-check, .part2-btn-reset {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .part2-btn-check { background: #36d399; color: #05271a; }
+    .part2-btn-reset { background: #3d4f6f; color: #e8f0ff; }
+    .part2-feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--cpe-p3-line);
+      background: #1a2c49;
+      font-size: 0.9rem;
+      min-height: 1.2em;
+    }
+    .fb-line { margin: 6px 0 0; font-size: 0.84rem; color: #c5d4ef; }
+  </style>
+</head>
+<body class="cpe-p3-body part2-open-body">
+  <main class="page">
+    <header class="top">
+      <h1>Noun phrases and nominal clauses</h1>
+      <a class="back" id="back-link" href="../../../index.html?prep_stay=1&amp;screen=unit4&amp;prep_open_folder=prep_legacy_u4_vocab">&larr; Vocabulary</a>
+    </header>
+    <p class="lead">CPE Prep &middot; Unit 4 <strong>Meeting in the Middle</strong> &middot; language focus.</p>
+
+    <section class="ex-block" id="ex1">
+      <h2>Exercise 1 &mdash; noun types</h2>
+      <p class="ex-instr">
+        Put each noun from the box into the correct column. <strong>Tap a word</strong>, then <strong>tap a column</strong> (tap the word again to return it to the box).
+      </p>
+      <div class="word-bank" id="word-bank" aria-label="Word bank"></div>
+      <p class="hint-sort" id="sort-status">Tap a noun, then tap a column.</p>
+      <div class="sort-grid" id="sort-grid"></div>
+      <div class="btn-row">
+        <button type="button" class="part2-btn-check" id="checkEx1">Check Exercise 1</button>
+        <button type="button" class="part2-btn-reset" id="resetEx1">Reset Exercise 1</button>
+      </div>
+      <p class="part2-feedback" id="fbEx1"></p>
+    </section>
+
+    <section class="ex-block" id="ex2">
+      <h2>Exercise 2 &mdash; nominalisation</h2>
+      <p class="ex-instr">
+        Rewrite the ideas using noun phrases. Complete the formal sentences below.
+      </p>
+      <div id="nom-items">
+        <div class="nom-item part2-open-task">
+          <p class="nom-src">So many visitors arrived unexpectedly, which disrupted our plans considerably.</p>
+          <p class="nom-line">
+            The <input type="text" class="gap gap-input" data-n="1a" autocomplete="off" /> caused <input type="text" class="gap gap-input" data-n="1b" autocomplete="off" /> to our plans.
+          </p>
+        </div>
+        <div class="nom-item part2-open-task">
+          <p class="nom-src">Neither party was willing to compromise, so negotiations broke down totally.</p>
+          <p class="nom-line">
+            Both parties&rsquo; <input type="text" class="gap gap-input gap-input--wide" data-n="2a" autocomplete="off" /> led to <input type="text" class="gap gap-input gap-input--wide" data-n="2b" autocomplete="off" /> in negotiations.
+          </p>
+        </div>
+        <div class="nom-item part2-open-task">
+          <p class="nom-src">We performed disappointingly because you utterly failed to do what you were obliged to do.</p>
+          <p class="nom-line">
+            Our <input type="text" class="gap gap-input" data-n="3a" autocomplete="off" /> was the result of <input type="text" class="gap gap-input gap-input--wide" data-n="3b" autocomplete="off" /> to fulfil <input type="text" class="gap gap-input" data-n="3c" autocomplete="off" />.
+          </p>
+        </div>
+        <div class="nom-item part2-open-task">
+          <p class="nom-src">Kim can tolerate situations that are ambiguous, and that&rsquo;s what makes her so suitable for this position.</p>
+          <p class="nom-line">
+            Kim&rsquo;s <input type="text" class="gap gap-input" data-n="4a" autocomplete="off" /> for this position results from her <input type="text" class="gap gap-input" data-n="4b" autocomplete="off" /> of <input type="text" class="gap gap-input" data-n="4c" autocomplete="off" />.
+          </p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="part2-btn-check" id="checkEx2">Check Exercise 2</button>
+        <button type="button" class="part2-btn-reset" id="resetEx2">Reset Exercise 2</button>
+      </div>
+      <p class="part2-feedback" id="fbEx2"></p>
+    </section>
+  </main>
+
+  <script>
+(function () {
+  var COLS = [
+    { id: "cunc", title: "Countable or uncountable" },
+    { id: "alwaysunc", title: "Always singular uncountable" },
+    { id: "identical", title: "Identical singular and plural" },
+    { id: "nosg", title: "No singular form" },
+    { id: "collective", title: "Collective nouns" },
+  ];
+
+  var NOUN_KEY = {
+    enemy: "cunc",
+    strength: "cunc",
+    trust: "cunc",
+    wood: "cunc",
+    injustice: "alwaysunc",
+    machinery: "alwaysunc",
+    news: "alwaysunc",
+    physics: "alwaysunc",
+    research: "alwaysunc",
+    crossroads: "identical",
+    offspring: "identical",
+    species: "identical",
+    trout: "identical",
+    belongings: "nosg",
+    outskirts: "nosg",
+    premises: "nosg",
+    surroundings: "nosg",
+    audience: "collective",
+    crew: "collective",
+    public: "collective",
+  };
+
+  var WORDS = Object.keys(NOUN_KEY);
+
+  var bank = document.getElementById("word-bank");
+  var grid = document.getElementById("sort-grid");
+  var selected = null;
+  var placements = {};
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  function makeChip(word, where) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "n-chip" + (where !== "bank" ? " is-placed" : "");
+    b.textContent = word;
+    b.dataset.word = word;
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      onChipClick(word, b);
+    });
+    return b;
+  }
+
+  function onChipClick(word, el) {
+    if (placements[word] && selected !== word) {
+      returnWordToBank(word);
+      selected = null;
+      document.getElementById("sort-status").textContent = "Tap a noun, then tap a column.";
+      return;
+    }
+    if (selected === word) {
+      selected = null;
+      document.querySelectorAll(".n-chip.is-selected").forEach(function (c) {
+        c.classList.remove("is-selected");
+      });
+      document.getElementById("sort-status").textContent = "Tap a noun, then tap a column.";
+      return;
+    }
+    selected = word;
+    document.querySelectorAll(".n-chip.is-selected").forEach(function (c) {
+      c.classList.remove("is-selected");
+    });
+    el.classList.add("is-selected");
+    document.getElementById("sort-status").textContent =
+      "Place “" + word + "” — tap a column (or tap the word again to cancel).";
+  }
+
+  function colEl(id) {
+    return document.querySelector('.sort-col[data-col="' + id + '"] .sort-col__chips');
+  }
+
+  function moveWordToColumn(word, colId) {
+    var chip = document.querySelector('.n-chip[data-word="' + word + '"]');
+    if (!chip) return;
+    if (placements[word]) delete placements[word];
+    placements[word] = colId;
+    chip.classList.add("is-placed");
+    colEl(colId).appendChild(chip);
+    selected = null;
+    chip.classList.remove("is-selected");
+    document.getElementById("sort-status").textContent = "Tap a noun, then tap a column.";
+    COLS.forEach(function (c) {
+      document.querySelector('.sort-col[data-col="' + c.id + '"]').classList.remove("is-target");
+    });
+  }
+
+  function returnWordToBank(word) {
+    var chip = document.querySelector('.n-chip[data-word="' + word + '"]');
+    if (!chip) return;
+    delete placements[word];
+    chip.classList.remove("is-placed", "is-selected");
+    bank.appendChild(chip);
+  }
+
+  function buildSort() {
+    var label = document.createElement("span");
+    label.className = "word-bank__label";
+    label.textContent = "Nouns";
+    bank.appendChild(label);
+    shuffle(WORDS).forEach(function (w) {
+      bank.appendChild(makeChip(w, "bank"));
+    });
+
+    COLS.forEach(function (col) {
+      var box = document.createElement("div");
+      box.className = "sort-col";
+      box.dataset.col = col.id;
+      box.innerHTML = "<h3>" + col.title + "</h3>";
+      var inner = document.createElement("div");
+      inner.className = "sort-col__chips";
+      box.appendChild(inner);
+      box.addEventListener("click", function () {
+        if (!selected) return;
+        moveWordToColumn(selected, col.id);
+      });
+      grid.appendChild(box);
+    });
+  }
+
+  buildSort();
+
+  document.getElementById("checkEx1").addEventListener("click", function () {
+    var ok = 0;
+    var total = WORDS.length;
+    var missing = [];
+    WORDS.forEach(function (w) {
+      if (!placements[w]) missing.push(w);
+    });
+    COLS.forEach(function (c) {
+      var colNode = document.querySelector('.sort-col[data-col="' + c.id + '"]');
+      colNode.classList.remove("is-ok", "is-bad");
+    });
+    if (missing.length) {
+      document.getElementById("fbEx1").textContent =
+        "Place all nouns in a column. Still in the box: " + missing.join(", ") + ".";
+      return;
+    }
+    WORDS.forEach(function (w) {
+      var colNode = document.querySelector('.sort-col[data-col="' + placements[w] + '"]');
+      if (NOUN_KEY[w] === placements[w]) {
+        ok++;
+      } else if (colNode) {
+        colNode.classList.add("is-bad");
+      }
+    });
+    COLS.forEach(function (c) {
+      var wordsHere = WORDS.filter(function (w) {
+        return placements[w] === c.id;
+      });
+      var allOk = wordsHere.every(function (w) {
+        return NOUN_KEY[w] === c.id;
+      });
+      if (wordsHere.length && allOk) {
+        document.querySelector('.sort-col[data-col="' + c.id + '"]').classList.add("is-ok");
+      }
+    });
+    document.getElementById("fbEx1").innerHTML =
+      "<strong>Score: " +
+      ok +
+      " / " +
+      total +
+      "</strong>" +
+      (ok === total ? " &mdash; Well done." : " Check highlighted columns.");
+  });
+
+  document.getElementById("resetEx1").addEventListener("click", function () {
+    WORDS.forEach(function (w) {
+      returnWordToBank(w);
+    });
+    COLS.forEach(function (c) {
+      document.querySelector('.sort-col[data-col="' + c.id + '"]').classList.remove("is-ok", "is-bad");
+    });
+    document.getElementById("fbEx1").textContent = "";
+  });
+
+  var NOM_KEYS = {
+    "1a": ["unexpected arrival"],
+    "1b": ["considerable disruption"],
+    "2a": ["unwillingness to compromise"],
+    "2b": ["a total breakdown", "total breakdown"],
+    "3a": ["disappointing performance"],
+    "3b": ["your utter failure", "utter failure"],
+    "3c": ["your obligations", "obligations"],
+    "4a": ["suitability"],
+    "4b": ["tolerance"],
+    "4c": ["ambiguity"],
+  };
+
+  function normNom(s) {
+    return String(s || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\u2019/g, "'")
+      .replace(/\s+/g, " ");
+  }
+
+  function matchesNom(key, raw) {
+    var u = normNom(raw);
+    if (!u) return false;
+    var list = NOM_KEYS[key] || [];
+    for (var i = 0; i < list.length; i++) {
+      if (normNom(list[i]) === u) return true;
+    }
+    return false;
+  }
+
+  function checkEx2() {
+    var keys = Object.keys(NOM_KEYS);
+    var ok = 0;
+    var html = "";
+    var missing = [];
+    keys.forEach(function (k) {
+      var inp = document.querySelector('.gap[data-n="' + k + '"]');
+      if (!inp) return;
+      inp.classList.remove("is-correct", "is-wrong");
+      if (!inp.value.trim()) {
+        missing.push(k);
+        return;
+      }
+      if (matchesNom(k, inp.value)) {
+        ok++;
+        inp.classList.add("is-correct");
+      } else {
+        inp.classList.add("is-wrong");
+        html +=
+          '<p class="fb-line"><strong>' +
+          k +
+          "</strong> &mdash; e.g. <em>" +
+          NOM_KEYS[k][0] +
+          "</em></p>";
+      }
+    });
+    var fb = document.getElementById("fbEx2");
+    if (missing.length) {
+      fb.textContent = "Fill all gaps in Exercise 2.";
+      return;
+    }
+    fb.innerHTML =
+      "<strong>Score: " +
+      ok +
+      " / " +
+      keys.length +
+      "</strong>" +
+      (ok === keys.length ? " &mdash; Well done." : html);
+  }
+
+  document.getElementById("checkEx2").addEventListener("click", checkEx2);
+  document.getElementById("resetEx2").addEventListener("click", function () {
+    document.querySelectorAll("#ex2 .gap").forEach(function (inp) {
+      inp.value = "";
+      inp.classList.remove("is-correct", "is-wrong");
+    });
+    document.getElementById("fbEx2").textContent = "";
+  });
+})();
+  </script>
+  <script src="../../../../js/prep-hub-unit4-nests.js"></script>
+  <script src="../../../../js/unit4-cpe-vocab-back.js"></script>
+  <script>wireUnit4CpeVocabBack({ hubDepth: 4 });</script>
+</body>
+</html>

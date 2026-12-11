@@ -1,6 +1,6 @@
 /**
  * Prep hub — Level 2 linked folders (CPE Levels hub).
- * Load after prep-hub-seeds-unit2-vocabulary.js, prep-hub-seeds-unit2-grammar.js, prep-hub-seeds-unit2-reading.js, prep-hub-seeds-unit2-listening.js, prep-hub-seeds-unit2-uoe.js, prep-site-content.js.
+ * Load after prep-hub-seeds-unit2-vocabulary.js, prep-hub-seeds-unit2-grammar.js, prep-hub-seeds-unit2-reading.js, prep-hub-seeds-unit2-listening.js, prep-hub-seeds-unit2-uoe.js, prep-hub-seeds-unit2-writing.js, prep-site-content.js.
  */
 (function (W) {
     "use strict";
@@ -10,6 +10,7 @@
     W.PREP_LEGACY_U2_READING_FOLDER_ID = "prep_legacy_u2_reading";
     W.PREP_LEGACY_U2_LISTENING_FOLDER_ID = "prep_legacy_u2_listening";
     W.PREP_LEGACY_U2_UOE_FOLDER_ID = "prep_legacy_u2_uoe";
+    W.PREP_LEGACY_U2_WRITING_FOLDER_ID = "prep_legacy_u2_writing";
 
     function getU2VocabPack() {
         return W.PREP_HUB_U2_VOCAB_SEEDS || null;
@@ -29,6 +30,10 @@
 
     function getU2UoePack() {
         return W.PREP_HUB_U2_UOE_SEEDS || null;
+    }
+
+    function getU2WritingPack() {
+        return W.PREP_HUB_U2_WRITING_SEEDS || null;
     }
 
     function mergeSeededTasks(fld, seeds) {
@@ -105,6 +110,7 @@
         if (s === String(W.PREP_LEGACY_U2_READING_FOLDER_ID)) return 2;
         if (s === String(W.PREP_LEGACY_U2_LISTENING_FOLDER_ID)) return 3;
         if (s === String(W.PREP_LEGACY_U2_UOE_FOLDER_ID)) return 4;
+        if (s === String(W.PREP_LEGACY_U2_WRITING_FOLDER_ID)) return 5;
         return 10;
     };
 
@@ -198,12 +204,31 @@
         });
     };
 
+    W.ensurePrepUnit2WritingFolder = function () {
+        var pack = getU2WritingPack();
+        if (!pack) {
+            try {
+                console.warn("[Prep hub] Missing PREP_HUB_U2_WRITING_SEEDS — load js/prep-hub-seeds-unit2-writing.js");
+            } catch (eSeed) {}
+            return false;
+        }
+        return ensureLinkedFolder({
+            folderId: W.PREP_LEGACY_U2_WRITING_FOLDER_ID,
+            shell: pack.folderWriting,
+            seeds: Array.isArray(pack.seededTasks)
+                ? pack.seededTasks
+                : [pack.part1EssayMeaningfulTravelTask].filter(Boolean),
+            linkedUnit: 2,
+        });
+    };
+
     W.ensurePrepUnit2LinkedShells = function () {
         W.ensurePrepUnit2VocabularyFolder();
         W.ensurePrepUnit2GrammarFolder();
         W.ensurePrepUnit2ReadingFolder();
         W.ensurePrepUnit2ListeningFolder();
         W.ensurePrepUnit2UoeFolder();
+        W.ensurePrepUnit2WritingFolder();
     };
 
     W.prepHubUnit2EnsureByFolderId = function (folderId) {
@@ -229,6 +254,10 @@
             W.ensurePrepUnit2UoeFolder();
             return true;
         }
+        if (fid === String(W.PREP_LEGACY_U2_WRITING_FOLDER_ID)) {
+            W.ensurePrepUnit2WritingFolder();
+            return true;
+        }
         return false;
     };
 
@@ -248,6 +277,9 @@
         }
         if (fid === String(W.PREP_LEGACY_U2_UOE_FOLDER_ID)) {
             return "unit2-use-of-english/cpe/index.html?course=cpe&backLabel=" + encodeURIComponent("Level 2");
+        }
+        if (fid === String(W.PREP_LEGACY_U2_WRITING_FOLDER_ID)) {
+            return "unit2-writing/cpe/index.html?course=cpe&backLabel=" + encodeURIComponent("Level 2");
         }
         return null;
     };

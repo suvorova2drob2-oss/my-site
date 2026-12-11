@@ -10,6 +10,24 @@
 
 
 
+    var phrasalNounCollocations = {
+
+        id: "u3_phrasal_noun_collocations_seed",
+
+        title: "Phrasal verbs and noun collocations",
+
+        subtitle: "Exercises 1\u20132 \u00b7 weak collocations \u00b7 verb + particle boxes",
+
+        kind: "prep-link",
+
+        href:
+
+            "unit3-vocabulary/cpe/phrasal-noun-collocations/index.html?course=cpe&backLabel=" +
+
+            encodeURIComponent("Vocabulary \u2014 Level 3"),
+
+    };
+
     var idiomsMatching = {
 
         id: "u3_idioms_matching_seed",
@@ -182,6 +200,8 @@
 
         seededTasks: [
 
+            phrasalNounCollocations,
+
             idiomsMatching,
 
             readingPhrasalVerbs,
@@ -202,6 +222,8 @@
 
         taskIdsOrdered: [
 
+            phrasalNounCollocations.id,
+
             idiomsMatching.id,
 
             readingPhrasalVerbs.id,
@@ -220,6 +242,8 @@
 
         ],
 
+        phrasalNounCollocationsTask: phrasalNounCollocations,
+
         idiomsMatchingTask: idiomsMatching,
 
         readingPhrasalVerbsTask: readingPhrasalVerbs,
@@ -234,9 +258,300 @@
 
         prepPhrasesGridTask: prepPhrasesGrid,
 
-        prepPhrasesGapsTask: prepPhrasesGaps,
+    var prepPhrasesInAtOn = {
+
+
+
+        id: "u3_prep_phrases_in_at_on_seed",
+
+
+
+        title: "Prepositional phrases \u2014 in / at / on / under",
+
+
+
+        subtitle: "9 sentences \u00b7 25 gaps \u00b7 fixed collocations",
+
+
+
+        kind: "prep-link",
+
+
+
+        href:
+
+
+
+            "unit3-vocabulary/cpe/prep-phrases-in-at-on/index.html?course=cpe&backLabel=" +
+
+
+
+            encodeURIComponent("Vocabulary \u2014 Level 3"),
+
+
 
     };
 
-})(typeof window !== "undefined" ? window : globalThis);
 
+
+    var prepPhrasesSpeak = {
+
+
+
+        id: "u3_prep_phrases_speaking_seed",
+
+
+
+        title: "Prepositional phrases from the listening",
+
+
+
+        subtitle: "Exercise 1 · SPEAK · underlined phrases from Part 4",
+
+
+
+        kind: "prep-link",
+
+
+
+        href:
+
+
+
+            "unit3-vocabulary/cpe/prep-phrases-speaking/index.html?course=cpe&backLabel=" +
+
+
+
+            encodeURIComponent("Vocabulary — Level 3"),
+
+
+
+    };
+
+
+
+
+
+
+
+    var prepPhrasesGrid = {
+
+
+
+        id: "u3_prep_phrases_grid_seed",
+
+
+
+        title: "Prepositions at / in / on / under",
+
+
+
+        subtitle: "Exercise 2 · one preposition · four rows of collocations",
+
+
+
+        kind: "prep-link",
+
+
+
+        href:
+
+
+
+            "unit3-vocabulary/cpe/prep-phrases-grid/index.html?course=cpe&backLabel=" +
+
+
+
+            encodeURIComponent("Vocabulary — Level 3"),
+
+
+
+    };
+
+
+
+
+
+
+
+    var prepPhrasesGaps = {
+
+
+
+        id: "u3_prep_phrases_gaps_seed",
+
+
+
+        title: "Prepositional phrases in discussion",
+
+
+
+        subtitle: "Exercise 3 · phrases from Exercise 2 · questions 1–5",
+
+
+
+        kind: "prep-link",
+
+
+
+        href:
+
+
+
+            "unit3-vocabulary/cpe/prep-phrases-gaps/index.html?course=cpe&backLabel=" +
+
+
+
+            encodeURIComponent("Vocabulary — Level 3"),
+
+
+
+    };
+
+
+
+
+
+
+
+    W.PREP_HUB_U3_VOCAB_SEEDS = {
+
+
+
+        folderVocabulary: {
+
+
+
+            title: "Vocabulary",
+
+
+
+            subtitle: "Unit 3 · Idioms · phrasal verbs · prepositional phrases",
+
+
+
+        },
+
+
+
+        seededTasks: [
+
+
+
+            phrasalNounCollocations,
+
+
+
+            idiomsMatching,
+
+
+
+            readingPhrasalVerbs,
+
+
+
+            semmelweisMatching,
+
+
+
+            phrasalMeanings,
+
+
+
+            phrasalGaps,
+
+
+
+            prepPhrasesInAtOn,
+
+
+
+            prepPhrasesSpeak,
+
+
+
+            prepPhrasesGrid,
+
+
+
+            prepPhrasesGaps,
+
+
+
+        ],
+
+
+
+        taskIdsOrdered: [
+
+
+
+            phrasalNounCollocations.id,
+
+
+
+            idiomsMatching.id,
+
+
+
+            readingPhrasalVerbs.id,
+
+
+
+            semmelweisMatching.id,
+
+
+
+            phrasalMeanings.id,
+
+
+
+            phrasalGaps.id,
+
+
+
+            prepPhrasesInAtOn.id,
+
+
+
+            prepPhrasesSpeak.id,
+
+
+
+            prepPhrasesGrid.id,
+
+
+
+            prepPhrasesGaps.id,
+
+
+
+        ],
+
+
+
+        phrasalNounCollocationsTask: phrasalNounCollocations,
+
+
+
+        idiomsMatchingTask: idiomsMatching,
+
+
+
+        readingPhrasalVerbsTask: readingPhrasalVerbs,
+
+
+
+        semmelweisMatchingTask: semmelweisMatching,
+
+
+
+        phrasalMeaningsTask: phrasalMeanings,
+
+
+
+        phrasalGapsTask: phrasalGaps,
+
+
+
+        prepPhrasesInAtOnTask: prepPhrasesInAtOn,

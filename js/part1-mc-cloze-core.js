@@ -54,6 +54,9 @@
   if (!dataSrc && contextId === "unit2-uoe-another-world") {
     dataSrc = "published-unit2-another-world.json";
   }
+  if (!dataSrc && contextId === "unit4-uoe-grudges") {
+    dataSrc = "published-unit4-p1-grudges.json";
+  }
   /** Level 9 Workbook Part 1: вшитый JSON в part1-mc-cloze/index.html (без fetch / file://). */
   var unit9InteriorHardwired =
     String(contextId) === "unit9-uoe" ||

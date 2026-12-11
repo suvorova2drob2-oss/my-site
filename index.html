@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -7565,12 +7565,22 @@
 <script src="js/prep-hub-seeds-unit2-reading.js"></script>
 <script src="js/prep-hub-seeds-unit2-listening.js"></script>
 <script src="js/prep-hub-seeds-unit2-uoe.js"></script>
+<script src="js/prep-hub-seeds-unit2-writing.js"></script>
 <script src="js/prep-hub-unit2-nests.js"></script>
 <script src="js/prep-hub-seeds-unit3-vocabulary.js"></script>
+<script src="js/prep-hub-seeds-unit3-grammar.js"></script>
 <script src="js/prep-hub-seeds-unit3-reading.js"></script>
 <script src="js/prep-hub-seeds-unit3-listening.js"></script>
 <script src="js/prep-hub-seeds-unit3-uoe.js"></script>
+<script src="js/prep-hub-seeds-unit3-writing.js"></script>
 <script src="js/prep-hub-unit3-nests.js"></script>
+<script src="js/prep-hub-seeds-unit4-reading.js"></script>
+<script src="js/prep-hub-seeds-unit4-grammar.js"></script>
+<script src="js/prep-hub-seeds-unit4-vocabulary.js"></script>
+<script src="js/prep-hub-seeds-unit4-uoe.js"></script>
+<script src="js/prep-hub-seeds-unit4-listening.js"></script>
+<script src="js/prep-hub-seeds-unit4-writing.js"></script>
+<script src="js/prep-hub-unit4-nests.js"></script>
 <script src="js/prep-hub-seeds-unit12-vocabulary.js"></script>
 <script src="js/prep-hub-seeds-unit12-reading.js"></script>
 <script src="js/prep-hub-seeds-unit12-listening.js"></script>
@@ -21956,12 +21966,15 @@ function hubBuiltinSubtitle(unit) {
 /** Default large line on the hub card when the teacher has not set a custom title. */
 function hubBuiltinDefaultTitle(unit) {
     if (unit === 1) return "This is us";
+    if (unit === 2) return "Wanderlust";
+    if (unit === 4) return "Meeting in the Middle";
     if (unit === 10) return "Adaptations";
     return "";
 }
 
 /** Default blurb for the description row when the teacher has not set one (subtitle stays optional). */
 function hubBuiltinDefaultDescription(unit) {
+    if (unit === 2) return "Travel \u00b7 vocabulary, grammar, listening, reading, Use of English, and writing.";
     if (unit === 6) return "Word formation, key-word transformation, and classic Level 6 menus.";
     if (unit === 7) return "Practice materials and activities for this level.";
     if (unit === 8) return "Environment collocations \u00b7 Vocab Gym, lexical trainer, and Use of English.";
@@ -23590,6 +23603,21 @@ function renderLinkedFoldersInto(containerId, unitNum) {
             ensurePrepUnit1LinkedShells();
         } catch (eU1Lf) {}
     }
+    if (unitNum === 2 && typeof ensurePrepUnit2LinkedShells === "function") {
+        try {
+            ensurePrepUnit2LinkedShells();
+        } catch (eU2Lf) {}
+    }
+    if (unitNum === 3 && typeof ensurePrepUnit3LinkedShells === "function") {
+        try {
+            ensurePrepUnit3LinkedShells();
+        } catch (eU3Lf) {}
+    }
+    if (unitNum === 4 && typeof ensurePrepUnit4LinkedShells === "function") {
+        try {
+            ensurePrepUnit4LinkedShells();
+        } catch (eU4Lf) {}
+    }
     if (unitNum === 7 && typeof ensurePrepUnit7LinkedShells === "function") {
         try {
             ensurePrepUnit7LinkedShells();
@@ -23920,6 +23948,21 @@ function hubUnitStripAddFromGeneric(action) {
 function openGenericUnitMenu(unitNum) {
     unitNum = Number(unitNum);
     prepCourseHub.genericUnitNumber = unitNum;
+    if (unitNum === 2 && typeof ensurePrepUnit2LinkedShells === "function") {
+        try {
+            ensurePrepUnit2LinkedShells();
+        } catch (eU2Open) {}
+    }
+    if (unitNum === 3 && typeof ensurePrepUnit3LinkedShells === "function") {
+        try {
+            ensurePrepUnit3LinkedShells();
+        } catch (eU3Open) {}
+    }
+    if (unitNum === 4 && typeof ensurePrepUnit4LinkedShells === "function") {
+        try {
+            ensurePrepUnit4LinkedShells();
+        } catch (eU4Open) {}
+    }
     if (unitNum === 7 && typeof ensurePrepUnit7LinkedShells === "function") {
         try {
             ensurePrepUnit7LinkedShells();
@@ -23952,14 +23995,19 @@ function openGenericUnitMenu(unitNum) {
     var lab = document.getElementById("generic-unit-stats-label");
     var ss = document.getElementById("generic-unit-stats-sub");
     var h2 = document.getElementById("generic-unit-title");
+    var customUnitTitle =
+        metaG.title != null && String(metaG.title).trim() ? String(metaG.title).trim() : "";
+    var themeTitle = customUnitTitle || hubBuiltinDefaultTitle(unitNum) || "";
     if (lab) lab.textContent = "Level " + unitNum;
     if (ss) ss.textContent = subLine;
-    if (h2) h2.textContent = "Level " + unitNum;
+    if (h2) h2.textContent = themeTitle || "Level " + unitNum;
     var leadEl = document.getElementById("generic-unit-lead");
     if (leadEl) {
         leadEl.textContent =
             unitNum === 1
                 ? "At the top: Practice tools (Vocab Gym + Playground). Under Unit materials: vocabulary, grammar, listening, reading, speaking, and Use of English folders."
+                : unitNum === 2
+                  ? "Wanderlust \u2014 travel-themed skills: vocabulary, grammar, listening, reading, Use of English, and writing folders."
                 : unitNum === 10
                   ? "At the top: Practice tools (Vocab Gym + Playground). Under Unit materials: vocabulary pages, grammar, Use of English, listening — the textbook-side folders."
                   : unitNum === 12
@@ -24041,6 +24089,15 @@ function ensurePrepHubLinkedShellsEarly() {
     try {
         hubNormalizeLinkedUnitsByTaskLinks();
     } catch (eLinkUnitFix) {}
+    try {
+        ensurePrepUnit2LinkedShells();
+    } catch (eLegU2All) {}
+    try {
+        ensurePrepUnit3LinkedShells();
+    } catch (eLegU3All) {}
+    try {
+        ensurePrepUnit4LinkedShells();
+    } catch (eLegU4All) {}
     try {
         ensurePrepUnit7LinkedShells();
     } catch (eLegU7All) {}
@@ -24539,6 +24596,33 @@ function hubTryNavigateUnit1LegacyFolder(folderId) {
     return true;
 }
 
+function hubTryNavigateUnit2LegacyFolder(folderId) {
+    if (typeof getHubViewMode === "function" && getHubViewMode() === "edit") return false;
+    if (typeof hubUnit2LegacyFolderHubHref !== "function") return false;
+    var href = hubUnit2LegacyFolderHubHref(folderId);
+    if (!href) return false;
+    window.location.href = href;
+    return true;
+}
+
+function hubTryNavigateUnit3LegacyFolder(folderId) {
+    if (typeof getHubViewMode === "function" && getHubViewMode() === "edit") return false;
+    if (typeof hubUnit3LegacyFolderHubHref !== "function") return false;
+    var href = hubUnit3LegacyFolderHubHref(folderId);
+    if (!href) return false;
+    window.location.href = href;
+    return true;
+}
+
+function hubTryNavigateUnit4LegacyFolder(folderId) {
+    if (typeof getHubViewMode === "function" && getHubViewMode() === "edit") return false;
+    if (typeof hubUnit4LegacyFolderHubHref !== "function") return false;
+    var href = hubUnit4LegacyFolderHubHref(folderId);
+    if (!href) return false;
+    window.location.href = href;
+    return true;
+}
+
 function hubTryNavigateUnit7LegacyFolder(folderId) {
     if (typeof getHubViewMode === "function" && getHubViewMode() === "edit") return false;
     if (typeof hubUnit7LegacyFolderHubHref !== "function") return false;
@@ -24602,6 +24686,9 @@ function hubNavigateToCmsFolder(folderId) {
         return;
     }
     if (hubTryNavigateUnit1LegacyFolder(folderId)) return;
+    if (hubTryNavigateUnit2LegacyFolder(folderId)) return;
+    if (hubTryNavigateUnit3LegacyFolder(folderId)) return;
+    if (hubTryNavigateUnit4LegacyFolder(folderId)) return;
     if (hubTryNavigateUnit7LegacyFolder(folderId)) return;
     if (hubTryNavigateUnit8LegacyFolder(folderId)) return;
     if (hubTryNavigateUnit9LegacyFolder(folderId)) return;
@@ -24923,6 +25010,15 @@ function openHubFolderWorkspace(fid) {
         if (typeof hubTryNavigateUnit11LegacyFolder === "function" && hubTryNavigateUnit11LegacyFolder(fidRaw)) {
             return;
         }
+        if (typeof hubTryNavigateUnit2LegacyFolder === "function" && hubTryNavigateUnit2LegacyFolder(fidRaw)) {
+            return;
+        }
+        if (typeof hubTryNavigateUnit3LegacyFolder === "function" && hubTryNavigateUnit3LegacyFolder(fidRaw)) {
+            return;
+        }
+        if (typeof hubTryNavigateUnit4LegacyFolder === "function" && hubTryNavigateUnit4LegacyFolder(fidRaw)) {
+            return;
+        }
         if (typeof hubTryNavigateUnit7LegacyFolder === "function" && hubTryNavigateUnit7LegacyFolder(fidRaw)) {
             return;
         }
@@ -24939,6 +25035,12 @@ function openHubFolderWorkspace(fid) {
     prepCourseHub.stagedFolderRecord = null;
     if (typeof prepHubUnit1EnsureByFolderId === "function") {
         prepHubUnit1EnsureByFolderId(fidRaw);
+    }
+    if (typeof prepHubUnit2EnsureByFolderId === "function") {
+        prepHubUnit2EnsureByFolderId(fidRaw);
+    }
+    if (typeof prepHubUnit4EnsureByFolderId === "function") {
+        prepHubUnit4EnsureByFolderId(fidRaw);
     }
     if (typeof prepHubUnit10EnsureByFolderId === "function") {
         prepHubUnit10EnsureByFolderId(fidRaw);
@@ -24970,6 +25072,12 @@ function openHubFolderWorkspace(fid) {
     if (!f && typeof prepHubUnit1EnsureByFolderId === "function" && prepHubUnit1EnsureByFolderId(fid)) {
         f = hubFindPrepFolder(fid);
     }
+    if (!f && typeof prepHubUnit4EnsureByFolderId === "function" && prepHubUnit4EnsureByFolderId(fid)) {
+        f = hubFindPrepFolder(fid);
+    }
+    if (!f && typeof prepHubUnit2EnsureByFolderId === "function" && prepHubUnit2EnsureByFolderId(fid)) {
+        f = hubFindPrepFolder(fid);
+    }
     if (!f && typeof prepHubUnit10EnsureByFolderId === "function" && prepHubUnit10EnsureByFolderId(fid)) {
         f = hubFindPrepFolder(fid);
     }
@@ -24997,6 +25105,18 @@ function openHubFolderWorkspace(fid) {
             typeof hubUnit12LegacyFolderHubHref === "function" ? hubUnit12LegacyFolderHubHref(fid) : null;
         if (u12Href) {
             window.location.href = u12Href;
+            return;
+        }
+        var u2Href =
+            typeof hubUnit2LegacyFolderHubHref === "function" ? hubUnit2LegacyFolderHubHref(fid) : null;
+        if (u2Href) {
+            window.location.href = u2Href;
+            return;
+        }
+        var u4Href =
+            typeof hubUnit4LegacyFolderHubHref === "function" ? hubUnit4LegacyFolderHubHref(fid) : null;
+        if (u4Href) {
+            window.location.href = u4Href;
             return;
         }
         var u7Href =
@@ -26993,6 +27113,16 @@ function prepStripPrepOpenFolderFromUrl() {
     }
 }
 
+/** Back from CPE disk hub (?screen=unitN) must show Level menu, not re-jump into the same legacy folder. */
+function prepSkipLegacyFolderJumpOnUnitMenuBoot(targetScreen, folderId) {
+    var ts = String(targetScreen || "").trim();
+    var fid = String(folderId || "").trim();
+    if (!ts || !fid) return false;
+    var m = /^unit(\d+)$/.exec(ts);
+    if (!m) return false;
+    return fid.indexOf("prep_legacy_u" + m[1] + "_") === 0;
+}
+
 window.onload = function () {
     userData = loadUserData();
     try {
@@ -27264,6 +27394,14 @@ window.onload = function () {
         openBuiltInUnitMenu(10);
     } else if (targetScreen === 'unit1') {
         openBuiltInUnitMenu(1);
+    } else if (targetScreen === 'unit2') {
+        openBuiltInUnitMenu(2);
+    } else if (targetScreen === 'unit3') {
+        openBuiltInUnitMenu(3);
+    } else if (targetScreen === 'unit4') {
+        openBuiltInUnitMenu(4);
+    } else if (targetScreen === 'unit5') {
+        openBuiltInUnitMenu(5);
     } else {
         showScreen('screen-hub');
     }
@@ -27271,41 +27409,66 @@ window.onload = function () {
         var pOf = params.get("prep_open_folder");
         if (pOf && String(pOf).trim()) {
             var fidOpen = String(pOf).trim();
-            var skipU1FolderJump =
-                targetScreen === "unit1" &&
-                fidOpen.indexOf("prep_legacy_u1_") === 0;
+            var skipLegacyFolderJump = prepSkipLegacyFolderJumpOnUnitMenuBoot(targetScreen, fidOpen);
             if (
-                !skipU1FolderJump &&
+                !skipLegacyFolderJump &&
                 typeof hubTryNavigateUnit1LegacyFolder === "function" &&
                 hubTryNavigateUnit1LegacyFolder(fidOpen)
             ) {
                 return;
             }
             if (
+                !skipLegacyFolderJump &&
+                typeof hubTryNavigateUnit2LegacyFolder === "function" &&
+                hubTryNavigateUnit2LegacyFolder(fidOpen)
+            ) {
+                return;
+            }
+            if (
+                !skipLegacyFolderJump &&
+                typeof hubTryNavigateUnit3LegacyFolder === "function" &&
+                hubTryNavigateUnit3LegacyFolder(fidOpen)
+            ) {
+                return;
+            }
+            if (
+                !skipLegacyFolderJump &&
+                typeof hubTryNavigateUnit4LegacyFolder === "function" &&
+                hubTryNavigateUnit4LegacyFolder(fidOpen)
+            ) {
+                return;
+            }
+            if (
+                !skipLegacyFolderJump &&
                 typeof hubTryNavigateUnit7LegacyFolder === "function" &&
                 hubTryNavigateUnit7LegacyFolder(fidOpen)
             ) {
                 return;
             }
             if (
+                !skipLegacyFolderJump &&
                 typeof hubTryNavigateUnit8LegacyFolder === "function" &&
                 hubTryNavigateUnit8LegacyFolder(fidOpen)
             ) {
                 return;
             }
             if (
+                !skipLegacyFolderJump &&
                 typeof hubTryNavigateUnit9LegacyFolder === "function" &&
                 hubTryNavigateUnit9LegacyFolder(fidOpen)
             ) {
                 return;
             }
             if (
+                !skipLegacyFolderJump &&
                 typeof hubTryNavigateUnit11LegacyFolder === "function" &&
                 hubTryNavigateUnit11LegacyFolder(fidOpen)
             ) {
                 return;
             }
-            openHubFolderWorkspace(fidOpen);
+            if (!skipLegacyFolderJump) {
+                openHubFolderWorkspace(fidOpen);
+            }
             try {
                 history.replaceState({}, "", prepStripPrepOpenFolderFromUrl());
             } catch (eStripOf) {}

@@ -29,6 +29,9 @@
   if (!dataSrc && contextId === "unit3-p2-gps") {
     dataSrc = "published-unit3-p2-gps.json";
   }
+  if (!dataSrc && contextId === "unit3-p2-de-printer") {
+    dataSrc = "published-unit3-p2-de-printer.json";
+  }
   var backHref = String(boot.backHref || sp.get("back") || "").trim();
   var backLabel = String(
     boot.backLabel || (sp.get("backLabel") ? decodeURIComponent(sp.get("backLabel")) : "") || "Back"
@@ -165,6 +168,9 @@
   var bundledUnit3Gps =
     String(contextId) === "unit3-p2-gps" ||
     /published-unit3-p2-gps\.json\s*$/i.test(dataSrc);
+  var bundledUnit3DePrinter =
+    String(contextId) === "unit3-p2-de-printer" ||
+    /published-unit3-p2-de-printer\.json\s*$/i.test(dataSrc);
 
   function publishedFetchUrl() {
     if (dataSrc) {
@@ -255,6 +261,16 @@
         try {
           return JSON.parse(elU2.textContent.trim());
         } catch (eU2) {
+          return null;
+        }
+      }
+    }
+    if (bundledUnit3DePrinter) {
+      var elU3dp = document.getElementById("part2-open-bundled-unit3-de-printer");
+      if (elU3dp) {
+        try {
+          return JSON.parse(elU3dp.textContent.trim());
+        } catch (eU3dp) {
           return null;
         }
       }

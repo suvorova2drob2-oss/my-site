@@ -22,11 +22,10 @@
       color: var(--cpe-p6-accent);
       margin-bottom: 10px;
     }
+    .cpe-p6-page--adverbs-wf {
+      width: min(780px, 100%);
+    }
     .ex1-item {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 10px 14px;
-      align-items: start;
       border: 1px solid var(--cpe-p6-line-soft);
       border-radius: 14px;
       padding: 14px 16px;
@@ -34,34 +33,39 @@
       margin-bottom: 12px;
     }
     .ex1-item:last-child { margin-bottom: 0; }
+    .ex1-item__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 14px;
+      margin-bottom: 10px;
+    }
     .ex1-item__n {
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--cpe-p6-muted);
-      margin-bottom: 8px;
     }
-    .ex1-item__sent { font-size: 0.94rem; line-height: 1.75; }
+    .ex1-item__sent {
+      font-size: 0.94rem;
+      line-height: 1.75;
+      max-width: 100%;
+    }
     .ex1-words {
       font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       color: #fef08a;
-      text-align: right;
-      white-space: nowrap;
-      padding-top: 4px;
     }
     .pick {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px 6px;
+      display: inline;
       vertical-align: baseline;
       margin: 0 2px;
-      padding: 3px 6px;
+      padding: 2px 4px;
       border-radius: 8px;
       border: 1px solid transparent;
+      white-space: normal;
     }
     .pick label {
       display: inline-flex;
@@ -189,14 +193,10 @@
     .ex4-word .gap-inp { min-width: 6.5rem; }
     .ex4-sep { color: var(--cpe-p6-muted); font-weight: 700; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    @media (max-width: 640px) {
-      .ex1-item { grid-template-columns: 1fr; }
-      .ex1-words { text-align: left; }
-    }
   </style>
 </head>
 <body class="cpe-p6-body">
-  <main class="cpe-p6-page">
+  <main class="cpe-p6-page cpe-p6-page--adverbs-wf">
     <header class="cpe-p6-top">
       <div>
         <span class="cpe-p6-tag">CPE Unit 2 &middot; Use of English &middot; Word formation</span>
@@ -364,15 +364,16 @@
   elEx1.innerHTML = EX1.map(function (it) {
     return (
       '<article class="ex1-item">' +
-      '<div><div class="ex1-item__n">' +
+      '<div class="ex1-item__head">' +
+      '<span class="ex1-item__n">' +
       it.n +
-      "</div>" +
+      "</span>" +
+      '<span class="ex1-words">' +
+      it.words +
+      "</span></div>" +
       '<p class="ex1-item__sent">' +
       renderEx1Html(it) +
-      "</p></div>" +
-      '<div class="ex1-words">' +
-      it.words +
-      "</div></article>"
+      "</p></article>"
     );
   }).join("");
 

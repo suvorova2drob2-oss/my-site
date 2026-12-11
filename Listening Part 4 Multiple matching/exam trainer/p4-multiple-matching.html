@@ -651,6 +651,9 @@
         Phrase help: use the <strong>Quick dictionary</strong> control on the right (same Word Bank as SB 10.1 — <code>U10_P4_LEXIS_GAME_ROWS</code>).
       </p>
       <p class="track-label" id="p4-track-label">Audio — RF_C2_SB Track 10.1 (Student&apos;s Book — Part 4)</p>
+      <p id="p4-audio-pending" class="note" hidden>
+        <strong>Audio pending.</strong> Task banks and answer rows work now; class MP3 URL, answer key, and speaker transcripts will be added after the track is ready.
+      </p>
       <audio id="main-audio" controls preload="metadata">
         <source id="p4-audio-source" src="https://storage.yandexcloud.net/cpeaudio/RF_C2_SB_Track%2010.1.mp3" type="audio/mpeg" />
         <a id="p4-audio-download" href="https://storage.yandexcloud.net/cpeaudio/RF_C2_SB_Track%2010.1.mp3">Download MP3</a>
@@ -1109,44 +1112,44 @@
       } else if (DATASET === "u3") {
         ANSWER_KEY = {};
         TASK1_OPTS = [
-          ["A", "to become more sustainable"],
-          ["B", "to increase motivation"],
-          ["C", "to reduce expenses"],
-          ["D", "to facilitate collaboration"],
-          ["E", "to improve communication"],
-          ["F", "to compensate for human limitations"],
-          ["G", "to stay ahead of the competition"],
-          ["H", "to speed up an existing process"]
+          ["A", "to be unconventional"],
+          ["B", "to reduce their impact on the environment"],
+          ["C", "to make it cheaper for clothes to be reused"],
+          ["D", "to help the product to have a greater impact"],
+          ["E", "to save money"],
+          ["F", "to experiment with new styles"],
+          ["G", "to improve comfort"],
+          ["H", "to avoid hurting animals"]
         ];
         TASK2_OPTS = [
-          ["A", "resigned to using it"],
-          ["B", "discouraged by its shortcomings"],
-          ["C", "surprised by how well it works in practice"],
-          ["D", "sceptical of its supposed benefits"],
-          ["E", "concerned about a growing overreliance on it"],
-          ["F", "optimistic about its future potential"],
-          ["G", "impressed by its widespread acceptance"],
-          ["H", "worried about its inevitable misuse"]
+          ["A", "They make decisions more quickly than before."],
+          ["B", "They have started using an item of technology less frequently."],
+          ["C", "They have started exploring new areas of research."],
+          ["D", "They have stopped buying certain items of clothing."],
+          ["E", "They feel reassured about their contribution."],
+          ["F", "They wear clothes they otherwise wouldn\u2019t have chosen."],
+          ["G", "They have encouraged others to follow their lead."],
+          ["H", "They have resolved a long-standing problem."]
         ];
         SPEAKER_TRANSCRIPTS = {
-          1: "Transcript for Speaker 1 will be added when the Unit 3 audio is ready.",
-          2: "Transcript for Speaker 2 will be added when the Unit 3 audio is ready.",
-          3: "Transcript for Speaker 3 will be added when the Unit 3 audio is ready.",
-          4: "Transcript for Speaker 4 will be added when the Unit 3 audio is ready.",
-          5: "Transcript for Speaker 5 will be added when the Unit 3 audio is ready."
+          1: "Speaker 1 transcript pending \u2014 add after the class audio (Track TBC) is transcribed verbatim from the recording.",
+          2: "Speaker 2 transcript pending \u2014 add after the class audio (Track TBC) is transcribed verbatim from the recording.",
+          3: "Speaker 3 transcript pending \u2014 add after the class audio (Track TBC) is transcribed verbatim from the recording.",
+          4: "Speaker 4 transcript pending \u2014 add after the class audio (Track TBC) is transcribed verbatim from the recording.",
+          5: "Speaker 5 transcript pending \u2014 add after the class audio (Track TBC) is transcribed verbatim from the recording."
         };
         PAGE_META = {
-          title: "Listening Part 4 &middot; Multiple matching (Unit 3)",
+          title: "Listening Part 4 &middot; Multiple matching (Unit 3 &middot; fashion)",
           lead:
-            "<strong>Unit 3 &middot; CPE Prep.</strong> <strong>While you listen you must complete both tasks.</strong> Five speakers, two questions per speaker. " +
-            "Choose <strong>one letter (A&ndash;H)</strong> for each gap; three letters are not used in each task. " +
-            "<em>Audio and answer key pending.</em>",
-          trackLabel: "Audio &mdash; Unit 3 Track (pending)",
+            "<strong>Exercise 3 &middot; Ahead of the Curve.</strong> You will hear five short extracts in which people talk about <strong>innovations in the fashion industry</strong>. " +
+            "<strong>While you listen, you must complete both tasks.</strong> For each task, choose one letter <strong>(A&ndash;H)</strong> per speaker; three options are not used. " +
+            "<em>Class audio, official answer key, and verbatim transcripts pending.</em>",
+          trackLabel: "Audio &mdash; Unit 3 class track (number + URL pending)",
           audioSrc: "",
-          task1Summary: "Task ONE &mdash; all options (A&ndash;H) &middot; reason for adopting new technology",
-          task2Summary: "Task TWO &mdash; all options (A&ndash;H) &middot; how the speaker feels now",
-          task1Stem: "choose from the list (A&ndash;H) <strong>what reason each speaker gives for the adoption of new technology</strong>.",
-          task2Stem: "choose from the list (A&ndash;H) <strong>how each speaker feels now about the technology</strong> (same speaker).",
+          task1Summary: "Task ONE &mdash; all options (A&ndash;H) &middot; main reason for using the innovation",
+          task2Summary: "Task TWO &mdash; all options (A&ndash;H) &middot; how the innovation has impacted the speaker",
+          task1Stem: "choose from the list (A&ndash;H) <strong>the speaker\u2019s main reason for using the innovation</strong>.",
+          task2Stem: "choose from the list (A&ndash;H) <strong>the way the innovation has impacted each speaker</strong> (same speaker as in Task ONE).",
           huntEnabled: false
         };
       }
@@ -1175,14 +1178,23 @@
         var src = document.getElementById("p4-audio-source");
         var dl = document.getElementById("p4-audio-download");
         var audio = document.getElementById("main-audio");
+        var audioPending = document.getElementById("p4-audio-pending");
         if (title) title.innerHTML = PAGE_META.title;
         if (lead) lead.innerHTML = PAGE_META.lead;
         if (tr) tr.innerHTML = PAGE_META.trackLabel;
         if (s1) s1.innerHTML = PAGE_META.task1Summary;
         if (s2) s2.innerHTML = PAGE_META.task2Summary;
-        if (src) src.src = PAGE_META.audioSrc;
-        if (dl) dl.href = PAGE_META.audioSrc;
-        if (audio && typeof audio.load === "function") audio.load();
+        if (src) src.src = PAGE_META.audioSrc || "";
+        if (dl) {
+          dl.href = PAGE_META.audioSrc || "#";
+          dl.hidden = !PAGE_META.audioSrc;
+        }
+        if (audio) {
+          audio.hidden = !PAGE_META.audioSrc;
+          if (PAGE_META.audioSrc && typeof audio.load === "function") audio.load();
+        }
+        if (audioPending) audioPending.hidden = !!PAGE_META.audioSrc;
+        if (tr) tr.hidden = !PAGE_META.audioSrc;
         renderBank("p4-task1-bank", TASK1_OPTS);
         renderBank("p4-task2-bank", TASK2_OPTS);
         if (DATASET === "wb11") {
@@ -1465,7 +1477,13 @@
           var dim = document.createElement("span");
           dim.className = "dim";
 
-          if (!v) {
+          if (!key) {
+            row.classList.add("is-empty");
+            mark.textContent = "\u2026";
+            detail.textContent = v
+              ? "Your " + v + " recorded \u2014 official key pending."
+              : "No answer \u2014 official key pending.";
+          } else if (!v) {
             row.classList.add("is-empty");
             mark.textContent = "\u2014";
             detail.textContent = "No answer. Key: " + key + ".";
@@ -1523,6 +1541,13 @@
 
           highlightKeyRow(fs, key);
 
+          if (!key) {
+            fs.classList.remove("eval-ok", "eval-bad");
+            reveal.textContent =
+              "Official key not loaded yet \u2014 class audio and teacher key pending.";
+            reveal.classList.add("is-empty");
+            return;
+          }
           if (!v) {
             fs.classList.add("eval-bad");
             reveal.textContent = "Key: " + key + " \u2014 " + keyPhrase;

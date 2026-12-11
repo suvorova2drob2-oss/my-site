@@ -2,14 +2,16 @@
    One border/surface/muted family for panels, example box, gaps, dividers. */
 
 :root {
-  --cpe-p3-line: #324a71;
-  --cpe-p3-panel: #1d2b4a;
-  --cpe-p3-panel-soft: #223657;
-  --cpe-p3-gap-bg: #1a3054;
-  --cpe-p3-text: #e8f0ff;
-  --cpe-p3-muted: #b8c8e4;
-  --cpe-p3-muted-dim: #9bb0d3;
-  --cpe-p3-accent: #56ccf2;
+  /* Aligned with cpe-prep-level-folder-shell.css / cpe-reading-part5-shell.css */
+  --cpe-p3-line: rgba(148, 163, 184, 0.34);
+  --cpe-p3-panel: #242f3f;
+  --cpe-p3-panel-soft: #2f3d50;
+  --cpe-p3-gap-bg: #253040;
+  --cpe-p3-text: #edf2f7;
+  --cpe-p3-muted: #b7c4d5;
+  --cpe-p3-muted-dim: #94a3b8;
+  --cpe-p3-accent: #8ec5e8;
+  --cpe-p3-focus-ring: rgba(142, 197, 232, 0.22);
   --cpe-p3-ok: #36d399;
   --cpe-p3-bad: #f87171;
   --cpe-p3-caps: #fcd34d;
@@ -37,9 +39,14 @@
 }
 
 body.cpe-p3-body {
-  background: linear-gradient(180deg, #09122a 0%, #101d3c 100%);
+  background:
+    radial-gradient(85% 80% at 20% 0%, #2a3a50 0%, transparent 65%),
+    radial-gradient(120% 90% at 80% 100%, #243449 0%, transparent 65%),
+    linear-gradient(180deg, #111827 0%, #1b2533 100%);
   color: var(--cpe-p3-text);
+  color-scheme: dark;
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 24px;
   line-height: 1.65;
 }
@@ -48,9 +55,10 @@ body.cpe-p3-body {
 .page {
   width: min(760px, 100%);
   margin: 0 auto;
-  background: var(--cpe-p3-panel);
+  background: linear-gradient(180deg, rgba(36, 47, 63, 0.94) 0%, rgba(29, 39, 53, 0.97) 100%);
   border: 1px solid var(--cpe-p3-line);
   border-radius: 20px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.28);
   padding: 22px 22px 26px;
 }
 
@@ -210,10 +218,29 @@ input.gap.gap--wide {
   width: min(200px, 52vw);
 }
 
-input.gap:focus {
+input.gap:focus,
+.gap-inp:focus {
   outline: none;
   border-color: var(--cpe-p3-accent);
-  box-shadow: 0 0 0 3px rgba(86, 204, 242, 0.22);
+  box-shadow: 0 0 0 3px var(--cpe-p3-focus-ring);
+}
+
+.gap-inp {
+  border: 1px solid var(--cpe-p3-line);
+  border-radius: 8px;
+  background: var(--cpe-p3-gap-bg);
+  color: var(--cpe-p3-text);
+  font-family: inherit;
+}
+
+.gap-inp.is-ok {
+  border-color: var(--cpe-p3-ok);
+  background: rgba(68, 224, 161, 0.1);
+}
+
+.gap-inp.is-bad {
+  border-color: var(--cpe-p3-bad);
+  background: rgba(255, 125, 135, 0.1);
 }
 
 input.gap.ok {
@@ -242,8 +269,8 @@ button.check {
   padding: 12px 22px;
   font-size: 0.95rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
-  color: #fff;
+  background: linear-gradient(135deg, #6b9fc4, #4a6d8c);
+  color: #f8fafc;
 }
 
 button.check:hover {

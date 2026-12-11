@@ -19,9 +19,9 @@
     };
 
     var part4Matching = {
-        id: "u3_listen_p4_technology",
-        title: "Part 4 · Multiple matching (technology)",
-        subtitle: "Task ONE + Task TWO · options A–H · audio & key pending",
+        id: "u3_listen_p4_fashion",
+        title: "Part 4 · Multiple matching (fashion innovations)",
+        subtitle: "Ex. 3 · Task ONE + TWO · A–H · audio, key & transcripts pending",
         kind: "prep-link",
         href:
             "unit3-listening/cpe/part4-multiple-matching/index.html?course=cpe&backLabel=" +

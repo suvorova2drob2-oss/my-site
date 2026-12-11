@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 4 Vocabulary &mdash; Closed compounds (CPE Prep)</title>
+  <link rel="stylesheet" href="../../../../css/cpe-uoe-part3-wf-shell.css" />
+  <link rel="stylesheet" href="../../../../css/part2-open-cloze.css" />
+  <style>
+    body.cpe-p3-body { padding-bottom: 40px; }
+    .page { width: min(920px, 100%); }
+    .instr {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--cpe-p3-muted-dim);
+      margin-bottom: 14px;
+    }
+    .compound-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 560px) {
+      .compound-boxes { grid-template-columns: 1fr; }
+    }
+    .box {
+      border: 1px dashed rgba(94, 200, 240, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: rgba(10, 18, 32, 0.35);
+    }
+    .box h2 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cpe-p3-accent);
+      margin-bottom: 8px;
+    }
+    .box p {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: #e8f0ff;
+    }
+    .item {
+      border: 1px solid var(--cpe-p3-line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: var(--cpe-p3-panel-soft);
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+      line-height: 2.05;
+      color: #f1f5ff;
+    }
+    .item__n {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fbcfe8;
+      margin-bottom: 6px;
+    }
+    .gap-input {
+      min-width: 7rem;
+      max-width: 12rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 2px solid var(--cpe-p3-line);
+      background: rgba(10, 18, 32, 0.7);
+      color: #fef08a;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .gap-input:focus {
+      outline: none;
+      border-color: var(--cpe-p3-accent);
+    }
+    .gap-input.is-correct { border-color: #36d399; color: #bbf7d0; }
+    .gap-input.is-wrong { border-color: #f87171; color: #fecaca; }
+    .btn-row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .part2-btn-check, .part2-btn-reset {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .part2-btn-check { background: #36d399; color: #05271a; }
+    .part2-btn-reset { background: #3d4f6f; color: #e8f0ff; }
+    .part2-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--cpe-p3-line);
+      background: #1a2c49;
+      font-size: 0.9rem;
+      min-height: 1.2em;
+    }
+    .fb-line { margin: 6px 0 0; font-size: 0.84rem; color: #c5d4ef; }
+  </style>
+</head>
+<body class="cpe-p3-body part2-open-body">
+  <main class="page">
+    <header class="top">
+      <h1>Closed compounds</h1>
+      <a class="back" id="back-link" href="../index.html?course=cpe&amp;backLabel=Vocabulary%20%E2%80%94%20Level%204">&larr; Vocabulary</a>
+    </header>
+    <p class="instr">
+      Complete the sentences with a suitable closed compound, using one word from each box.
+    </p>
+    <div class="compound-boxes">
+      <div class="box">
+        <h2>Box 1</h2>
+        <p>back &middot; come &middot; counter &middot; fore &middot; keep &middot; proof &middot; scape &middot; short &middot; stale &middot; turn &middot; water &middot; wave &middot; will</p>
+      </div>
+      <div class="box">
+        <h2>Box 2</h2>
+        <p>back &middot; comings &middot; front &middot; goat &middot; lash &middot; length &middot; mate &middot; over &middot; point &middot; power &middot; read &middot; sake &middot; shed</p>
+      </div>
+    </div>
+    <div id="items-root"></div>
+    <div class="btn-row">
+      <button type="button" class="part2-btn-check" id="btnCheck">Check answers</button>
+      <button type="button" class="part2-btn-reset" id="btnReset">Reset</button>
+    </div>
+    <p class="part2-feedback" id="feedback"></p>
+  </main>
+  <script>
+(function () {
+  var ROWS = [
+    {
+      n: 1,
+      html:
+        "After years of struggling, this discovery was a <input type='text' class='gap-input' data-id='1a' autocomplete='off' /> moment for us, after which we were recognised as being at the <input type='text' class='gap-input' data-id='1b' autocomplete='off' /> of molecular biology research.",
+      keys: {
+        "1a": { accept: ["watershed"], display: "watershed" },
+        "1b": { accept: ["forefront"], display: "forefront" },
+      },
+    },
+    {
+      n: 2,
+      html:
+        "Staff <input type='text' class='gap-input' data-id='2a' autocomplete='off' /> is far too high at the moment &ndash; why doesn&rsquo;t anybody want to work here for more than a few weeks?",
+      keys: { "2a": { accept: ["turnover"], display: "turnover" } },
+    },
+    {
+      n: 3,
+      html:
+        "Jessie asked me to <input type='text' class='gap-input' data-id='3a' autocomplete='off' /> his CV for typos before he sent it, but then used me as a <input type='text' class='gap-input' data-id='3b' autocomplete='off' /> when he failed to get the job.",
+      keys: {
+        "3a": { accept: ["proofread"], display: "proofread" },
+        "3b": { accept: ["scapegoat"], display: "scapegoat" },
+      },
+    },
+    {
+      n: 4,
+      html:
+        "After being hugely popular in the 1990s, she disappeared from the music scene for decades before making a huge <input type='text' class='gap-input' data-id='4a' autocomplete='off' />.",
+      keys: { "4a": { accept: ["comeback"], display: "comeback" } },
+    },
+    {
+      n: 5,
+      html:
+        "When my clients are too focused on their own failures and <input type='text' class='gap-input' data-id='5a' autocomplete='off' />, I find a useful <input type='text' class='gap-input' data-id='5b' autocomplete='off' /> is to ask them to describe a recent success.",
+      keys: {
+        "5a": { accept: ["shortcomings"], display: "shortcomings" },
+        "5b": { accept: ["counterpoint"], display: "counterpoint" },
+      },
+    },
+    {
+      n: 6,
+      html:
+        "I don&rsquo;t get on well with Ben. We&rsquo;re just not on the same <input type='text' class='gap-input' data-id='6a' autocomplete='off' />.",
+      keys: { "6a": { accept: ["wavelength"], display: "wavelength" } },
+    },
+    {
+      n: 7,
+      html:
+        "We reached a <input type='text' class='gap-input' data-id='7a' autocomplete='off' /> in our negotiations, and neither side wanted to budge, so it took enormous <input type='text' class='gap-input' data-id='7b' autocomplete='off' /> to keep going.",
+      keys: {
+        "7a": { accept: ["stalemate"], display: "stalemate" },
+        "7b": { accept: ["willpower"], display: "willpower" },
+      },
+    },
+    {
+      n: 8,
+      html:
+        "Tourists were initially welcomed to the historic site but faced a <input type='text' class='gap-input' data-id='8a' autocomplete='off' /> because too many had been stealing rocks as a <input type='text' class='gap-input' data-id='8b' autocomplete='off' />.",
+      keys: {
+        "8a": { accept: ["backlash"], display: "backlash" },
+        "8b": { accept: ["keepsake"], display: "keepsake" },
+      },
+    },
+  ];
+
+  var allIds = [];
+  ROWS.forEach(function (row) {
+    Object.keys(row.keys).forEach(function (id) {
+      allIds.push(id);
+    });
+  });
+
+  var root = document.getElementById("items-root");
+  ROWS.forEach(function (row) {
+    var box = document.createElement("div");
+    box.className = "item";
+    box.innerHTML = '<div class="item__n">' + row.n + "</div><p>" + row.html + "</p>";
+    root.appendChild(box);
+  });
+
+  function norm(s) {
+    return String(s || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\u2019/g, "'")
+      .replace(/\s+/g, " ");
+  }
+
+  function keyMeta(id) {
+    for (var i = 0; i < ROWS.length; i++) {
+      if (ROWS[i].keys[id]) return ROWS[i].keys[id];
+    }
+    return null;
+  }
+
+  document.getElementById("btnCheck").addEventListener("click", function () {
+    var ok = 0;
+    var html = "";
+    var missing = [];
+    allIds.forEach(function (id) {
+      var inp = document.querySelector('.gap-input[data-id="' + id + '"]');
+      var meta = keyMeta(id);
+      if (!inp || !meta) return;
+      inp.classList.remove("is-correct", "is-wrong");
+      if (!inp.value.trim()) {
+        missing.push(id);
+        return;
+      }
+      var hit = false;
+      for (var j = 0; j < meta.accept.length; j++) {
+        if (norm(inp.value) === norm(meta.accept[j])) hit = true;
+      }
+      if (hit) {
+        ok++;
+        inp.classList.add("is-correct");
+      } else {
+        inp.classList.add("is-wrong");
+        html +=
+          '<p class="fb-line"><strong>' +
+          id +
+          "</strong> &mdash; <em>" +
+          meta.display +
+          "</em></p>";
+      }
+    });
+    var fb = document.getElementById("feedback");
+    if (missing.length) {
+      fb.textContent = "Fill all gaps.";
+      return;
+    }
+    fb.innerHTML =
+      "<strong>Score: " +
+      ok +
+      " / " +
+      allIds.length +
+      "</strong>" +
+      (ok === allIds.length ? " &mdash; Well done." : html);
+  });
+
+  document.getElementById("btnReset").addEventListener("click", function () {
+    document.querySelectorAll(".gap-input").forEach(function (inp) {
+      inp.value = "";
+      inp.classList.remove("is-correct", "is-wrong");
+    });
+    document.getElementById("feedback").textContent = "";
+  });
+})();
+  </script>
+  <script src="../../../../js/prep-hub-unit4-nests.js"></script>
+  <script src="../../../../js/unit4-cpe-vocab-back.js"></script>
+  <script>wireUnit4CpeVocabBack({ hubDepth: 4 });</script>
+</body>
+</html>

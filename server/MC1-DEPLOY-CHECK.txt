@@ -1,0 +1,28 @@
+Mastering C1 — проверка на VPS (после git pull)
+================================================
+
+Вход: http://213.165.60.8:8787/mastering-c1.html
+Unit 1: …/mastering-c1/unit1/index.html
+
+Аудио НЕ лежит в git — только ссылки в js/mc1-u1-listening-*.js на Yandex Object Storage:
+  mastering c1/RfC1A_SB_Track 1.1.mp3
+  mastering c1/RfC1A_WB_Track 1.mp3
+
+На сервере (SSH):
+  grep audioSrc /root/my-site/js/mc1-u1-listening-wb-track1-data.js
+  curl -sI "https://storage.yandexcloud.net/cpeaudio/mastering%20c1/RfC1A_WB_Track%201.mp3" | head -1
+
+Должно: HTTP/1.1 200 OK (или 200).
+
+Страницы и движки (curl с ПК или с VPS):
+  /mastering-c1/unit1/listening/part1-wb-track-1/index.html  → 200
+  /js/mc1-u1-listening-wb-track1-data.js                       → 200
+  /js/cpe-listening-p1-mc-engine.js                            → 200
+
+Не путать с CPE Prep (другая книга):
+  index.html → unit1-listening/cpe/…  → js/unit1-listening-part1-wb-track1-data.js
+  (там audio cpe/RF_C2_WB_Track 1.mp3 — это THIS IS US, не Mastering C1)
+
+Unit 1 наполнен; Units 2–12 — заглушки (только index.html).
+
+Локально vs сервер: если git log -1 совпадает на VPS и на ПК — отличий в mastering-c1/ и js/mc1-* нет.
