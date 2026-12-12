@@ -946,8 +946,8 @@ function createTeacherStoreRouter(options) {
   }
 
   /* Vocabulary: one entry per word, m = mastery 0..5 (spaced repetition step).
-     A correct answer moves a word up only when it is due, so tapping «Знаю» five times
-     in one sitting does not make it «learned». */
+     Correct answer → +1 mastery at most once per calendar day (not five taps in one sitting).
+     Early practice the same day still schedules «due», but does not grind sticks further. */
   const SRS_DAYS = [0, 1, 3, 7, 14, 30];
   const LEVEL_WORDS = { A1: 500, A2: 1000, B1: 2000, B2: 3500, C1: 5000, C2: 8000 };
   const VOCAB_MAX = 4000;
@@ -974,15 +974,22 @@ function createTeacherStoreRouter(options) {
     const t = cleanText(raw.t, 80);
     if (t) v.t = t;
     v.s += 1;
+    const day = new Date(now).toISOString().slice(0, 10);
     if (raw.ok) {
       v.ok += 1;
-      if (!v.due || v.due <= now) v.m = Math.min(5, v.m + 1);
+      /* Одна «палочка» за календарный день: повтор в тот же день не крутит mastery */
+      if (v.upDay !== day) {
+        v.m = Math.min(5, Math.max(0, Number(v.m) || 0) + 1);
+        v.upDay = day;
+      }
     } else {
       v.bad += 1;
       v.m = v.m >= 3 ? 1 : 0;
+      v.upDay = day;
     }
     v.last = now;
-    v.due = v.m ? now + SRS_DAYS[v.m] * 86400000 : now;
+    const step = Math.min(Math.max(0, v.m), SRS_DAYS.length - 1);
+    v.due = v.m ? now + SRS_DAYS[step] * 86400000 : now;
     vocab[key] = v;
   }
 
@@ -1051,7 +1058,7 @@ function createTeacherStoreRouter(options) {
    *  - audio:    10 for a shadowing / drill run played to the natural end (the Finish button early = 0),
    *              once per task per day; tomorrow it pays again
    *  - dict:     5 for one full pass of each distinct training mode (Quiz, Dictation, Pair Blitz…) on one
-   *              dictionary pack per day; a second pass of the same mode that day pays 0, tomorrow pays again
+   *              pack or All words (setId «all») per day; same mode again that day pays 0, tomorrow again
    *  - homework: 5 for every homework item the student marked done (once per item)
    *  - lesson:   what the teacher gave by hand, may be negative
    * total never goes below 0.
@@ -2535,8 +2542,12 @@ function createTeacherStoreRouter(options) {
       res.status(400).json({ ok: false, error: "bad mode" });
       return;
     }
-    const set = setsForStudent(found.teacher.id, found.group.id, found.student.id)
-      .filter(function (s) { return s.id === setId; })[0];
+    /* «all» = Practise · All words (весь словарь), не один пак */
+    const allWords = setId === "all" || setId === "__all__";
+    const set = allWords
+      ? { id: "all" }
+      : setsForStudent(found.teacher.id, found.group.id, found.student.id)
+        .filter(function (s) { return s.id === setId; })[0];
     if (!set) {
       res.status(404).json({ ok: false, error: "pack not found" });
       return;
