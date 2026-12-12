@@ -828,7 +828,102 @@ function createTeacherStoreRouter(options) {
     if (!p.heistLevelPts || typeof p.heistLevelPts !== "object") p.heistLevelPts = {};
     /* сколько раз за день пройден уровень Grammar Heist: ключ как у heistLevelPts */
     if (!p.heistPlays || typeof p.heistPlays !== "object") p.heistPlays = {};
+    if (!p.streakPts || typeof p.streakPts !== "object") p.streakPts = {};
+    if (!p.streakPts.byDay || typeof p.streakPts.byDay !== "object") p.streakPts.byDay = {};
+    if (!p.streakPts.seven || typeof p.streakPts.seven !== "object") p.streakPts.seven = {};
+    p.streakPts.total = Math.max(0, Math.floor(Number(p.streakPts.total) || 0));
     return p;
+  }
+
+  /** YYYY-MM-DD ± n days (local calendar math via UTC noon). */
+  function shiftDayKey(key, n) {
+    const p = String(key || "").split("-");
+    const d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12));
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getUTCDate()).padStart(2, "0");
+  }
+
+  /** Active-day streak if `day` counts (same idea as student cabinet). */
+  function streakIncludingDay(progress, day) {
+    const set = {};
+    (progress && progress.days || []).forEach(function (d) { set[d] = 1; });
+    set[day] = 1;
+    let cur = day;
+    let n = 0;
+    while (set[cur]) {
+      n += 1;
+      cur = shiftDayKey(cur, -1);
+      if (n > 400) break;
+    }
+    return n;
+  }
+
+  /**
+   * Streak extras (points never expire — only add):
+   *  · streak ≥ 3 → +20% on this award (×1.2)
+   *  · streak ≥ 7 → +15 once that calendar day
+   */
+  function applyStreakExtras(p, day, basePts) {
+    basePts = Math.max(0, Math.floor(Number(basePts) || 0));
+    if (!p.streakPts || typeof p.streakPts !== "object") p.streakPts = {};
+    if (!p.streakPts.byDay || typeof p.streakPts.byDay !== "object") p.streakPts.byDay = {};
+    if (!p.streakPts.seven || typeof p.streakPts.seven !== "object") p.streakPts.seven = {};
+    p.streakPts.total = Math.max(0, Math.floor(Number(p.streakPts.total) || 0));
+    if (!basePts) {
+      return { bonus: 0, mult: 1, streak: streakIncludingDay(p, day), seven: 0, awarded: 0 };
+    }
+    const streak = streakIncludingDay(p, day);
+    let bonus = 0;
+    let mult = 1;
+    if (streak >= 3) {
+      mult = 1.2;
+      bonus += Math.round(basePts * 0.2);
+    }
+    let seven = 0;
+    if (streak >= 7 && !p.streakPts.seven[day]) {
+      seven = 15;
+      p.streakPts.seven[day] = 1;
+      bonus += seven;
+    }
+    if (bonus > 0) {
+      p.streakPts.byDay[day] = Math.max(0, Math.floor(Number(p.streakPts.byDay[day]) || 0)) + bonus;
+      p.streakPts.total += bonus;
+    }
+    return { bonus: bonus, mult: mult, streak: streak, seven: seven, awarded: basePts + bonus };
+  }
+
+  /** Level from lifetime points (soft curve · ~1000 pts ≈ level 6). */
+  function levelFromPoints(total) {
+    total = Math.max(0, Math.floor(Number(total) || 0));
+    let level = 1;
+    let need = 0;
+    let nextCost = 50;
+    while (total >= need + nextCost && level < 99) {
+      need += nextCost;
+      level += 1;
+      nextCost = Math.round(40 + 12 * level * level);
+    }
+    const into = total - need;
+    return {
+      level: level,
+      xp: into,
+      next: nextCost,
+      total: total,
+      pct: nextCost ? Math.max(0, Math.min(100, Math.round((into / nextCost) * 100))) : 100,
+      title: levelTitle(level)
+    };
+  }
+
+  function levelTitle(level) {
+    const n = Math.max(1, Math.floor(Number(level) || 1));
+    if (n >= 20) return "Legend";
+    if (n >= 15) return "Ace";
+    if (n >= 12) return "Champion";
+    if (n >= 9) return "Pro";
+    if (n >= 6) return "Rising";
+    if (n >= 3) return "Spark";
+    return "Starter";
   }
 
   function saveProgress(teacherId, studentId, p) {
@@ -1127,9 +1222,43 @@ function createTeacherStoreRouter(options) {
     const audio = audioRuns * POINTS_AUDIO_FULL;
     const dict = passes * POINTS_DICT_PASS;
     const lesson = Math.round(Number((student && student.lessonPoints) || 0)) || 0;
+    const streak = Math.max(0, Math.floor(Number(progress && progress.streakPts && progress.streakPts.total) || 0));
+    const total = Math.max(0, dict + audio + hwSum.homework + lesson + streak);
     return {
       dict: dict, audio: audio, homework: hwSum.homework, homeworkItems: hwSum.homeworkItems, lesson: lesson,
-      total: Math.max(0, dict + audio + hwSum.homework + lesson)
+      streak: streak,
+      total: total,
+      level: levelFromPoints(total)
+    };
+  }
+
+  /** Rank inside this student's group only (for soft «leader» chip). */
+  function groupRankFor(found, progress) {
+    const gid = found && found.group && found.group.id;
+    const sid = found && found.student && found.student.id;
+    if (!gid || !sid) return null;
+    const peers = [];
+    eachStudent(found.teacher.id, function (g, s) {
+      if (!g || g.id !== gid || !s || !s.id || s.status === "archived") return false;
+      const p = s.id === sid ? progress : loadProgress(found.teacher.id, s.id);
+      peers.push({ id: s.id, points: studentPoints(p, s).total });
+      return false;
+    });
+    peers.sort(function (a, b) { return (b.points - a.points) || a.id.localeCompare(b.id); });
+    let prev = null;
+    let rank = 0;
+    let mine = null;
+    peers.forEach(function (r, i) {
+      if (r.points !== prev) { rank = i + 1; prev = r.points; }
+      r.rank = rank;
+      if (r.id === sid) mine = r;
+    });
+    if (!mine) return null;
+    return {
+      rank: mine.rank,
+      total: peers.length,
+      points: mine.points,
+      leader: mine.rank === 1 && mine.points > 0 && peers.length > 1
     };
   }
 
@@ -1297,11 +1426,27 @@ function createTeacherStoreRouter(options) {
       };
     }).reverse();
   }
+  /** How many Heist levels this homework item expects (never collapse missing track → 1). */
+  function heistItemTotalLevels(it) {
+    const track = Math.floor(Number(it && it.heistTrackLevels) || 0);
+    if (track > 0) return Math.max(1, Math.min(20, track));
+    const fromField = String((it && it.heistLv) || "").split(/[-,._]/).filter(Boolean).length;
+    if (fromField > 0) return Math.max(1, Math.min(20, fromField));
+    const href = String((it && it.href) || "");
+    let m = href.match(/[?&]lv=([^&]*)/i);
+    if (m) {
+      const fromHref = String(m[1] || "").split(/[-,._]/).filter(Boolean).length;
+      if (fromHref > 0) return Math.max(1, Math.min(20, fromHref));
+    }
+    return 9;
+  }
+
   /** Grammar Heist homework · levels cleared + points for student cabinet (resume / stats). */
   function heistHomeworkSummary(progress, homework) {
     const heistLv = (progress && progress.heistLv) || {};
     const ptsMap = (progress && progress.heistLevelPts) || {};
     const itemPts = (progress && progress.hwItemPoints) || {};
+    const hwDone = (progress && progress.hwDone) || {};
     const out = {};
     (Array.isArray(homework) ? homework : []).forEach(function (a) {
       if (!a || !a.id) return;
@@ -1312,8 +1457,7 @@ function createTeacherStoreRouter(options) {
         const aid = a.id;
         const iid = it.id;
         const key = aid + ":" + iid;
-        const total = Math.max(1, Math.min(20, Math.floor(Number(it.heistTrackLevels) || 0)) ||
-          (String(it.heistLv || "").split(/[-,._]/).filter(Boolean).length) || 9);
+        const total = heistItemTotalLevels(it);
         const bucket = heistLv[aid] && typeof heistLv[aid] === "object" ? heistLv[aid][iid] : null;
         const cleared = [];
         if (bucket && typeof bucket === "object") {
@@ -1336,12 +1480,15 @@ function createTeacherStoreRouter(options) {
         for (let i = 0; i < total; i += 1) {
           if (cleared.indexOf(i) < 0) { nextLevel = i; break; }
         }
+        const allDone = cleared.length >= total;
         out[key] = {
           levelsDone: cleared.length,
           totalLevels: total,
           points: points,
           nextLevel: nextLevel,
-          allDone: cleared.length >= total
+          allDone: allDone,
+          /* Cabinet must not treat early finish() as DONE when more levels remain */
+          staleDone: !!(hwDone[aid] && hwDone[aid][iid] && !allDone && total > 1)
         };
       });
     });
@@ -1398,7 +1545,7 @@ function createTeacherStoreRouter(options) {
               cover: String(it.cover || "").slice(0, 200),
               heistTpl: String(it.heistTpl || "").slice(0, 48),
               heistLv: String(it.heistLv || "").slice(0, 40),
-              heistTrackLevels: Math.max(0, Math.min(20, Math.floor(Number(it.heistTrackLevels) || 0))),
+              heistTrackLevels: heistItemTotalLevels(it),
               heistPointsPerLevel: Math.max(0, Math.min(50, Math.floor(Number(it.heistPointsPerLevel) || 0))),
               drillPack: String(it.drillPack || "").slice(0, 80),
               drillPairDir: String(it.drillPairDir || "").slice(0, 4),
@@ -1466,6 +1613,7 @@ function createTeacherStoreRouter(options) {
       },
       vocab: vStats,
       points: studentPoints(progress, s, vStats.known),
+      groupRank: groupRankFor(found, progress),
       skills: skillsForPayload(s),
       lessonLog: lessonLogForPayload(s),
       dictionary: dictionary,
@@ -1608,10 +1756,19 @@ function createTeacherStoreRouter(options) {
     if (!p.hwDay || typeof p.hwDay !== "object") p.hwDay = {};
     if (!p.hwItemPoints || typeof p.hwItemPoints !== "object") p.hwItemPoints = {};
     if (body.done) {
+      const wasDone = !!row[iid];
       row[iid] = Date.now();
-      if (pts > 0) p.hwItemPoints[key] = Math.min(100, pts);
+      const dayHw = studentDay(body.day);
       /* local day of the student — a task done at 01:00 in Moscow is today, not yesterday in UTC */
-      p.hwDay[aid + "|" + iid] = studentDay(body.day);
+      p.hwDay[aid + "|" + iid] = dayHw;
+      const baseHw = pts > 0 ? Math.min(100, pts) : POINTS_HOMEWORK;
+      if (pts > 0) p.hwItemPoints[key] = baseHw;
+      if (!wasDone) applyStreakExtras(p, dayHw, baseHw);
+      if (p.days.indexOf(dayHw) < 0) {
+        p.days.push(dayHw);
+        p.days.sort();
+        p.days = p.days.slice(-400);
+      }
     } else {
       delete row[iid];
       delete p.hwItemPoints[key];
@@ -1772,6 +1929,15 @@ function createTeacherStoreRouter(options) {
     p.heistPlays[heistKey] = plays;
     p.heistLevelPts[heistKey] = Math.max(0, Math.floor(Number(p.heistLevelPts[heistKey]) || 0)) + added;
     const nextPoints = level === 0 ? 0 : Math.max(0, per - plays);
+    let streakExtra = { bonus: 0, awarded: added, mult: 1, seven: 0, streak: 0 };
+    if (added) {
+      streakExtra = applyStreakExtras(p, day, added);
+      if (p.days.indexOf(day) < 0) {
+        p.days.push(day);
+        p.days.sort();
+        p.days = p.days.slice(-400);
+      }
+    }
     if (added && ID_RE.test(aid) && ID_RE.test(iid)) {
       const sumKey = aid + ":" + iid;
       p.hwItemPoints[sumKey] = Math.min(9999, Math.max(0, Math.floor(Number(p.hwItemPoints[sumKey]) || 0) + added));
@@ -1792,7 +1958,8 @@ function createTeacherStoreRouter(options) {
     }
     const allDone = ID_RE.test(aid) && ID_RE.test(iid) && levelsDone >= totalLevels;
     res.json({
-      ok: true, added: added, plays: plays, nextPoints: nextPoints, levelsDone: levelsDone, totalLevels: totalLevels,
+      ok: true, added: streakExtra.awarded || added, base: added, streakBonus: streakExtra.bonus || 0,
+      plays: plays, nextPoints: nextPoints, levelsDone: levelsDone, totalLevels: totalLevels,
       allDone: allDone, hwDone: p.hwDone, heistStars: p.heistStars[tpl]
     });
   });
@@ -1817,11 +1984,13 @@ function createTeacherStoreRouter(options) {
     const p = loadProgress(found.teacher.id, found.student.id);
     const key = aid + ":" + iid + ":lv" + round + ":" + day;
     let added = 0;
+    let streakBonus = 0;
     if (!p.heistLevelPts[key]) {
       p.heistLevelPts[key] = per;
       added = per;
       const sumKey = aid + ":" + iid;
       p.hwItemPoints[sumKey] = Math.min(9999, Math.max(0, Math.floor(Number(p.hwItemPoints[sumKey]) || 0) + per));
+      streakBonus = applyStreakExtras(p, day, per).bonus;
     }
     if (p.days.indexOf(day) < 0) {
       p.days.push(day);
@@ -1834,7 +2003,7 @@ function createTeacherStoreRouter(options) {
     }
     p.lastSeen = Date.now();
     saveProgress(found.teacher.id, found.student.id, p);
-    res.json({ ok: true, added: added, repeat: !added });
+    res.json({ ok: true, added: added + streakBonus, base: added, streakBonus: streakBonus, repeat: !added });
   });
 
   /** Drill Train homework · +N points per clean level (repeat passes count again). */
@@ -1855,6 +2024,7 @@ function createTeacherStoreRouter(options) {
     const lvKey = String(level);
     const now = Date.now();
     const added = per;
+    const day = studentDay(body.day);
     if (ID_RE.test(aid) && ID_RE.test(iid)) {
       const bucket = p.drillLv[aid] && typeof p.drillLv[aid] === "object" ? p.drillLv[aid] : {};
       const item = bucket[iid] && typeof bucket[iid] === "object" ? bucket[iid] : {};
@@ -1874,6 +2044,12 @@ function createTeacherStoreRouter(options) {
     } else {
       p.heistLevelPts["drill:" + pack + ":lv" + lvKey + ":" + now] = per;
     }
+    const sx = applyStreakExtras(p, day, added);
+    if (p.days.indexOf(day) < 0) {
+      p.days.push(day);
+      p.days.sort();
+      p.days = p.days.slice(-400);
+    }
     const keys = Object.keys(p.heistLevelPts);
     if (keys.length > 800) {
       keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; });
@@ -1885,7 +2061,8 @@ function createTeacherStoreRouter(options) {
     }
     const allDone = ID_RE.test(aid) && ID_RE.test(iid) && levelsDone >= totalLevels;
     res.json({
-      ok: true, added: added, levelsDone: levelsDone, totalLevels: totalLevels,
+      ok: true, added: sx.awarded, base: added, streakBonus: sx.bonus,
+      levelsDone: levelsDone, totalLevels: totalLevels,
       allDone: allDone, hwDone: p.hwDone
     });
   });
@@ -1916,12 +2093,19 @@ function createTeacherStoreRouter(options) {
       ptsKey = "drill:" + pack + ":" + now;
     }
     p.heistLevelPts[ptsKey] = per;
+    const day = studentDay(body.day);
+    const sx = applyStreakExtras(p, day, per);
+    if (p.days.indexOf(day) < 0) {
+      p.days.push(day);
+      p.days.sort();
+      p.days = p.days.slice(-400);
+    }
     const keys = Object.keys(p.heistLevelPts);
     if (keys.length > 800) {
       keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; });
     }
     saveProgress(found.teacher.id, found.student.id, p);
-    res.json({ ok: true, added: per, hwDone: p.hwDone });
+    res.json({ ok: true, added: sx.awarded, base: per, streakBonus: sx.bonus, hwDone: p.hwDone });
   });
 
   router.post("/homework/publish", smallJson, function (req, res) {
@@ -1983,6 +2167,9 @@ function createTeacherStoreRouter(options) {
         let replaced = false;
         for (let j = 0; j < items.length; j++) {
           if (standaloneGameItemKey(items[j]) === gKey) {
+            /* Keep same item id so student progress continues; refresh levels/href */
+            const prevId = items[j] && items[j].id ? String(items[j].id) : "";
+            if (prevId) normItem.id = prevId;
             items[j] = normItem;
             replaced = true;
             break;
@@ -2519,10 +2706,14 @@ function createTeacherStoreRouter(options) {
         p.days = p.days.slice(-400);
       }
     }
+    let streakBonus = 0;
+    if (full) streakBonus = applyStreakExtras(p, day, POINTS_AUDIO_FULL).bonus;
     p.lastSeen = Date.now();
     saveProgress(found.teacher.id, found.student.id, p);
     res.json({
-      ok: true, counted: counted, full: full, already: already, points: full ? POINTS_AUDIO_FULL : 0,
+      ok: true, counted: counted, full: full, already: already,
+      points: full ? POINTS_AUDIO_FULL + streakBonus : 0,
+      base: full ? POINTS_AUDIO_FULL : 0, streakBonus: streakBonus,
       stats: shadowStats(runs, day, shadowStart(task))
     });
   });
@@ -2559,6 +2750,7 @@ function createTeacherStoreRouter(options) {
     const row = p.pass.days[day] && typeof p.pass.days[day] === "object" ? p.pass.days[day] : {};
     const key = setId + ":" + mode;
     const fresh = !row[key];
+    let streakBonus = 0;
     if (fresh) {
       row[key] = 1;
       p.pass.days[day] = row;
@@ -2570,10 +2762,17 @@ function createTeacherStoreRouter(options) {
         p.days.sort();
         p.days = p.days.slice(-400);
       }
+      streakBonus = applyStreakExtras(p, day, POINTS_DICT_PASS).bonus;
     }
     p.lastSeen = Date.now();
     saveProgress(found.teacher.id, found.student.id, p);
-    res.json({ ok: true, awarded: fresh ? POINTS_DICT_PASS : 0, repeat: !fresh });
+    res.json({
+      ok: true,
+      awarded: fresh ? POINTS_DICT_PASS + streakBonus : 0,
+      base: fresh ? POINTS_DICT_PASS : 0,
+      streakBonus: streakBonus,
+      repeat: !fresh
+    });
   });
 
   /** Teacher: progress of all their students (days active, last visit, homework ticks, words, % correct). */
