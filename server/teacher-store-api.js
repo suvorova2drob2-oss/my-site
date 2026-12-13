@@ -17,6 +17,8 @@
  *   POST /store/student/login    {login, password}      → student session cookie (st_session)
  *   POST /store/student/logout
  *   GET  /store/student/me?day=YYYY-MM-DD               → profile, course, published homework, progress; marks the day active
+ *        progress.freeze 0|1 · freezeDays[] · freezeNotice {used,usedDay,granted,at}
+ *        Streak freeze model C: grant at streak 5/10/15… (1 slot); auto-spend on one missed day
  *   POST /store/student/progress {assignmentId, itemId, done}
  *   POST /store/student/activity {day, game, words:[{w,t,ok}], correct, wrong}  → answers from games (no points)
  *   POST /store/student/pass {setId, mode, day}         → one full pass of a dictionary training: 5 points per (pack, mode) per day
@@ -832,6 +834,7 @@ function createTeacherStoreRouter(options) {
     if (!p.streakPts.byDay || typeof p.streakPts.byDay !== "object") p.streakPts.byDay = {};
     if (!p.streakPts.seven || typeof p.streakPts.seven !== "object") p.streakPts.seven = {};
     p.streakPts.total = Math.max(0, Math.floor(Number(p.streakPts.total) || 0));
+    ensureFreezeFields(p);
     return p;
   }
 
@@ -844,10 +847,118 @@ function createTeacherStoreRouter(options) {
       String(d.getUTCDate()).padStart(2, "0");
   }
 
-  /** Active-day streak if `day` counts (same idea as student cabinet). */
-  function streakIncludingDay(progress, day) {
+  /**
+   * Streak freeze (model C): max 1 slot; grant at streak 5/10/15… when slot empty;
+   * auto-spend on a single missed day; never retroactive / never manual.
+   */
+  function ensureFreezeFields(p) {
+    if (!p || typeof p !== "object") return p;
+    p.freeze = Math.floor(Number(p.freeze) || 0) > 0 ? 1 : 0;
+    if (!Array.isArray(p.freezeDays)) p.freezeDays = [];
+    p.freezeMilestone = Math.max(0, Math.floor(Number(p.freezeMilestone) || 0));
+    if (p.freezeNotice && typeof p.freezeNotice !== "object") p.freezeNotice = null;
+    return p;
+  }
+
+  function streakDaySet(progress) {
     const set = {};
     (progress && progress.days || []).forEach(function (d) { set[d] = 1; });
+    (progress && progress.freezeDays || []).forEach(function (d) { set[d] = 1; });
+    return set;
+  }
+
+  /** Cabinet streak: real active days + freeze-protected days. */
+  function calcCabinetStreak(progress, today) {
+    const set = streakDaySet(progress);
+    let cur = today;
+    if (!set[cur]) cur = shiftDayKey(cur, -1);
+    let n = 0;
+    while (set[cur]) {
+      n += 1;
+      cur = shiftDayKey(cur, -1);
+      if (n > 400) break;
+    }
+    return n;
+  }
+
+  /** If exactly one calendar day was missed after a live streak, spend freeze (auto). */
+  function reconcileStreakFreeze(p, today) {
+    ensureFreezeFields(p);
+    const set = streakDaySet(p);
+    const y = shiftDayKey(today, -1);
+    const y2 = shiftDayKey(today, -2);
+    if (set[y] || !set[y2] || p.freeze < 1) {
+      return { used: false, usedDay: null };
+    }
+    p.freeze = 0;
+    if (p.freezeDays.indexOf(y) < 0) {
+      p.freezeDays.push(y);
+      p.freezeDays.sort();
+      p.freezeDays = p.freezeDays.slice(-400);
+    }
+    /* Milestone crossed only by the freeze day must not refill the slot immediately. */
+    const s = calcCabinetStreak(p, y);
+    const m = Math.floor(s / 5) * 5;
+    if (m >= 5) p.freezeMilestone = Math.max(p.freezeMilestone, m);
+    return { used: true, usedDay: y };
+  }
+
+  /** Grant at 5/10/15… when slot empty; advance milestone if slot already full. */
+  function maybeGrantFreeze(p, day) {
+    ensureFreezeFields(p);
+    const streak = calcCabinetStreak(p, day);
+    if (streak < p.freezeMilestone) p.freezeMilestone = 0;
+    if (streak <= 0) {
+      p.freezeMilestone = 0;
+      return false;
+    }
+    const m = Math.floor(streak / 5) * 5;
+    if (m < 5 || m <= p.freezeMilestone) return false;
+    if (p.freeze < 1) {
+      p.freeze = 1;
+      p.freezeMilestone = m;
+      return true;
+    }
+    p.freezeMilestone = m;
+    return false;
+  }
+
+  /**
+   * Record a real active day: reconcile missed-day freeze → push day → maybe grant.
+   * Returns { used, usedDay, granted, freeze, streak }.
+   */
+  function markActiveDay(p, day) {
+    ensureFreezeFields(p);
+    const ev = reconcileStreakFreeze(p, day);
+    if (p.days.indexOf(day) < 0) {
+      p.days.push(day);
+      p.days.sort();
+      p.days = p.days.slice(-400);
+    }
+    /* Real activity upgrades a freeze-only day. */
+    const fi = p.freezeDays.indexOf(day);
+    if (fi >= 0) p.freezeDays.splice(fi, 1);
+    const granted = maybeGrantFreeze(p, day);
+    if (ev.used || granted) {
+      p.freezeNotice = {
+        used: !!ev.used,
+        usedDay: ev.usedDay || null,
+        granted: !!granted,
+        at: Date.now()
+      };
+    }
+    return {
+      used: !!ev.used,
+      usedDay: ev.usedDay || null,
+      granted: !!granted,
+      freeze: p.freeze,
+      streak: calcCabinetStreak(p, day)
+    };
+  }
+
+  /** Active-day streak if `day` counts (same idea as student cabinet · includes freeze days). */
+  function streakIncludingDay(progress, day) {
+    const set = streakDaySet(progress);
     set[day] = 1;
     let cur = day;
     let n = 0;
@@ -1607,7 +1718,11 @@ function createTeacherStoreRouter(options) {
       homework: homework,
       homeworkPacks: homeworkPacksForPayload(tid, homework),
       progress: {
-        days: progress.days, hwDone: progress.hwDone, workDays: workDays(progress),
+        days: progress.days,
+        freezeDays: progress.freezeDays || [],
+        freeze: progress.freeze ? 1 : 0,
+        freezeNotice: progress.freezeNotice || null,
+        hwDone: progress.hwDone, workDays: workDays(progress),
         heistHw: heistHw,
         drillHw: drillHw
       },
@@ -1726,11 +1841,7 @@ function createTeacherStoreRouter(options) {
     }
     const p = loadProgress(found.teacher.id, found.student.id);
     const day = studentDay(req.query.day);
-    if (p.days.indexOf(day) < 0) {
-      p.days.push(day);
-      p.days.sort();
-      p.days = p.days.slice(-400);
-    }
+    markActiveDay(p, day);
     p.lastSeen = Date.now();
     saveProgress(found.teacher.id, found.student.id, p);
     res.json(Object.assign({ ok: true }, studentPayload(found, p, day)));
@@ -1763,12 +1874,8 @@ function createTeacherStoreRouter(options) {
       p.hwDay[aid + "|" + iid] = dayHw;
       const baseHw = pts > 0 ? Math.min(100, pts) : POINTS_HOMEWORK;
       if (pts > 0) p.hwItemPoints[key] = baseHw;
+      markActiveDay(p, dayHw);
       if (!wasDone) applyStreakExtras(p, dayHw, baseHw);
-      if (p.days.indexOf(dayHw) < 0) {
-        p.days.push(dayHw);
-        p.days.sort();
-        p.days = p.days.slice(-400);
-      }
     } else {
       delete row[iid];
       delete p.hwItemPoints[key];
@@ -1931,12 +2038,8 @@ function createTeacherStoreRouter(options) {
     const nextPoints = level === 0 ? 0 : Math.max(0, per - plays);
     let streakExtra = { bonus: 0, awarded: added, mult: 1, seven: 0, streak: 0 };
     if (added) {
+      markActiveDay(p, day);
       streakExtra = applyStreakExtras(p, day, added);
-      if (p.days.indexOf(day) < 0) {
-        p.days.push(day);
-        p.days.sort();
-        p.days = p.days.slice(-400);
-      }
     }
     if (added && ID_RE.test(aid) && ID_RE.test(iid)) {
       const sumKey = aid + ":" + iid;
@@ -1990,13 +2093,9 @@ function createTeacherStoreRouter(options) {
       added = per;
       const sumKey = aid + ":" + iid;
       p.hwItemPoints[sumKey] = Math.min(9999, Math.max(0, Math.floor(Number(p.hwItemPoints[sumKey]) || 0) + per));
-      streakBonus = applyStreakExtras(p, day, per).bonus;
     }
-    if (p.days.indexOf(day) < 0) {
-      p.days.push(day);
-      p.days.sort();
-      p.days = p.days.slice(-400);
-    }
+    markActiveDay(p, day);
+    if (added) streakBonus = applyStreakExtras(p, day, per).bonus;
     const keys = Object.keys(p.heistLevelPts);
     if (keys.length > 800) {
       keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; });
@@ -2044,12 +2143,8 @@ function createTeacherStoreRouter(options) {
     } else {
       p.heistLevelPts["drill:" + pack + ":lv" + lvKey + ":" + now] = per;
     }
+    markActiveDay(p, day);
     const sx = applyStreakExtras(p, day, added);
-    if (p.days.indexOf(day) < 0) {
-      p.days.push(day);
-      p.days.sort();
-      p.days = p.days.slice(-400);
-    }
     const keys = Object.keys(p.heistLevelPts);
     if (keys.length > 800) {
       keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; });
@@ -2094,12 +2189,8 @@ function createTeacherStoreRouter(options) {
     }
     p.heistLevelPts[ptsKey] = per;
     const day = studentDay(body.day);
+    markActiveDay(p, day);
     const sx = applyStreakExtras(p, day, per);
-    if (p.days.indexOf(day) < 0) {
-      p.days.push(day);
-      p.days.sort();
-      p.days = p.days.slice(-400);
-    }
     const keys = Object.keys(p.heistLevelPts);
     if (keys.length > 800) {
       keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; });
@@ -2249,11 +2340,7 @@ function createTeacherStoreRouter(options) {
     const accCutoff = new Date(now - ACC_DAYS * 86400000).toISOString().slice(0, 10);
     Object.keys(p.dict).forEach(function (k) { if (k < accCutoff) delete p.dict[k]; });
 
-    if (p.days.indexOf(day) < 0) {
-      p.days.push(day);
-      p.days.sort();
-      p.days = p.days.slice(-400);
-    }
+    markActiveDay(p, day);
     p.lastSeen = now;
     const courses = readTeacherKey(found.teacher.id, "teacher_hub_courses_v1");
     const course = (Array.isArray(courses) ? courses : [])
@@ -2700,11 +2787,7 @@ function createTeacherStoreRouter(options) {
       const keys = Object.keys(runs).sort();
       keys.slice(0, Math.max(0, keys.length - 400)).forEach(function (k) { delete runs[k]; });
       p.shadow[id] = runs;
-      if (p.days.indexOf(day) < 0) {
-        p.days.push(day);
-        p.days.sort();
-        p.days = p.days.slice(-400);
-      }
+      markActiveDay(p, day);
     }
     let streakBonus = 0;
     if (full) streakBonus = applyStreakExtras(p, day, POINTS_AUDIO_FULL).bonus;
@@ -2757,11 +2840,7 @@ function createTeacherStoreRouter(options) {
       p.pass.total = Math.max(0, Math.floor(Number(p.pass.total) || 0)) + 1;
       const keep = Object.keys(p.pass.days).sort().slice(-PASS_DAYS_KEPT);
       Object.keys(p.pass.days).forEach(function (d) { if (keep.indexOf(d) < 0) delete p.pass.days[d]; });
-      if (p.days.indexOf(day) < 0) {
-        p.days.push(day);
-        p.days.sort();
-        p.days = p.days.slice(-400);
-      }
+      markActiveDay(p, day);
       streakBonus = applyStreakExtras(p, day, POINTS_DICT_PASS).bonus;
     }
     p.lastSeen = Date.now();
