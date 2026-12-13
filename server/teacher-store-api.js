@@ -923,6 +923,21 @@ function createTeacherStoreRouter(options) {
     return false;
   }
 
+  /** Grant freeze if streak already hits 5/10/15… (no day touch). Used by teacher preview. */
+  function syncFreezeGrant(p, day) {
+    ensureFreezeFields(p);
+    const granted = maybeGrantFreeze(p, day);
+    if (granted) {
+      p.freezeNotice = {
+        used: false,
+        usedDay: null,
+        granted: true,
+        at: Date.now()
+      };
+    }
+    return granted;
+  }
+
   /**
    * Record a real active day: reconcile missed-day freeze → push day → maybe grant.
    * Returns { used, usedDay, granted, freeze, streak }.
@@ -2855,8 +2870,8 @@ function createTeacherStoreRouter(options) {
   });
 
   /** Teacher: progress of all their students (days active, last visit, homework ticks, words, % correct). */
-  /* Teacher preview of the student cabinet: the same payload as /student/me, read-only
-     (no visit day, no lastSeen). Without studentId — what a new student of the group sees. */
+  /* Teacher preview of the student cabinet: same payload as /student/me.
+     Does not mark visit/lastSeen, but syncs freeze for kids already at 5/10/15… */
   router.get("/students/preview", function (req, res) {
     const me = requireUser(req, res);
     if (!me) return;
@@ -2873,11 +2888,13 @@ function createTeacherStoreRouter(options) {
       : null;
     const teacher = accounts.byId(accounts.load(), me.id) || me;
     const found = { teacher: teacher, group: g, student: s || { id: "", name: "" } };
+    const day = studentDay(req.query.day);
     const p = s ? loadProgress(me.id, s.id) : { days: [], hwDone: {} };
+    if (s && s.id && syncFreezeGrant(p, day)) saveProgress(me.id, s.id, p);
     const roster = (Array.isArray(g.students) ? g.students : [])
       .filter(function (x) { return x && x.id && x.status !== "archived"; })
       .map(function (x) { return { id: x.id, name: x.name || "" }; });
-    res.json(Object.assign({ ok: true, preview: true, roster: roster }, studentPayload(found, p, studentDay(req.query.day))));
+    res.json(Object.assign({ ok: true, preview: true, roster: roster }, studentPayload(found, p, day)));
   });
 
   router.get("/students/progress", function (req, res) {
