@@ -913,13 +913,24 @@ function createTeacherStoreRouter(options) {
       return false;
     }
     const m = Math.floor(streak / 5) * 5;
-    if (m < 5 || m <= p.freezeMilestone) return false;
-    if (p.freeze < 1) {
+    if (m < 5) return false;
+    /* Normal path: crossed a new milestone with an empty slot. */
+    if (p.freeze < 1 && m > p.freezeMilestone) {
       p.freeze = 1;
       p.freezeMilestone = m;
       return true;
     }
-    p.freezeMilestone = m;
+    /*
+      Repair: never spent a freeze (no freezeDays) but stock empty while streak ≥ 5 —
+      milestone bookkeeping blocked grant (old deploy / race). Safe: after a real spend
+      freezeDays is non-empty, so next refill waits for the next milestone.
+    */
+    if (p.freeze < 1 && m >= 5 && !(p.freezeDays || []).length) {
+      p.freeze = 1;
+      p.freezeMilestone = Math.max(p.freezeMilestone, m);
+      return true;
+    }
+    if (p.freeze >= 1 && m > p.freezeMilestone) p.freezeMilestone = m;
     return false;
   }
 
@@ -1736,6 +1747,7 @@ function createTeacherStoreRouter(options) {
         days: progress.days,
         freezeDays: progress.freezeDays || [],
         freeze: progress.freeze ? 1 : 0,
+        freezeMilestone: Math.max(0, Math.floor(Number(progress.freezeMilestone) || 0)),
         freezeNotice: progress.freezeNotice || null,
         hwDone: progress.hwDone, workDays: workDays(progress),
         heistHw: heistHw,
