@@ -84,7 +84,9 @@
           esc(t.after) +
           "</p>" +
           (t.hint
-            ? '<p class="p4-kwt-hint"><em>' + esc(t.hint) + "</em></p>"
+            ? '<details class="mc1-p4-hint-fold"><summary>Question before the gap (not in the exam)</summary><div class="inner"><em>' +
+              esc(t.hint) +
+              "</em></div></details>"
             : "") +
           '<p class="p4-kwt-keyline" hidden><span class="p4-kwt-keylab">Key</span> <span data-reveal></span></p>";
         article._task = t;
