@@ -59,7 +59,8 @@
     var instr = root.querySelector("[data-p4-instr]");
     if (instr && hasPack && pack.instr) instr.textContent = pack.instr;
 
-    if (list && hasPack) {
+    /* Populate from pack only when the page has no pre-rendered items (static HTML fallback). */
+    if (list && hasPack && !list.querySelector(".p4-kwt-item")) {
       list.innerHTML = "";
       pack.tasks.forEach(function (t) {
         var article = D.createElement("article");
@@ -82,6 +83,9 @@
           '" />' +
           esc(t.after) +
           "</p>" +
+          (t.hint
+            ? '<p class="p4-kwt-hint"><em>' + esc(t.hint) + "</em></p>"
+            : "") +
           '<p class="p4-kwt-keyline" hidden><span class="p4-kwt-keylab">Key</span> <span data-reveal></span></p>";
         article._task = t;
         list.appendChild(article);
