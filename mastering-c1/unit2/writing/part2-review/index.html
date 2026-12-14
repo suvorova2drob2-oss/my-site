@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering C1 — Writing Part 2 · Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-b2-back-link.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-c1-exercise.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-c1-grammar.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-c1-gapfill.css" />
+  <link rel="stylesheet" href="../../../../css/fce-writing-essay-part1.css" />
+  <style>
+    body { background: #121c24; margin: 0; }
+    .mc1-wrev-page { max-width: 56rem; margin: 0 auto; padding: 16px 18px 40px; color: #dcecee; font-family: Manrope, "Segoe UI", sans-serif; }
+    .mc1-wrev-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
+    .mc1-wrev-top h1 { font-family: Fraunces, Georgia, serif; font-size: 1.35rem; margin: 6px 0 0; color: #f0e6d0; }
+    .mc1-wrev-kicker { font-size: 0.82rem; color: #8fc9c0; font-weight: 700; }
+    .mc1-wrev-section { margin-bottom: 22px; padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(143, 201, 192, 0.28); background: rgba(14, 24, 32, 0.55); }
+    .mc1-wrev-section h2 { font-family: Fraunces, Georgia, serif; font-size: 1.05rem; color: #fde68a; margin: 0 0 10px; }
+    .mc1-wrev-section h2 .num { color: #e9a77f; margin-right: 6px; }
+    .mc1-wrev-section p, .mc1-wrev-section li { font-size: 0.95rem; line-height: 1.58; }
+    .mc1-wrev-section ol { padding-left: 1.25rem; }
+    .speak-lbl { color: #e9a77f; font-weight: 800; letter-spacing: 0.04em; margin-right: 4px; }
+    .mc1-poster-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (max-width: 640px) {
+      .mc1-poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .mc1-speak-fold {
+      margin-bottom: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(233, 167, 127, 0.35);
+      background: rgba(120, 53, 15, 0.15);
+    }
+    .mc1-speak-fold summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 0.45rem 0.65rem;
+      font-weight: 800;
+      color: #e9a77f;
+      font-family: Fraunces, Georgia, serif;
+    }
+    .mc1-speak-fold summary::-webkit-details-marker { display: none; }
+    .mc1-speak-fold .inner { padding: 0 0.65rem 0.65rem; }
+    .mc1-poster-tile {
+      aspect-ratio: 2/3;
+      border-radius: 10px;
+      border: 1px solid rgba(143, 201, 192, 0.28);
+      background: linear-gradient(165deg, rgba(52, 78, 96, 0.55) 0%, rgba(16, 28, 38, 0.95) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      padding: 0;
+      overflow: hidden;
+      margin: 0;
+    }
+    .mc1-poster-tile img {
+      display: block;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      object-fit: cover;
+      background: rgba(8, 14, 20, 0.9);
+    }
+    .mc1-poster-tile .mc1-poster-fallback {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #e9f0f2;
+    }
+    .mc1-poster-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #8fc9c0;
+      background: rgba(8, 14, 20, 0.75);
+      border-top: 1px solid rgba(143, 201, 192, 0.2);
+    }
+    .mc1-poster-cap .title {
+      font-weight: 600;
+      color: #c5d4ef;
+      font-size: 0.68rem;
+      text-align: right;
+      line-height: 1.25;
+      max-width: 72%;
+    }
+    .mc1-moviesite {
+      border: 2px solid #c45c3a;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 14px 0;
+      background: #fff;
+      color: #222;
+    }
+    .mc1-moviesite-bar {
+      background: #b91c1c;
+      color: #fff;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .mc1-moviesite-nav { font-size: 0.78rem; opacity: 0.95; font-weight: 600; }
+    .mc1-moviesite-body { padding: 14px 16px 16px; font-size: 0.92rem; line-height: 1.55; }
+    .mc1-moviesite-body h3 { font-size: 1.15rem; margin: 0 0 10px; color: #111; }
+    .mc1-review-card {
+      margin-top: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(143, 201, 192, 0.35);
+      background: rgba(8, 14, 20, 0.65);
+      overflow: hidden;
+    }
+    .mc1-review-banner {
+      background: linear-gradient(180deg, #1a2f1a, #0a120a);
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .mc1-review-banner .kicker { font-size: 0.72rem; letter-spacing: 0.12em; color: #ccc; }
+    .mc1-review-banner .title { font-family: Fraunces, Georgia, serif; font-size: 1.5rem; color: #e11d48; margin: 4px 0; letter-spacing: 0.06em; }
+    .mc1-review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #b91c1c;
+      font-size: 0.82rem;
+      color: #fff;
+    }
+    .mc1-review-body {
+      padding: 16px 18px;
+      font-family: Literata, Georgia, serif;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #e8f0f2;
+    }
+    .mc1-review-body p { margin: 0 0 14px; }
+    .mc1-review-body p:last-child { margin-bottom: 0; }
+    .mc1-adj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 14px; margin-top: 10px; }
+    .mc1-adj-row { display: flex; gap: 8px; align-items: center; font-size: 0.92rem; }
+    .mc1-adj-row input { width: 2.5rem; text-align: center; }
+    .mc1-verb-bank {
+      display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px 12px; margin: 10px 0;
+      border-radius: 10px; background: rgba(217, 201, 163, 0.1); border: 1px solid rgba(217, 201, 163, 0.22);
+      font-size: 0.88rem;
+    }
+    .mc1-ex9-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; align-items: center; margin: 8px 0; font-size: 0.92rem; }
+    @media (max-width: 560px) { .mc1-ex9-row { grid-template-columns: 1fr; } }
+    .wep-write-area { min-height: 200px; }
+    .wep-wordcount.in-range { color: #36d399; }
+    .wep-wordcount { font-size: 0.88rem; color: #9bb0d3; margin-top: 8px; }
+    details.mc1-wrev-hint summary { cursor: pointer; font-weight: 800; color: #8fc9c0; }
+    details.mc1-wrev-hint { margin-top: 10px; font-size: 0.92rem; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <main class="mc1-wrev-page">
+    <header class="mc1-wrev-top">
+      <div>
+        <p class="mc1-wrev-kicker">Mastering C1 &middot; Unit 2 &middot; Writing &middot; Part 2</p>
+        <h1>Review &mdash; <em>History makes a comeback</em></h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Writing</a>
+    </header>
+
+    <details class="mc1-wrev-section mc1-speak-fold">
+      <summary><span class="speak-lbl">SPEAK</span> <span class="num">1</span> &middot; Films &amp; series a&ndash;h</summary>
+      <div class="inner">
+        <p>Work in pairs. Discuss the following questions about the film or TV series in photographs <strong>a&ndash;h</strong>.</p>
+        <ol>
+          <li>What do you think each of these series or films (a&ndash;h) might be about? Have you watched any of them?</li>
+          <li>Which series or films would you be most likely to watch? And least likely? Why?</li>
+        </ol>
+        <div class="mc1-poster-grid" aria-label="Photographs a to h — titles from the Student's Book">
+          <figure class="mc1-poster-tile">
+            <img src="img/poster-a.jpg" alt="Stranger Things" width="160" height="240" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true" />
+            <p class="mc1-poster-fallback"><em>Stranger Things</em></p>
+            <figcaption class="mc1-poster-cap"><span>a</span><span class="title"><em>Stranger Things</em></span></figcaption>
+          </figure>
+          <figure class="mc1-poster-tile">
+            <img src="img/poster-b.jpg" alt="Little Women" width="160" height="240" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true" />
+            <p class="mc1-poster-fallback"><em>Little Women</em></p>
+            <figcaption class="mc1-poster-cap"><span>b</span><span class="title"><em>Little Women</em></span></figcaption>
+          </figure>
+          <figure class="mc1-poster-tile">
+            <img src="img/poster-c.jpg" alt="Gladiator" width="160" height="240" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true" />
+            <p class="mc1-poster-fallback">Gladiator</p>
+            <figcaption class="mc1-poster-cap"><span>c</span><span class="title">Gladiator</span></figcaption>
+          </figure>
+          <figure class="mc1-poster-tile">
+            <img src="img/poster-d.jpg" alt="The Crown" width="160" height="240" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true" />
+            <p class="mc1-poster-fallback"><em>The Crown</em></p>
+            <figcaption class="mc1-poster-cap"><span>d</span><span class="title"><em>The Crown</em></span></figcaption>
+          </figure>
+          <figure class="mc1-poster-tile">
+            <img src="img/poster-e.jpg" alt="Hidden Figures" width="160" height="240" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true" />
+            <p class="mc1-poster-fallback">Hidden Figures</p>
+            <figcaption class="mc1-poster-cap"><span>e</span><span class="title">Hidden Figures</span></figcaption>
+          </figure>
+          <figure class="mc1-poster-tile">
+            <img src="img/poster-f.jpg" alt="Once Upon a Time in Hollywood" width="160" height="240" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true" />
+            <p class="mc1-poster-fallback">Once Upon a Time in&hellip; Hollywood</p>
+            <figcaption class="mc1-poster-cap"><span>f</span><span class="title">Once Upon a Time in&hellip; Hollywood</span></figcaption>
+          </figure>
+          <figure class="mc1-poster-tile">
+            <img src="img/poster-g.jpg" alt="Cable Girls" width="160" height="240" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true" />
+            <p class="mc1-poster-fallback">Cable Girls</p>
+            <figcaption class="mc1-poster-cap"><span>g</span><span class="title">Cable Girls</span></figcaption>
+          </figure>
+          <figure class="mc1-poster-tile">
+            <img src="img/poster-h.jpg" alt="Les Misérables" width="160" height="240" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true" />
+            <p class="mc1-poster-fallback">Les Mis&eacute;rables</p>
+            <figcaption class="mc1-poster-cap"><span>h</span><span class="title">Les Mis&eacute;rables</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </details>
+
+    <section class="mc1-wrev-section" id="mc1-u2-review-ex2">
+      <h2><span class="num">2</span> Task and model</h2>
+      <p>Read the following Part 2 task and the model answer on the series <em>Stranger Things</em>. Is the review generally positive, negative or balanced?</p>
+
+      <p style="font-size:0.9rem;color:#9bb0d3;margin:12px 0 6px;">You see the following announcement in an online magazine called <em>Moviesite</em>.</p>
+      <div class="mc1-moviesite">
+        <div class="mc1-moviesite-bar">
+          Moviesite <span class="mc1-moviesite-nav">News &nbsp; Reviews &nbsp; More</span>
+        </div>
+        <div class="mc1-moviesite-body">
+          <h3>History makes a comeback</h3>
+          <p>The theme for next month&rsquo;s reviews is television series that are set in the past. Send us a review of a television series you have watched that is set in the past. What did you learn from watching it? How do you think the series could have been better? Would you recommend it to others?</p>
+          <p><strong>Write your review.</strong></p>
+        </div>
+      </div>
+
+      <div class="mc1-review-card">
+        <div class="mc1-review-banner">
+          <div class="kicker">REVIEW OF</div>
+          <div class="title">STRANGER THINGS</div>
+        </div>
+        <div class="mc1-review-meta">
+          <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+          <span><em>Posted August 23rd</em></span>
+        </div>
+        <div class="mc1-review-body">
+          <p><em>Stranger Things</em> takes us back to the early 1980s. The narrative begins in 1983, in a quiet Indiana community called Hawkins. A 12-year-old boy is cycling back to his house at night, through the woods, and close to a secret government research centre. When he never makes it home, his friends and family set out to find him. Coinciding with his disappearance is the arrival of a young girl with unearthly powers, and a monster constantly lurking in the shadows.</p>
+          <p>The series is packed with references to the popular culture of the period. In between scenes of horror, we see what fashions and hairstyles were current, and what music and movies kids were into. We are offered an insight into the gender norms of the era: mothers made dinners, fathers went out to work. The fact that everyone has to rely on faulty landlines in an emergency also makes you appreciate your smartphone that much more!</p>
+          <p>It is hard to say what the directors could have done to make <em>Stranger Things</em> a better viewing experience. The show is genuinely creepy, and the acting of the young cast is absolutely superb. The concept of the small-town cop trying to get to the bottom of a mystery with no support from his department is hardly original, but makes sense given he is facing a supernatural enemy.</p>
+          <p>The series manages to brilliantly combine the elements of horror, complex emotions, and nostalgia. If you want to be thoroughly entertained and terrified at the same time, I would say this is the series for you.</p>
+        </div>
+      </div>
+
+      <div class="mc1-mcq-choices" style="margin-top:14px;" role="radiogroup" aria-label="Review tone">
+        <label style="display:block;margin:6px 0;"><input type="radio" name="review-tone" value="positive" /> positive</label>
+        <label style="display:block;margin:6px 0;"><input type="radio" name="review-tone" value="negative" /> negative</label>
+        <label style="display:block;margin:6px 0;"><input type="radio" name="review-tone" value="balanced" /> balanced</label>
+      </div>
+      <button type="button" class="part2-btn-check" id="mc1-u2-review-ex2-check" style="margin-top:10px;">Check</button>
+      <p class="gap-feedback" id="mc1-u2-review-ex2-fb" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">3</span> Paragraph purposes</h2>
+      <p>What is the purpose of each paragraph? Are all the points in the task covered?</p>
+      <details class="mc1-wrev-hint"><summary>Sample analysis (Teacher&rsquo;s Book)</summary>
+        <p style="margin-top:8px;">All the points in the task are covered. The purpose of each paragraph is:</p>
+        <ol>
+          <li>to provide a brief outline of what the series is about</li>
+          <li>to answer the question &lsquo;What did you learn from watching it?&rsquo;</li>
+          <li>to answer the question &lsquo;How do you think the series could have been better?&rsquo;</li>
+          <li>to answer the question &lsquo;Would you recommend it to others?&rsquo;</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">4</span> Present simple</h2>
+      <p>Most of the review is written in the present simple. Why is this?</p>
+      <details class="mc1-wrev-hint"><summary>Sample answer</summary>
+        <p style="margin-top:8px;">To make the story seem more engaging and dramatic. It is often used when describing the plot of books, films, plays, etc.</p>
+      </details>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">5</span> Other verb forms</h2>
+      <p>Find an example of the present continuous, past simple, and a past modal form. Why are these forms used?</p>
+      <details class="mc1-wrev-hint"><summary>Examples from the model</summary>
+        <ol style="margin-top:8px;">
+          <li><strong>Present continuous:</strong> <em>A 12-year-old boy is cycling back to his house at night.</em> &mdash; general background before the main events begin.</li>
+          <li><strong>Past simple:</strong> <em>mothers made dinners, fathers went out to work</em> &mdash; real activities in the past.</li>
+          <li><strong>Past modal:</strong> <em>what the directors could have done to make Stranger Things a better viewing experience</em> &mdash; past possibility; the writer suggests little could be improved.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">6</span> Adverb collocations</h2>
+      <p>Find three adverb&ndash;adjective pairs and three adverb&ndash;verb pairs in the review. What effect do the adverbs have?</p>
+      <details class="mc1-wrev-hint"><summary>Model collocations</summary>
+        <p style="margin-top:8px;"><strong>Adverb + adjective:</strong> genuinely creepy, absolutely superb, hardly original</p>
+        <p><strong>Adverb + verb:</strong> constantly lurking, brilliantly combine, thoroughly entertained</p>
+        <p>Adverbs give emphasis and improve the overall style of the review.</p>
+      </details>
+    </section>
+
+    <section class="mc1-wrev-section" id="mc1-u2-review-ex7">
+      <h2><span class="num">7</span> Review adjectives</h2>
+      <p>Decide whether the adjectives below are positive or negative. Write <strong>+</strong> (positive) or <strong>&ndash;</strong> (negative) next to each adjective.</p>
+      <div class="mc1-adj-grid">
+        <div class="mc1-adj-row" data-adj="action-packed"><span>action-packed</span><input class="gap" maxlength="2" aria-label="action-packed" /></div>
+        <div class="mc1-adj-row" data-adj="clichéd"><span>clich&eacute;d</span><input class="gap" maxlength="2" aria-label="clichéd" /></div>
+        <div class="mc1-adj-row" data-adj="compelling"><span>compelling</span><input class="gap" maxlength="2" aria-label="compelling" /></div>
+        <div class="mc1-adj-row" data-adj="credible"><span>credible</span><input class="gap" maxlength="2" aria-label="credible" /></div>
+        <div class="mc1-adj-row" data-adj="entertaining"><span>entertaining</span><input class="gap" maxlength="2" aria-label="entertaining" /></div>
+        <div class="mc1-adj-row" data-adj="gripping"><span>gripping</span><input class="gap" maxlength="2" aria-label="gripping" /></div>
+        <div class="mc1-adj-row" data-adj="implausible"><span>implausible</span><input class="gap" maxlength="2" aria-label="implausible" /></div>
+        <div class="mc1-adj-row" data-adj="impressive"><span>impressive</span><input class="gap" maxlength="2" aria-label="impressive" /></div>
+        <div class="mc1-adj-row" data-adj="moving"><span>moving</span><input class="gap" maxlength="2" aria-label="moving" /></div>
+        <div class="mc1-adj-row" data-adj="overhyped"><span>overhyped</span><input class="gap" maxlength="2" aria-label="overhyped" /></div>
+        <div class="mc1-adj-row" data-adj="predictable"><span>predictable</span><input class="gap" maxlength="2" aria-label="predictable" /></div>
+        <div class="mc1-adj-row" data-adj="sentimental"><span>sentimental</span><input class="gap" maxlength="2" aria-label="sentimental" /></div>
+        <div class="mc1-adj-row" data-adj="stunning"><span>stunning</span><input class="gap" maxlength="2" aria-label="stunning" /></div>
+        <div class="mc1-adj-row" data-adj="tedious"><span>tedious</span><input class="gap" maxlength="2" aria-label="tedious" /></div>
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" data-act="check">Check</button>
+        <button type="button" data-act="reset">Clear</button>
+      </div>
+      <div class="gap-feedback" id="mc1-u2-review-ex7-fb" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="mc1-wrev-section" data-gap-ex id="mc1-u2-review-ex8">
+      <h2><span class="num">8</span> Review verbs</h2>
+      <p>Complete the sentences with the correct form of a verb from the box.</p>
+      <div class="mc1-verb-bank">
+        <span>advise</span><span>appreciate</span><span>discover</span><span>face</span><span>find</span><span>follow</span><span>gain</span><span>give</span><span>hire</span><span>open</span><span>overlook</span><span>rely</span><span>set</span><span>take</span><span>tell</span><span>watch</span>
+      </div>
+      <ol class="gr-list" style="list-style:decimal;padding-left:1.4rem;">
+        <li style="margin-bottom:12px;">The story <input class="gap" data-ans="opens" autocomplete="off" /> with hero Vikesh fighting his arch-rival, Ajay. What <input class="gap" data-ans="follows" autocomplete="off" /> is a series of flashbacks that reveal the reason for their mutual hatred.</li>
+        <li style="margin-bottom:12px;">It was interesting to <input class="gap" data-ans="discover|appreciate" autocomplete="off" /> more about Aisha&rsquo;s motives. As the story unfolds, you begin to <input class="gap" data-ans="find" autocomplete="off" /> why she regarded everyone as a threat.</li>
+        <li style="margin-bottom:12px;">Unfortunately, the film <input class="gap" data-ans="relies" autocomplete="off" /> too heavily on special effects rather than character development, so I would probably <input class="gap" data-ans="advise" autocomplete="off" /> viewers to give it a miss.</li>
+        <li style="margin-bottom:12px;"><input class="gap gap--cap" data-ans="Told|told" autocomplete="off" /> through the eyes of a young soldier named Jamie, the story is <input class="gap" data-ans="set" autocomplete="off" /> during the civil war.</li>
+        <li style="margin-bottom:12px;">Tom&rsquo;s attempt at an Australian accent was laughable. It would have been far better to <input class="gap" data-ans="hire" autocomplete="off" /> a genuine Australian actor to <input class="gap" data-ans="take" autocomplete="off" /> on the lead role.</li>
+        <li style="margin-bottom:12px;">The show is definitely worth <input class="gap" data-ans="watching" autocomplete="off" /> for the acting alone. Like most viewers, you will probably <input class="gap" data-ans="find" autocomplete="off" /> yourself binge watching the whole series.</li>
+        <li style="margin-bottom:12px;">It is possible to <input class="gap" data-ans="gain" autocomplete="off" /> a deeper understanding of what it was like to <input class="gap" data-ans="face" autocomplete="off" /> prejudice in those times.</li>
+        <li>It is hard to <input class="gap" data-ans="overlook" autocomplete="off" /> the holes in the plot; if the writers had <input class="gap" data-ans="given" autocomplete="off" /> more thought to story development, perhaps viewers would have been more convinced.</li>
+      </ol>
+      <div class="btn-row"><button type="button" data-act="check">Check</button><button type="button" data-act="reset">Clear</button></div>
+      <div class="gap-feedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">9</span> Using the sentences</h2>
+      <p>Which sentences in Exercise 8 could be used to &hellip; <em>(type sentence numbers, e.g. 1, 4)</em></p>
+      <div class="mc1-ex9-row"><span>a. give an overview of plot or theme?</span><input class="gap" id="mc1-ex9-a" placeholder="e.g. 1, 4" autocomplete="off" /></div>
+      <div class="mc1-ex9-row"><span>b. say what you have learned?</span><input class="gap" id="mc1-ex9-b" autocomplete="off" /></div>
+      <div class="mc1-ex9-row"><span>c. suggest what could have been better?</span><input class="gap" id="mc1-ex9-c" autocomplete="off" /></div>
+      <div class="mc1-ex9-row"><span>d. show whether or not you would recommend the series?</span><input class="gap" id="mc1-ex9-d" autocomplete="off" /></div>
+      <button type="button" class="part2-btn-check" id="mc1-u2-review-ex9-check" style="margin-top:10px;">Check</button>
+      <p class="gap-feedback" id="mc1-u2-review-ex9-fb" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">10</span> Your review</h2>
+      <p>Now write your own answer to the task in Exercise 2 in <strong>220&ndash;260 words</strong>.</p>
+      <details class="mc1-wrev-hint" open>
+        <summary>How to go about it</summary>
+        <p style="margin-top:8px;"><strong>Plan your review:</strong></p>
+        <ul>
+          <li>Choose and make notes about something you are very familiar with. In this case, it is a TV series, but for other reviews it may be a book, film, product or service.</li>
+          <li>Check that your notes address all the questions in the task.</li>
+          <li>For reviews of TV series, films and books, plan when you might use the present simple and continuous, and when it would be better to use past forms.</li>
+          <li>Think about the tone of your review. Readers tend to pay more attention to reviews that are balanced, or at least not too extreme.</li>
+        </ul>
+        <p><strong>Write your review:</strong></p>
+        <ul>
+          <li>Set your review out in four paragraphs.</li>
+          <li>Use an appropriate number of adverb&ndash;adjective and adverb&ndash;verb pairs.</li>
+          <li>Ensure you make your opinion clear. There is always an element of evaluation in a review &mdash; your readers need to know whether a TV series/film/book is worth seeing, or whether a product/service is worth using.</li>
+        </ul>
+      </details>
+      <textarea class="wep-write-area" id="mc1-u2-review-write" spellcheck="true" placeholder="Four paragraphs · set in the past · what you learned · how it could be better · recommendation · 220&ndash;260 words&hellip;"></textarea>
+      <p class="wep-wordcount" id="mc1-u2-review-wc">Words: <strong>0</strong> (target 220&ndash;260)</p>
+    </section>
+
+    <p class="hub" style="margin-top:16px;font-size:0.9rem;">
+      <a href="../index.html" class="back" style="display:inline-block;">&larr; Writing</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../../index.html" style="color:#5ec8f0;">Unit 2</a>
+    </p>
+  </main>
+
+  <script src="../../../../js/mastering-c1-gapfill.js"></script>
+  <script src="../../../../js/mc1-u2-writing-review.js"></script>
+  <script src="../../../../js/mastering-c1-live-tail.js"></script>
+</body>
+</html>

@@ -44,6 +44,12 @@
   if (!dataSrc && contextId === "unit9-p2-loch-ness-monster") {
     dataSrc = "published-unit9-p2-loch-ness-monster.json";
   }
+  if (!dataSrc && contextId === "mc1-u2-p2-toy-trends") {
+    dataSrc = "published-mc1-u2-toy-trends.json";
+  }
+  if (!dataSrc && contextId === "mc1-u2-p2-housework") {
+    dataSrc = "published-mc1-u2-housework.json";
+  }
   var backHref = String(boot.backHref || sp.get("back") || "").trim();
   var backLabel = String(
     boot.backLabel || (sp.get("backLabel") ? decodeURIComponent(sp.get("backLabel")) : "") || "Back"
@@ -686,7 +692,16 @@
 
   document.body.classList.add("part2-open-body");
   var courseSkin = String(boot.course || sp.get("course") || "").toLowerCase().trim();
-  if (courseSkin === "fce") document.body.classList.add("part2-open-fce-theme");
+  var mc1Skin =
+    String(boot.skin || "").toLowerCase() === "mc1" ||
+    document.body.classList.contains("mc1-part2-open");
+  if (mc1Skin) {
+    document.body.classList.add("mc1-part2-open");
+    if (boot.keepPageTitle !== false) boot.keepPageTitle = true;
+    if (boot.hideSubtitle !== false) boot.hideSubtitle = true;
+  } else if (courseSkin === "fce") {
+    document.body.classList.add("part2-open-fce-theme");
+  }
   document.title = docTitle;
 
   wireBackNav();
@@ -710,9 +725,11 @@
         if (elTask) elTask.innerHTML = "<p>" + esc(err) + "</p>";
         return;
       }
-      if (elSub) elSub.textContent = data.subtitle || "";
-      if (elH1 && data.title) elH1.textContent = data.title;
-      if (data.title) document.title = String(data.title);
+      if (elSub && !boot.hideSubtitle) elSub.textContent = data.subtitle || "";
+      if (!boot.keepPageTitle) {
+        if (elH1 && data.title) elH1.textContent = data.title;
+        if (data.title) document.title = String(data.title);
+      }
 
       if (hasGapCueRail(data)) {
         document.body.classList.add("part2-open--cue-rail");

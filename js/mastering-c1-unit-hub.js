@@ -1,5 +1,5 @@
 ﻿/**
- * Mastering C1 вЂ” unit hub: theme title + skill folder cards (empty until content lands).
+ * Mastering C1 unit hub: theme title + skill folder cards.
  */
 (function () {
   function folderIconHtml() {
@@ -30,6 +30,14 @@
 
   /** Skill folders that already have content: "unit:skill" -> relative href */
   var OPEN = {
+    "2:listening": "listening/index.html",
+    "2:reading": "reading/index.html",
+    "2:grammar": "grammar/index.html",
+    "2:speaking": "speaking/index.html",
+    "2:vocabulary": "vocabulary/index.html",
+    "2:uoe": "uoe/index.html",
+    "2:writing": "writing/index.html",
+    "2:pronunciation": "pronunciation/index.html",
     "1:speaking": "speaking/index.html",
     "1:vocabulary": "vocabulary/index.html",
     "1:pronunciation": "pronunciation/index.html",
@@ -67,7 +75,7 @@
         "<p>" +
         sk.hint +
         "</p>" +
-        '<span class="mc1-soon-badge">Folder В· coming soon</span>' +
+        '<span class="mc1-soon-badge">Folder \u00b7 coming soon</span>' +
         "</article>"
       );
     }).join("");
@@ -87,7 +95,7 @@
     if (titleEl) titleEl.textContent = "Unit " + u.n;
     if (themeEl) themeEl.textContent = u.title;
     if (blurbEl) blurbEl.textContent = u.blurb;
-    document.title = "Mastering C1 вЂ” Unit " + u.n + " В· " + u.title;
+    document.title = "Mastering C1 \u2014 Unit " + u.n + " \u00b7 " + u.title;
 
     renderNav(u.n);
     renderSkills(u.n);

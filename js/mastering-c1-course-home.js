@@ -1,5 +1,5 @@
 ﻿/**
- * Mastering C1 вЂ” home: player name + unit grid from MC1_UNITS.
+ * Mastering C1 home: player name + unit grid from MC1_UNITS.
  */
 (function () {
   var NAME_KEY = "masteringC1PlayerName";

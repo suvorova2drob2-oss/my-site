@@ -54,6 +54,12 @@
   if (!dataSrc && contextId === "unit2-uoe-another-world") {
     dataSrc = "published-unit2-another-world.json";
   }
+  if (!dataSrc && contextId === "mc1-u2-p1-daylight-saving") {
+    dataSrc = "published-mc1-u2-daylight-saving.json";
+  }
+  if (!dataSrc && contextId === "mc1-u2-p1-singing-city") {
+    dataSrc = "published-mc1-u2-singing-city.json";
+  }
   if (!dataSrc && contextId === "unit4-uoe-grudges") {
     dataSrc = "published-unit4-p1-grudges.json";
   }
@@ -157,8 +163,13 @@
   document.body.classList.add("part1-mc-body");
   /* CPE — палитра Levels / slate по умолчанию; `course=fce` оставляет «книжный» синий Mastering B2. */
   var courseSkin = String(boot.course || sp.get("course") || "").toLowerCase().trim();
-  if (courseSkin === "fce") document.body.classList.add("part1-mc-fce-theme");
-  else document.body.classList.add("part1-mc-cpe-theme");
+  if (String(boot.skin || "").toLowerCase() === "mc1") {
+    document.body.classList.add("mc1-part1-mc");
+  } else if (courseSkin === "fce") {
+    document.body.classList.add("part1-mc-fce-theme");
+  } else {
+    document.body.classList.add("part1-mc-cpe-theme");
+  }
   document.title = docTitle;
 
   function stripStudentOnlyAdminChrome() {
@@ -785,7 +796,15 @@
    */
   function renderExerciseLayout(data, cfg) {
     cfg.titleEl.textContent = data.title || "";
-    if (cfg.subtitleEl) cfg.subtitleEl.textContent = data.subtitle || "";
+    if (cfg.subtitleEl) {
+      if (boot.hideSubtitle) {
+        cfg.subtitleEl.textContent = "";
+        cfg.subtitleEl.hidden = true;
+      } else {
+        cfg.subtitleEl.hidden = false;
+        cfg.subtitleEl.textContent = data.subtitle || "";
+      }
+    }
     cfg.passageEl.innerHTML = passageToHtml(data);
     cfg.optsCol.innerHTML = "";
     var collect = !!cfg.collectState;

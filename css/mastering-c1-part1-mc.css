@@ -1,0 +1,220 @@
+/* Mastering C1 — Part 1 MC cloze (engine: part1-mc-cloze.css) */
+body.part1-mc-body.mc1-part1-mc {
+  font-family: Manrope, "Segoe UI", sans-serif;
+  padding: clamp(16px, 3vw, 24px);
+  --panel: rgba(18, 30, 40, 0.92);
+  --panel-soft: rgba(48, 78, 96, 0.38);
+  --line: rgba(130, 170, 180, 0.26);
+  --text: #e9f0f2;
+  --muted: #93a8b3;
+  --accent: #8fc9c0;
+  --ok: #5ee4a8;
+  --bad: #f87171;
+  --p1mc-body-bg:
+    radial-gradient(900px 480px at 8% -8%, rgba(70, 140, 160, 0.26), transparent 55%),
+    radial-gradient(700px 420px at 96% 6%, rgba(217, 201, 163, 0.07), transparent 50%),
+    linear-gradient(165deg, #12202b 0%, #0f1a22 45%, #0e1820 100%);
+  --p1mc-instr-bg: rgba(18, 54, 70, 0.38);
+  --p1mc-instr-text: #d3e0e4;
+  --p1mc-title-text: #d9c9a3;
+  --p1mc-example-line: #d3e0e4;
+  --p1mc-opts-col-bg: rgba(14, 24, 32, 0.72);
+  --p1mc-gap-block-bg: rgba(14, 24, 32, 0.55);
+  --p1mc-choice-label: #dcecee;
+  --p1mc-feedback-bg: rgba(14, 24, 32, 0.85);
+  --p1mc-feedback-text: #d3e0e4;
+  --p1mc-btn-muted: rgba(30, 45, 56, 0.9);
+  --p1mc-select-bg: rgba(8, 18, 24, 0.85);
+}
+
+body.mc1-part1-mc .part1-mc-page {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    145deg,
+    rgba(40, 66, 82, 0.5) 0%,
+    rgba(18, 30, 40, 0.94) 48%,
+    rgba(14, 24, 32, 0.97) 100%
+  );
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+  padding: clamp(18px, 2.5vw, 26px);
+}
+
+body.mc1-part1-mc .part1-mc-page .top h1 {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f0e6d0;
+}
+
+body.mc1-part1-mc .part1-mc-page .back {
+  color: #5ec8f0;
+}
+
+body.mc1-part1-mc .mc-text-col {
+  border-color: var(--line);
+  background: rgba(14, 24, 32, 0.55);
+}
+
+body.mc1-part1-mc .mc-opts-col {
+  border-color: var(--line);
+}
+
+body.mc1-part1-mc .btn-check {
+  background: rgba(143, 201, 192, 0.22);
+  color: #e9f0f2;
+  border: 1px solid rgba(143, 201, 192, 0.55);
+}
+
+body.mc1-part1-mc .btn-check:hover {
+  background: rgba(143, 201, 192, 0.32);
+}
+
+body.mc1-part1-mc .btn-reset {
+  background: var(--p1mc-btn-muted);
+  border: 1px solid var(--line);
+}
+
+body.mc1-part1-mc .mc1-p1-prelude {
+  max-width: none;
+  margin: 0 0 14px;
+  padding: 0;
+  color: #d3e0e4;
+  font-size: 0.9rem;
+}
+
+body.mc1-part1-mc .mc1-p1-prelude details {
+  margin: 0 0 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(143, 201, 192, 0.32);
+  background: rgba(18, 54, 70, 0.38);
+  padding: 0 12px 8px;
+}
+
+body.mc1-part1-mc .mc1-p1-prelude summary {
+  color: #8fc9c0;
+  padding: 8px 0;
+}
+
+body.mc1-part1-mc .mc1-uoe-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d9c9a3;
+  margin: 0 0 10px;
+}
+
+body.mc1-part1-mc .part1-mc-page .subtitle:empty,
+body.mc1-part1-mc .part1-mc-page .subtitle[hidden] {
+  display: none;
+  margin: 0;
+}
+
+/* Mastering C1: one column — full passage, options below (no cramped split + inner scroll). */
+body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-layout {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-resizer {
+  display: none;
+}
+
+body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-text-col,
+body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-opts-col {
+  grid-column: 1;
+}
+
+body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-text-col .passage {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-opts-col {
+  max-height: none;
+  overflow: visible;
+  margin-top: 0;
+}
+
+body.mc1-part1-mc .mc1-p1-speak-fold {
+  margin: 0 0 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(233, 167, 127, 0.35);
+  background: rgba(120, 53, 15, 0.18);
+  font-size: 0.9rem;
+  color: #fde8d8;
+}
+
+body.mc1-part1-mc .mc1-p1-speak-fold summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  font-weight: 800;
+  color: #e9a77f;
+  list-style: none;
+}
+
+body.mc1-part1-mc .mc1-p1-speak-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+body.mc1-part1-mc .mc1-p1-speak-fold .inner {
+  padding: 0 12px 10px;
+  line-height: 1.5;
+}
+
+body.mc1-part1-mc .mc1-p1-speak-fold .speak {
+  color: #e9a77f;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-right: 4px;
+}
+
+body.mc1-part1-mc .mc1-ex3-block {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(143, 201, 192, 0.28);
+  background: rgba(14, 24, 32, 0.55);
+  color: #dcecee;
+  font-size: 0.9rem;
+}
+
+body.mc1-part1-mc .mc1-ex3-block h2 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.05rem;
+  color: #fde68a;
+  margin: 0 0 10px;
+}
+
+body.mc1-part1-mc .mc1-ex3-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 560px) {
+  body.mc1-part1-mc .mc1-ex3-row {
+    grid-template-columns: 2rem 1fr;
+  }
+  body.mc1-part1-mc .mc1-ex3-row select {
+    grid-column: 1 / -1;
+  }
+}
+
+body.mc1-part1-mc .mc1-ex3-block .part2-btn-check {
+  background: rgba(143, 201, 192, 0.22);
+  color: #e9f0f2;
+  border: 1px solid rgba(143, 201, 192, 0.55);
+}
+
+body.mc1-part1-mc .mc1-ex3-block .part2-btn-reset {
+  background: rgba(30, 45, 56, 0.85);
+  border: 1px solid var(--line);
+  color: var(--text);
+}

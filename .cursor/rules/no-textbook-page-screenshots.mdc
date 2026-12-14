@@ -1,0 +1,42 @@
+---
+description: HARD — never ship textbook page screenshots; type content in HTML/JS instead.
+alwaysApply: true
+---
+
+# No textbook page screenshots (HARD)
+
+The maintainer has said this repeatedly: **do not put scans or screenshots of coursebook pages on learner-facing pages.**
+
+**Zero tolerance.** If the user sends a photo of the book, your job is **transcription into HTML/JS**, not `<img src="…">` of that photo.
+
+This is separate from `coursebook-text-fidelity-screenshots.mdc` (how to **transcribe** text). This rule is about **what may appear on screen**.
+
+## Forbidden (NEVER)
+
+1. **`<img>` or `background-image`** of a photographed/flattened SB or WB page — including crops that still show printed instructions, exercise numbers, word boxes, rubrics, or layout chrome from the book.
+2. **Leaving a page-scan file in `img/` and linking it** (e.g. `generations-infographic.png`, `trees-seasons.png`, `speak2-change.png`). **Unlink** even if the file remains on disk.
+3. **“Hero” or decorative images** whose purpose is to avoid typing Ex. 1–N — if the scan carries teaching content, **type it** in markup or data files instead.
+4. **Duplicate content**: same SPEAK/rubric visible as HTML **and** again inside an image.
+5. **Composite PNGs** that bundle multiple book photos + headings (e.g. `speak-photos-1-2.png`) **if** they include readable book typography; prefer **separate** photo files per still, under collapsed `<details>`.
+
+## Allowed
+
+1. **Verbatim text** in HTML, JS packs, JSON — per coursebook fidelity rules.
+2. **Isolated stock/course photos** (people, objects, scenes) **only** when they are **not** page scans — no visible book typography around them.
+3. **Optional photos** for SPEAK / long turn: **inside collapsed `<details>`** by default; **no printed task text in the image**.
+4. **Publisher-provided separate image files** (individual JPG/PNG per photo from the book’s digital pack) — use those, not a photo of the open book.
+5. **Diagrams you redraw** in HTML/CSS/SVG with the same labels as the book (e.g. generation infographic as typed blocks).
+
+## Agent checklist (before finishing any page)
+
+- [ ] Run `grep -r "<img" mastering-c1/` (and paths you edited) — **no** new page scans.
+- [ ] Infographics / tables from the book → **HTML/CSS** (lists, tables, `concept-box`), not PNG of the spread.
+- [ ] SPEAK and long rubrics are **text**, not inside images.
+- [ ] If user supplies a screenshot: **transcribe** into data/HTML; **do not** wire it as the exercise UI.
+- [ ] Hub tiles: **one tile per exercise**, not a separate “audioscript only” tile unless the user explicitly asks.
+
+**If you already linked a scan:** remove the `<img>` / `background-image` in the same task; replace with typed markup.
+
+## When unsure
+
+**Omit the image** and keep the exercise fully workable in text. Ask for a clean single-photo asset only if the book task truly requires a picture.
