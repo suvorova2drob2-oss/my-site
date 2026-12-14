@@ -28,7 +28,7 @@ body.part1-mc-body.mc1-part1-mc {
 }
 
 body.mc1-part1-mc .part1-mc-page {
-  width: min(920px, 100%);
+  width: min(1080px, 100%);
   margin: 0 auto;
   border-radius: 22px;
   border: 1px solid var(--line);
@@ -113,31 +113,46 @@ body.mc1-part1-mc .part1-mc-page .subtitle[hidden] {
   margin: 0;
 }
 
-/* Mastering C1: one column — full passage, options below (no cramped split + inner scroll). */
-body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-layout {
-  grid-template-columns: 1fr;
-  gap: 18px;
+/* Desktop: exam-style split — passage left, A–D options right (resizable). */
+@media (min-width: 881px) {
+  body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-layout {
+    --mc-opts: 44%;
+    align-items: stretch;
+  }
+
+  body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-text-col .passage {
+    max-height: calc(100vh - 130px);
+  }
+
+  body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-opts-col {
+    max-height: calc(100vh - 130px);
+    position: sticky;
+    top: 10px;
+    align-self: start;
+  }
+
+  body.part1-mc-body.mc1-part1-mc .part1-mc-page .gap-block {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(130, 170, 180, 0.15);
+  }
+
+  body.part1-mc-body.mc1-part1-mc .part1-mc-page .gap-block:last-child {
+    border-bottom: none;
+  }
 }
 
-body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-resizer {
-  display: none;
-}
+/* Narrow: stack (engine default) — options under text. */
+@media (max-width: 880px) {
+  body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-text-col .passage {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
 
-body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-text-col,
-body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-opts-col {
-  grid-column: 1;
-}
-
-body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-text-col .passage {
-  position: static;
-  max-height: none;
-  overflow: visible;
-}
-
-body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-opts-col {
-  max-height: none;
-  overflow: visible;
-  margin-top: 0;
+  body.part1-mc-body.mc1-part1-mc .part1-mc-page .mc-opts-col {
+    max-height: none;
+    overflow: visible;
+  }
 }
 
 body.mc1-part1-mc .mc1-p1-speak-fold {
