@@ -89,7 +89,8 @@
     var phrases = st.phrases;
     if (taskId === "roulette") {
       var ph = shuffle(phrases).slice(0, 5);
-      var sit = shuffle(SITUATIONS);
+      var sitPool = d.situations && d.situations.length ? d.situations : SITUATIONS;
+      var sit = shuffle(sitPool);
       return ph.map(function (p, i) {
         return {
           phase: "Round " + (i + 1) + " / " + ph.length,

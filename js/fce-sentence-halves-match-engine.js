@@ -54,10 +54,11 @@
    */
   function mount(opts) {
     opts = opts || {};
+    var pairsSelector = opts.pairsRoot || opts.rowsRoot;
     var pairsRoot =
-      typeof opts.pairsRoot === "string"
-        ? document.querySelector(opts.pairsRoot)
-        : opts.pairsRoot;
+      typeof pairsSelector === "string"
+        ? document.querySelector(pairsSelector)
+        : pairsSelector;
     var bankRoot =
       typeof opts.bankRoot === "string"
         ? document.querySelector(opts.bankRoot)

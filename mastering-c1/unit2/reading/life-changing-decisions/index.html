@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering C1 &middot; Unit 2 &middot; How to make life-changing decisions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/fce-reading-part7-shell.css?v=mc1-r8life" />
+  <link rel="stylesheet" href="../../../../css/mastering-b2-back-link.css" />
+  <style>
+    body.mc1-r8-page { font-family: Manrope, "Segoe UI", sans-serif; font-size: 16px; }
+    body.mc1-r8-page .app-header { padding: 0.3rem clamp(12px, 2vw, 20px) 0.4rem; }
+    body.mc1-r8-page .app-header-top { margin-bottom: 0.15rem; }
+    body.mc1-r8-page .app-header-top .app-reading-title {
+      margin: 0;
+      text-align: right;
+      font-size: 0.86rem;
+      line-height: 1.25;
+      color: var(--accent);
+    }
+    body.mc1-r8-page .app-header .rubric {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.3;
+    }
+    .mc1-r8-kicker {
+      display: block;
+      margin: 0 0 0.35rem;
+      font-family: var(--reader, Georgia, serif);
+      font-size: 1.12rem;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      color: var(--ink, #2a241c);
+      text-transform: uppercase;
+    }
+    @media (max-width: 719px) {
+      body.mc1-r8-page .app-header-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      body.mc1-r8-page .app-header-top .app-reading-title {
+        text-align: left;
+        font-size: 0.8rem;
+      }
+      body.mc1-r8-page .mc1-r8-kicker {
+        font-size: 1rem;
+        letter-spacing: 0.02em;
+      }
+    }
+    @media (min-width: 980px) {
+      .questions-sidebar { top: 0.65rem; }
+    }
+  </style>
+</head>
+<body class="mc1-r8-page">
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="app-header-top">
+        <div class="app-header-nav">
+          <a class="back" href="../index.html">&larr; Unit 2 Reading</a>
+        </div>
+        <p class="app-reading-title"><strong>Part 8</strong> &middot; How to make life-changing decisions</p>
+      </div>
+      <p class="rubric">Questions <strong>1&ndash;10</strong> &mdash; choose people <strong>A&ndash;D</strong> (may repeat).</p>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="layout">
+      <div class="texts-column" id="texts-column">
+        <p class="texts-lead" id="texts-lead"></p>
+        <div class="mobile-tabs"><div class="tab-strip" id="tab-strip" role="tablist"></div></div>
+        <div id="passages-root"></div>
+      </div>
+      <aside class="questions-sidebar" id="questions-sidebar">
+        <p class="sidebar-title" id="sidebar-title"></p>
+        <p class="sidebar-hint" id="sidebar-hint">All <strong>10</strong> answers stay here while you read <strong>A&ndash;D</strong>.</p>
+        <div id="questions-root"></div>
+        <div class="actions">
+          <button type="button" class="btn-submit" id="btn-submit" disabled>Check answers</button>
+          <button type="button" class="btn-reset" id="btn-reset">Try again</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../../../../js/mc1-u2-reading-life-changing-data.js?v=mc1-r8-life1"></script>
+  <script src="../../../../js/cpe-reading-part7-matching-engine.js"></script>
+  <script>
+(function () {
+  var pack = window.MC1_U2_READING_LIFE_CHANGING_PACK;
+  if (!pack || !window.CPE_READING_PART7) return;
+
+  var leadEl = document.getElementById("texts-lead");
+  if (leadEl) {
+    var parts = [];
+    if (pack.articleTitle) {
+      parts.push(
+        '<span class="mc1-r8-kicker">' +
+          pack.articleTitle.replace(/<[^>]+>/g, "") +
+          "</span>"
+      );
+    }
+    if (pack.articleSubtitle) {
+      parts.push("<span>" + pack.articleSubtitle + "</span>");
+    }
+    if (pack.lead) {
+      parts.push("<span>" + pack.lead + "</span>");
+    }
+    leadEl.innerHTML = parts.join("<br><br>");
+  }
+  document.getElementById("sidebar-title").textContent = pack.sidebarTitle || "";
+
+  var hint = document.getElementById("sidebar-hint");
+  if (hint && window.matchMedia("(max-width: 979px)").matches) {
+    hint.textContent =
+      "Swipe A\u2013D above, then scroll down for all 10 answers.";
+  }
+
+  CPE_READING_PART7.mountPage({ pack: pack });
+})();
+  </script>
+  <script src="../../../../js/mastering-c1-live-tail.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /**
  * Mastering C1 · Unit 1 · Reading Part 5 — "A long way to the top"
  * Passage + questions transcribed from the coursebook scan.
- * NOTE: `correct` was worked out from the text (no printed key supplied) — verify against the book key.
+ * Answer key: Student's Book Ex. 2 (Q1–Q6).
  */
 window.MC1_U1_READING_LONG_WAY = {
   title: "A long way to the top",
@@ -77,7 +77,7 @@ window.MC1_U1_READING_LONG_WAY = {
     }
   ],
 
-  correct: ["B", "C", "A", "D", "A", "A"],
+  correct: ["B", "C", "C", "D", "A", "A"],
 
   hunts: [
     {
@@ -102,9 +102,10 @@ window.MC1_U1_READING_LONG_WAY = {
       prompt: "Q3 focus: paragraph 3 \u2014 why the Esquire interview is mentioned.",
       paragraphIndex: 2,
       chunks: [
-        { text: "Honnold is constantly being pressed about what drives him to attempt the seemingly impossible", sol: "e", why: "The common question he is always asked." },
-        { text: "The Esquire interviewer cannot help but ask the same.", sol: "e", why: "The interview is an example of that question being asked again." },
-        { text: "Honnold wonders whether people have possibly read too much into \u2018Because it is there\u2019", sol: "d", why: "His view on the quote \u2014 not the writer\u2019s reason for mentioning the interview." }
+        { text: "If you believe, as I do, that Mallory\u2019s statement was profound, then the question Honnold throws back to the interviewer querying the reason for doing anything challenging seems only to paraphrase it.", sol: "e", why: "The writer suggests Honnold\u2019s reply echoes Mallory\u2019s outlook (C)." },
+        { text: "Yet, like Mallory, Honnold is constantly being pressed about what drives him to attempt the seemingly impossible.", sol: "e", why: "Links the two climbers and the same fundamental question." },
+        { text: "Honnold wonders whether people have possibly read too much into \u2018Because it is there\u2019", sol: "d", why: "Honnold\u2019s throwaway-remark idea \u2014 not the writer\u2019s purpose here." },
+        { text: "The Esquire interviewer cannot help but ask the same.", sol: "d", why: "Example of a repeated question \u2014 closer to distractor A than to C." }
       ]
     },
     {

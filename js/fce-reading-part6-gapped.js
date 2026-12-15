@@ -11,6 +11,15 @@
   var LETTERS = ["A", "B", "C", "D", "E", "F", "G"];
   var PLACEHOLDER = "\u2014 choose \u2014";
 
+  function bankLetters(pack) {
+    var fromPack = (pack.options || [])
+      .map(function (o) {
+        return String(o.letter || "").trim().toUpperCase();
+      })
+      .filter(Boolean);
+    return fromPack.length ? fromPack : LETTERS.slice();
+  }
+
   function esc(s) {
     return String(s || "")
       .replace(/&/g, "&amp;")
@@ -384,13 +393,18 @@
           if (pack.extraExplain) {
             html += '<div class="fce-r6-fb-extra">' + pack.extraExplain + "</div>";
           } else {
-            var unused = LETTERS.filter(function (L) {
+            var unused = bankLetters(pack).filter(function (L) {
               return picks.indexOf(L) < 0;
             });
             if (unused.length === 1) {
               html +=
                 '<div class="fce-r6-fb-extra">Unused sentence (extra option): <strong>' +
                 esc(unused[0]) +
+                "</strong>.</div>";
+            } else if (unused.length > 1) {
+              html +=
+                '<div class="fce-r6-fb-extra">Unused sentences: <strong>' +
+                esc(unused.join(", ")) +
                 "</strong>.</div>";
             }
           }
@@ -410,12 +424,12 @@
                 (good ? "OK" : "Key: " + pack.key[n] + " (you: " + v + ")")
             );
           });
-          var unusedSimple = LETTERS.filter(function (L) {
+          var unusedSimple = bankLetters(pack).filter(function (L) {
             return picks.indexOf(L) < 0;
           });
           var extraNote =
-            unusedSimple.length === 1
-              ? " <strong>Extra (unused):</strong> " + unusedSimple[0] + "."
+            unusedSimple.length >= 1
+              ? " <strong>Extra (unused):</strong> " + unusedSimple.join(", ") + "."
               : "";
           fb.innerHTML =
             (ok === gapIds.length

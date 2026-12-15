@@ -224,12 +224,12 @@
     };
   }
 
-  function buildGrouped(source) {
+  function buildGrouped(source, groups, seasonNum) {
     var byId = {};
     source.forEach(function (s) {
       byId[s.id] = s;
     });
-    return LESSON_GROUPS.map(function (g) {
+    return (groups || []).map(function (g) {
       var olds = g.from
         .map(function (id) {
           return byId[id];
@@ -247,7 +247,7 @@
       });
       return {
         id: g.id,
-        season: 1,
+        season: seasonNum || g.season || 1,
         num: g.num,
         title: g.title,
         icon: g.icon,
@@ -260,7 +260,10 @@
     });
   }
 
-  SESSIONS = buildGrouped(SESSIONS);
+  var SEASON2_GROUPS = global.INSIDEOUT_SEASON2_GROUPS || [];
+  SESSIONS = buildGrouped(SESSIONS, LESSON_GROUPS, 1).concat(
+    buildGrouped(SESSIONS, SEASON2_GROUPS, 2)
+  );
 
   var SESSION_ID_ALIASES = {
     s01e04: "s01e01",
@@ -270,12 +273,10 @@
     s01e08: "s01e03",
     s01e09: "s01e03",
     s01e10: "s01e03",
-    s02e01: "s01e02",
-    s02e02: "s01e02",
-    s02e03: "s01e02",
-    s02e04: "s01e03",
-    s02e05: "s01e03",
-    s02e06: "s01e03",
+    s02e01: "s02L01",
+    s02e01a: "s02L01",
+    s02e01b: "s02L01",
+    s02e02: "s02L01",
   };
 
   function getSession(id) {
@@ -287,9 +288,9 @@
   }
 
   function getSessionsBySeason(season) {
-    if (Number(season) === 2) return [];
+    var sn = Number(season) === 2 ? 2 : 1;
     return SESSIONS.filter(function (s) {
-      return (s.season || 1) === 1;
+      return (s.season || 1) === sn;
     });
   }
 
@@ -350,5 +351,7 @@
   global.INSIDEOUT_WORKSHOP_getSession = getSession;
   global.INSIDEOUT_WORKSHOP_getSessionsBySeason = getSessionsBySeason;
   global.INSIDEOUT_WORKSHOP_buildFlow = buildFlow;
-  global.INSIDEOUT_PART2_READY = false;
+  if (typeof global.INSIDEOUT_PART2_READY === "undefined") {
+    global.INSIDEOUT_PART2_READY = SEASON2_GROUPS.length > 0;
+  }
 })(typeof window !== "undefined" ? window : globalThis);

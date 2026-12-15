@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering C1 — Writing Part 2 · Report (Workbook)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-b2-back-link.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-c1-gapfill.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-b2-flip-deck.css" />
+  <style>
+    body { background: #121c24; margin: 0; }
+    .mc1-wrev-page { max-width: 56rem; margin: 0 auto; padding: 16px 18px 40px; color: #dcecee; font-family: Manrope, "Segoe UI", sans-serif; }
+    .mc1-wrev-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
+    .mc1-wrev-top h1 { font-family: Fraunces, Georgia, serif; font-size: 1.35rem; margin: 6px 0 0; color: #f0e6d0; }
+    .mc1-wrev-kicker { font-size: 0.82rem; color: #8fc9c0; font-weight: 700; }
+    .mc1-wrev-section { margin-bottom: 22px; padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(143, 201, 192, 0.28); background: rgba(14, 24, 32, 0.55); }
+    .mc1-wrev-section h2 { font-family: Fraunces, Georgia, serif; font-size: 1.05rem; color: #fde68a; margin: 0 0 10px; }
+    .mc1-wrev-section h2 .num { color: #e9a77f; margin-right: 6px; }
+    .mc1-wrev-section p, .mc1-wrev-section li { font-size: 0.95rem; line-height: 1.58; }
+    details.mc1-wrev-hint summary { cursor: pointer; font-weight: 800; color: #8fc9c0; }
+    details.mc1-wrev-hint { margin-top: 10px; font-size: 0.92rem; line-height: 1.55; }
+    .mc1-task-box {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(143, 201, 192, 0.35);
+      background: rgba(8, 14, 20, 0.65);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+    .mc1-concept-box {
+      display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px 12px; margin: 10px 0;
+      border-radius: 10px; background: rgba(217, 201, 163, 0.1); border: 1px solid rgba(217, 201, 163, 0.22);
+      font-size: 0.88rem;
+    }
+    .mc1-reflect-hint {
+      margin: 12px 0 10px;
+      font-size: 0.9rem;
+      color: #9ab0b8;
+      line-height: 1.45;
+    }
+    #mc1-u3-report-ex1-deck .mb2-flip-stage { margin-top: 4px; }
+    .mc1-review-card {
+      margin-top: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(143, 201, 192, 0.35);
+      background: rgba(8, 14, 20, 0.65);
+      overflow: hidden;
+    }
+    .mc1-review-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(143, 201, 192, 0.25);
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1rem;
+      color: #f0e6d0;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .mc1-review-body {
+      padding: 16px 18px;
+      font-family: Literata, Georgia, serif;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #e8f0f2;
+    }
+    .mc1-review-body p { margin: 0 0 14px; }
+    .mc1-head-gap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin: 0 0 10px;
+      font-family: Manrope, sans-serif;
+      font-size: 0.88rem;
+    }
+    .mc1-head-gap input.gap { max-width: 14rem; font-weight: 700; }
+    .mc1-useful-lang {
+      display: grid;
+      gap: 12px;
+      margin: 14px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(107, 114, 128, 0.2);
+      border: 1px solid rgba(156, 163, 175, 0.3);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    @media (min-width: 640px) {
+      .mc1-useful-lang { grid-template-columns: 1fr 1fr; }
+    }
+    .mc1-useful-lang h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: #9ca3af; margin: 0 0 8px; }
+    .mc1-useful-lang ul { margin: 0; padding-left: 1.1rem; }
+    .mc1-howto {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(94, 180, 220, 0.35);
+      background: rgba(18, 48, 70, 0.45);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .mc1-howto h3 { margin: 0 0 8px; font-size: 0.95rem; color: #7dd3fc; }
+    .mc1-howto ul { margin: 0; padding-left: 1.15rem; }
+    .wep-write-area {
+      width: 100%;
+      min-height: 240px;
+      border-radius: 12px;
+      border: 1px solid rgba(143, 201, 192, 0.35);
+      background: rgba(8, 14, 20, 0.75);
+      color: #eaf1f3;
+      font: inherit;
+      padding: 12px 14px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .wep-wordcount { font-size: 0.88rem; color: #9bb0d3; margin-top: 8px; }
+    .wep-wordcount.in-range { color: #36d399; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn-row button {
+      font-family: Manrope, sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 201, 192, 0.4);
+      background: rgba(18, 54, 70, 0.6);
+      color: #e9f0f2;
+      cursor: pointer;
+    }
+    .mc1-ex4-list { margin: 0; padding-left: 1.25rem; line-height: 1.65; font-size: 0.93rem; }
+    .mc1-ex4-list u { text-decoration: underline; text-underline-offset: 3px; color: #f9d4a0; }
+    .gap { max-width: 11rem; }
+  </style>
+</head>
+<body class="mc1-ex">
+  <main class="mc1-wrev-page">
+    <header class="mc1-wrev-top">
+      <div>
+        <p class="mc1-wrev-kicker">Workbook &middot; Unit 3 &middot; Writing &middot; Part 2</p>
+        <h1>Report</h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Writing</a>
+    </header>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">1</span> Task analysis</h2>
+      <p>Read the following Writing Part 2 task. Answer the questions.</p>
+      <div class="mc1-task-box">
+        <p style="margin:0;">
+          Your employer or educational institution recently sent you to attend a week-long training course on improving your information-gathering skills. You have been asked to write a report for the senior management in your organisation to identify the benefits and drawbacks of the course you attended and to explain whether you would recommend sending a large group of colleagues to attend the same course.
+        </p>
+      </div>
+      <p>Write your <strong>report</strong> in <strong>220&ndash;260</strong> words in an appropriate style.</p>
+      <div class="mc1-concept-box" aria-label="Possible report categories">
+        <span>benefits</span><span>content</span><span>course name</span><span>dates</span><span>drawbacks</span><span>duration</span><span>location</span><span>objectives</span><span>participants</span><span>potential improvements</span><span>price and other costs</span><span>relevance</span><span>trainers</span>
+      </div>
+      <p class="mc1-reflect-hint">
+        Think about each question using the task and the box above. Then <strong>flip</strong> for Teacher&rsquo;s Book notes
+        (<strong>Previous / Next</strong> for questions <strong>1&ndash;4</strong>).
+      </p>
+      <div id="mc1-u3-report-ex1-deck" aria-label="Task analysis flip cards"></div>
+    </section>
+
+    <section class="mc1-wrev-section" id="mc1-u3-report-ex2">
+      <h2><span class="num">2</span> Model answer &mdash; section headings</h2>
+      <p>Read the model answer. Write a suitable section heading in each gap (1&ndash;5).</p>
+      <div class="mc1-review-card">
+        <div class="mc1-review-head">REPORT ON INFORMATION-GATHERING TRAINING</div>
+        <div class="mc1-review-body">
+          <p>This report aims to ascertain whether the training course that I attended recently, &lsquo;Information gathering in the 21st century&rsquo;, was an effective use of time and money, and whether it would be worth sending other members of staff on the same course.</p>
+
+          <div class="mc1-head-gap"><strong>(1)</strong> <input class="gap" id="u3-h-1" autocomplete="off" spellcheck="false" aria-label="Heading 1" placeholder="Section heading" /></div>
+          <p>The five-day course took place in a luxurious hotel in the Lake District. The course cost &pound;1,000 per participant, with additional costs, including accommodation, meals and transport, coming to &pound;600.</p>
+
+          <div class="mc1-head-gap"><strong>(2)</strong> <input class="gap" id="u3-h-2" autocomplete="off" spellcheck="false" aria-label="Heading 2" placeholder="Section heading" /></div>
+          <p>The course provided generally useful and up-to-date guidance. The workshops were professionally organised, and the trainers were extremely knowledgeable. Despite not all content being relevant, I felt that there were many valuable takeaways that I could implement on my return to work.</p>
+
+          <div class="mc1-head-gap"><strong>(3)</strong> <input class="gap" id="u3-h-3" autocomplete="off" spellcheck="false" aria-label="Heading 3" placeholder="Section heading" /></div>
+          <p>An unexpected benefit of the course was the ability to network with other participants and to learn from their experiences. Although it is impossible to quantify the value of networking with like-minded professionals, I consider this to be a major benefit of the course.</p>
+
+          <div class="mc1-head-gap"><strong>(4)</strong> <input class="gap" id="u3-h-4" autocomplete="off" spellcheck="false" aria-label="Heading 4" placeholder="Section heading" /></div>
+          <p>The principal drawback of the course was that it entailed a week away from my regular duties, which was rather disruptive. Also, as I had to work in the evenings, I was unable to take advantage of the spectacular location.</p>
+
+          <div class="mc1-head-gap"><strong>(5)</strong> <input class="gap" id="u3-h-5" autocomplete="off" spellcheck="false" aria-label="Heading 5" placeholder="Section heading" /></div>
+          <p>I believe that this course would benefit most of our employees. It could be made significantly more cost-effective by holding it in our own office or online. However, we would lose the considerable, intangible benefits of networking. I would therefore recommend sending other employees to attend the course in the same location.</p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" data-act="check">Check</button>
+        <button type="button" data-act="reset">Clear</button>
+      </div>
+      <p class="gap-feedback" id="mc1-u3-report-ex2-fb" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">3</span> Introducing opinions</h2>
+      <p>Underline five phrases for introducing opinions in the model answer.</p>
+      <details class="mc1-wrev-hint">
+        <summary>Phrases to find (after you try)</summary>
+        <ul style="margin:10px 0 0;padding-left:1.2rem;">
+          <li><em>I felt that there were &hellip;</em></li>
+          <li><em>I consider this to be a major benefit.</em></li>
+          <li><em>The principal drawback of the course was that &hellip;</em></li>
+          <li><em>I believe that this course would benefit &hellip;</em></li>
+          <li><em>I would therefore recommend &hellip;</em></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="mc1-wrev-section" id="mc1-u3-report-ex4">
+      <h2><span class="num">4</span> Formal alternatives</h2>
+      <p>Replace the underlined words in the following extracts with the alternatives from the box.</p>
+      <div class="mc1-concept-box">
+        <span>determine</span><span>employ</span><span>further</span><span>immeasurable</span><span>inconvenient</span><span>necessitated</span><span>practical ideas</span><span>substantial</span><span>well informed</span>
+      </div>
+      <ol class="mc1-ex4-list">
+        <li style="margin-bottom:12px;">This report aims to <u>ascertain</u> whether. <input class="gap" id="u3-r4-1" autocomplete="off" spellcheck="false" aria-label="4.1" /></li>
+        <li style="margin-bottom:12px;">The course cost &pound;1,000 per participant, with <u>additional</u> costs coming to &pound;600. <input class="gap" id="u3-r4-2" autocomplete="off" spellcheck="false" aria-label="4.2" /></li>
+        <li style="margin-bottom:12px;">The trainers were extremely <u>knowledgeable</u>. <input class="gap" id="u3-r4-3" autocomplete="off" spellcheck="false" aria-label="4.3" /></li>
+        <li style="margin-bottom:12px;">There were many valuable <u>takeaways</u> that I could <u>implement</u> on my return to work. <input class="gap" id="u3-r4-4a" autocomplete="off" spellcheck="false" aria-label="4.4a" /> <input class="gap" id="u3-r4-4b" autocomplete="off" spellcheck="false" aria-label="4.4b" /></li>
+        <li style="margin-bottom:12px;">It <u>entailed</u> a week away from my regular duties, which was rather <u>disruptive</u>. <input class="gap" id="u3-r4-5a" autocomplete="off" spellcheck="false" aria-label="4.5a" /> <input class="gap" id="u3-r4-5b" autocomplete="off" spellcheck="false" aria-label="4.5b" /></li>
+        <li>However, we would lose the <u>considerable</u>, <u>intangible</u> benefits of networking. <input class="gap" id="u3-r4-6a" autocomplete="off" spellcheck="false" aria-label="4.6a" /> <input class="gap" id="u3-r4-6b" autocomplete="off" spellcheck="false" aria-label="4.6b" /></li>
+      </ol>
+      <div class="btn-row">
+        <button type="button" data-act="check">Check</button>
+        <button type="button" data-act="reset">Clear</button>
+      </div>
+      <p class="gap-feedback" id="mc1-u3-report-ex4-fb" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">5</span> Exam task</h2>
+      <p>Complete the following exam task. Use the tip boxes below to help you.</p>
+      <div class="mc1-howto">
+        <h3>How to go about it</h3>
+        <ul>
+          <li>Read the task carefully. Make sure you know what you need to include in your report.</li>
+          <li>Think about the target reader: what do they need to learn? What do they already know?</li>
+          <li>Invent some information, but keep it simple. Don&rsquo;t waste time inventing names and details.</li>
+          <li>Use section headings to organise your report.</li>
+          <li>Use formal language: <em>I consider</em> or <em>I believe</em> instead of <em>I think</em>.</li>
+        </ul>
+      </div>
+      <div class="mc1-task-box">
+        <p style="margin:0;">
+          You work at a college and were recently sent on a fact-finding mission to visit a potential partner college in another country. Your objective was to determine if the other college would be a suitable partner and to identify any areas of concern. You have been asked to write a short report on your trip to say what you learnt and what course of action you recommend as a result.
+        </p>
+      </div>
+      <p>Write your <strong>report</strong> in <strong>220&ndash;260</strong> words in an appropriate style.</p>
+
+      <div class="mc1-useful-lang">
+        <div>
+          <h3>Introducing a report</h3>
+          <ul>
+            <li><em>The aim/purpose of this report is to &hellip;</em></li>
+            <li><em>This report aims to &hellip;</em></li>
+          </ul>
+          <h3 style="margin-top:12px;">Presenting benefits and drawbacks</h3>
+          <ul>
+            <li><em>An unexpected benefit was &hellip;</em></li>
+            <li><em>I consider this to be a major benefit.</em></li>
+            <li><em>The principal drawback was that &hellip;</em></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Making suggestions and recommendations</h3>
+          <ul>
+            <li><em>It could be made significantly more cost-effective by &hellip;</em></li>
+            <li><em>However, this would come at the expense of &hellip;</em></li>
+            <li><em>I would therefore recommend &hellip;</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <label for="mc1-u3-report-write" class="sr-only" style="position:absolute;left:-9999px;">Your report</label>
+      <textarea class="wep-write-area" id="mc1-u3-report-write" placeholder="Write your report here&hellip;" spellcheck="true"></textarea>
+      <p class="wep-wordcount" id="mc1-u3-report-wc" aria-live="polite">0 words (target 220&ndash;260)</p>
+
+      <details class="mc1-wrev-hint" style="margin-top:14px;">
+        <summary>Sample answer (Teacher&rsquo;s Book &middot; 260 words)</summary>
+        <div style="display:block;margin-top:10px;font-family:Literata,Georgia,serif;font-size:0.92rem;line-height:1.65;color:#d4e8e4;">
+          <p style="margin:0 0 10px;"><strong>Report on fact-finding trip to the UK</strong></p>
+          <p style="margin:0 0 10px;">The aim of this report is to provide an overview of my recent fact-finding mission to a potential partner for our college in the UK.</p>
+          <p style="margin:0 0 10px;"><strong>The fact-finding mission</strong> I spent five days in the UK visiting Bluetown College, a large further education institution for pupils aged 16&ndash;18, with a view to establishing whether there is potential for regular large-scale student exchanges between our institutions, as well as educational projects over the internet.</p>
+          <p style="margin:0 0 10px;"><strong>Findings</strong> The college is well run, with excellent teachers and generally highly motivated students. I believe any of our students visiting the college would find the experience enjoyable and useful, in terms of their English skills, cultural awareness and self-confidence.</p>
+          <p style="margin:0 0 10px;"><strong>Areas of concern</strong> One surprising finding was that very few students seemed willing to participate in an exchange programme. On further investigation, I ascertained that their main concern is their poor foreign language skills, coupled with the perception that our city is not an attractive destination. My attempts to reassure them were well received, but I believe we would need to make a considerable effort to persuade them to take part in significant numbers.</p>
+          <p style="margin:0;"><strong>Recommendations</strong> I believe that Bluetown College would make an excellent partner for our own college, and we should therefore launch some joint internet-based projects. However, given the challenge of persuading significant numbers of students to take part in an exchange programme, I recommend starting with a small-scale exchange, involving perhaps five to ten students, and then gradually building up to a full-scale programme over several years.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script src="../../../../js/mastering-b2-flip-deck.js"></script>
+  <script src="../../../../js/mc1-u3-writing-report-wb.js?v=2"></script>
+  <script src="../../../../js/mastering-c1-live-tail.js"></script>
+</body>
+</html>

@@ -53,9 +53,10 @@
 
     function render() {
       var last = idx >= questions.length - 1;
+      var progressLabel = opts.progressLabel || "Question";
       if (progress) {
         progress.textContent =
-          "Question " + (idx + 1) + " / " + questions.length;
+          progressLabel + " " + (idx + 1) + " / " + questions.length;
       }
       if (num) num.textContent = String(idx + 1);
       if (text) text.textContent = questions[idx];
@@ -70,6 +71,7 @@
           d.classList.toggle("is-on", i === idx);
         });
       }
+      if (typeof opts.onStep === "function") opts.onStep(idx);
     }
 
     if (btnPrev) {

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering C1 — Information and research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-c1-exercise.css" />
+  <style>
+    .mc1-order-hint {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: #9ab0b8;
+      line-height: 1.45;
+    }
+    .mc1-line-order-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .mc1-line-order-item {
+      display: grid;
+      grid-template-columns: 2.4rem 1.6rem 1fr auto;
+      gap: 10px 12px;
+      align-items: start;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(143, 201, 192, 0.22);
+      background: rgba(12, 22, 28, 0.45);
+      cursor: grab;
+      touch-action: none;
+    }
+    .mc1-line-order-item.is-pinned {
+      cursor: default;
+      border-color: rgba(233, 167, 127, 0.45);
+      background: rgba(120, 53, 15, 0.12);
+    }
+    .mc1-line-order-item.is-dragging { opacity: 0.55; cursor: grabbing; }
+    .mc1-line-order-item.is-drag-over { box-shadow: inset 0 0 0 2px rgba(94, 200, 240, 0.45); }
+    .mc1-line-order-item.is-ok { border-color: rgba(52, 211, 153, 0.55); }
+    .mc1-line-order-item.is-bad { border-color: rgba(248, 113, 113, 0.55); }
+    .mc1-order-pos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.4rem;
+      min-height: 2rem;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(143, 201, 192, 0.35);
+      background: rgba(8, 18, 24, 0.75);
+      color: #8fc9c0;
+    }
+    .mc1-line-order-item.is-pinned .mc1-order-pos {
+      border-color: rgba(233, 167, 127, 0.5);
+      color: #fde68a;
+    }
+    .mc1-line-moves {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mc1-line-moves button {
+      width: 2rem;
+      height: 1.65rem;
+      padding: 0;
+      border-radius: 6px;
+      border: 1px solid rgba(143, 201, 192, 0.35);
+      background: rgba(31, 54, 68, 0.9);
+      color: #8fc9c0;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .mc1-line-moves button:hover:not(:disabled) { background: rgba(56, 96, 120, 0.95); }
+    .mc1-line-moves button:disabled { opacity: 0.35; cursor: default; }
+    .mc1-line-order-item.is-pinned .mc1-line-moves { visibility: hidden; }
+    .mc1-line-letter {
+      font-weight: 800;
+      color: #8fc9c0;
+      padding-top: 6px;
+    }
+    .mc1-line-text {
+      margin: 0;
+      line-height: 1.55;
+      color: #d8e8e4;
+      font-size: 0.95rem;
+    }
+    .mc1-para-reveal {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(94, 200, 240, 0.28);
+      background: rgba(18, 54, 70, 0.38);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: #cfe8e4;
+    }
+    .mc1-para-reveal h3 {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #8fc9c0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body class="mc1-ex">
+  <main class="page wide">
+    <header class="top">
+      <div>
+        <div class="tag">Vocabulary &middot; Workbook &middot; Unit 3</div>
+        <h1>Information and research</h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Vocabulary</a>
+    </header>
+
+    <section class="ex-block" id="mc1-u3-info-order">
+      <p class="ex-instr">
+        Put the lines in the correct order to form a complete paragraph.
+      </p>
+      <p class="mc1-order-hint">
+        <strong>Drag</strong> a line (or use <strong>&uarr; / &darr;</strong>). The line at the <strong>top</strong> is position <strong>1</strong>.
+        Line <strong>i</strong> stays fixed as the first line.
+      </p>
+      <ol class="mc1-line-order-list" id="mc1-u3-info-order-stack">
+        <li class="mc1-line-order-item is-pinned" data-line="i" draggable="false">
+          <span class="mc1-order-pos">1</span>
+          <span class="mc1-line-letter">i</span>
+          <p class="mc1-line-text">At the beginning of the research process, researchers put forward a</p>
+          <div class="mc1-line-moves" aria-hidden="true"><button type="button" disabled>&uarr;</button><button type="button" disabled>&darr;</button></div>
+        </li>
+        <li class="mc1-line-order-item" data-line="a" draggable="true">
+          <span class="mc1-order-pos">2</span>
+          <span class="mc1-line-letter">a</span>
+          <p class="mc1-line-text">misleading information in previous studies, whether due to a mistake or deliberate</p>
+          <div class="mc1-line-moves"></div>
+        </li>
+        <li class="mc1-line-order-item" data-line="b" draggable="true">
+          <span class="mc1-order-pos">3</span>
+          <span class="mc1-line-letter">b</span>
+          <p class="mc1-line-text">proved one way or the other, they write up a comprehensive</p>
+          <div class="mc1-line-moves"></div>
+        </li>
+        <li class="mc1-line-order-item" data-line="c" draggable="true">
+          <span class="mc1-order-pos">4</span>
+          <span class="mc1-line-letter">c</span>
+          <p class="mc1-line-text">hypothesis, which may or may not be true. They examine a range of relevant</p>
+          <div class="mc1-line-moves"></div>
+        </li>
+        <li class="mc1-line-order-item" data-line="d" draggable="true">
+          <span class="mc1-order-pos">5</span>
+          <span class="mc1-line-letter">d</span>
+          <p class="mc1-line-text">useful data. If this includes personal data, they need to respect people&rsquo;s</p>
+          <div class="mc1-line-moves"></div>
+        </li>
+        <li class="mc1-line-order-item" data-line="e" draggable="true">
+          <span class="mc1-order-pos">6</span>
+          <span class="mc1-line-letter">e</span>
+          <p class="mc1-line-text">report of their findings, which they hope other researchers will consider valuable.</p>
+          <div class="mc1-line-moves"></div>
+        </li>
+        <li class="mc1-line-order-item" data-line="f" draggable="true">
+          <span class="mc1-order-pos">7</span>
+          <span class="mc1-line-letter">f</span>
+          <p class="mc1-line-text">the current state of knowledge. In the process, they may uncover</p>
+          <div class="mc1-line-moves"></div>
+        </li>
+        <li class="mc1-line-order-item" data-line="g" draggable="true">
+          <span class="mc1-order-pos">8</span>
+          <span class="mc1-line-letter">g</span>
+          <p class="mc1-line-text">privacy by anonymising that data. When they believe their hypothesis has been</p>
+          <div class="mc1-line-moves"></div>
+        </li>
+        <li class="mc1-line-order-item" data-line="h" draggable="true">
+          <span class="mc1-order-pos">9</span>
+          <span class="mc1-line-letter">h</span>
+          <p class="mc1-line-text">sources, such as previous studies, in order to determine</p>
+          <div class="mc1-line-moves"></div>
+        </li>
+        <li class="mc1-line-order-item" data-line="j" draggable="true">
+          <span class="mc1-order-pos">10</span>
+          <span class="mc1-line-letter">j</span>
+          <p class="mc1-line-text">misinformation. They then conduct their own research in order to compile</p>
+          <div class="mc1-line-moves"></div>
+        </li>
+      </ol>
+      <div class="btn-row">
+        <button type="button" data-act="check">Check</button>
+        <button type="button" data-act="reset">Clear</button>
+      </div>
+      <div class="gap-feedback" role="status" aria-live="polite"></div>
+      <div class="mc1-para-reveal" data-para-reveal hidden>
+        <h3>Paragraph</h3>
+        <p data-para-text></p>
+      </div>
+    </section>
+
+    <p class="hub" style="margin-top:16px;font-size:0.9rem;">
+      <a href="../index.html" class="back" style="display:inline-block;">&larr; Vocabulary</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../../index.html" style="color:#5ec8f0;font-weight:700;text-decoration:none;">Unit 3</a>
+    </p>
+  </main>
+
+  <script src="../../../../js/mc1-u3-vocab-info-research-order.js?v=2"></script>
+  <script src="../../../../js/mastering-c1-live-tail.js"></script>
+</body>
+</html>

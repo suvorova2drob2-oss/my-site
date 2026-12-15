@@ -1,0 +1,32 @@
+---
+description: Mastering C1 — mistake-hunt / correct-the-sentence drills use flip deck, not textarea typing
+globs: mastering-c1/**/*.html
+alwaysApply: true
+---
+
+# Mastering C1 · “Find and correct the mistake” — flip cards, not typing
+
+The maintainer has said learners **will not type whole corrected sentences** in long textareas for mistake-hunt tasks (grammar / writing reflection with TB keys).
+
+## Required UX
+
+For exercises like **“X of the following sentences contain mistakes. Find the mistakes and correct them.”**:
+
+| ✅ Use | ❌ Avoid |
+|--------|--------|
+| **`js/mastering-b2-flip-deck.js`** → `MasteringB2FlipDeck.mount` + `correctionCard` (or custom front/back for Q&A) | Rows of `<textarea class="gr-corr-in">` + Check/Clear |
+| Front: sentence from the book (error or OK) · Back: corrected line or **OK — no mistake** + short grammar note | “Type the whole sentence or OK” instructions |
+| **Previous / Next** for all lines in the set | Spoiler `<details>` duplicating the same keys (optional one-line hint only) |
+
+**Etalons:** `js/mc1-u2-grammar-past-mistakes.js`, `js/mc1-u3-grammar-conditional-mistakes.js`, Report Ex. 1 in `js/mc1-u3-writing-report-wb.js` (reflect Q&A flip).
+
+## Still OK to type
+
+- **Single-word / phrase gaps** (`<input class="gap">`, word box, headings).
+- **Free writing** (220–260 word report) — one intentional textarea.
+
+## New mistake hunts
+
+1. Put sentences + TB corrections in the **data JS** file (verbatim book).
+2. Link **`css/mastering-b2-flip-deck.css`** on the page.
+3. Do not add new `gr-corr-list` + textarea patterns unless the user explicitly asks for typed checking.

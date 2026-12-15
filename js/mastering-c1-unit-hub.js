@@ -46,6 +46,12 @@
     "1:listening": "listening/index.html",
     "1:uoe": "uoe/index.html",
     "1:writing": "writing/index.html",
+    "3:reading": "reading/index.html",
+    "3:grammar": "grammar/index.html",
+    "3:vocabulary": "vocabulary/index.html",
+    "3:uoe": "uoe/index.html",
+    "3:listening": "listening/index.html",
+    "3:writing": "writing/index.html",
   };
 
   function renderSkills(unitNum) {

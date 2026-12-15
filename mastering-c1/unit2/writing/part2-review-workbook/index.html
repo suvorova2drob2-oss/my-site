@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering C1 — Writing Part 2 · Review (Workbook)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../css/mastering-b2-back-link.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-c1-gapfill.css" />
+  <style>
+    body { background: #121c24; margin: 0; }
+    .mc1-wrev-page { max-width: 56rem; margin: 0 auto; padding: 16px 18px 40px; color: #dcecee; font-family: Manrope, "Segoe UI", sans-serif; }
+    .mc1-wrev-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 16px; }
+    .mc1-wrev-top h1 { font-family: Fraunces, Georgia, serif; font-size: 1.35rem; margin: 6px 0 0; color: #f0e6d0; }
+    .mc1-wrev-kicker { font-size: 0.82rem; color: #8fc9c0; font-weight: 700; }
+    .mc1-wrev-section { margin-bottom: 22px; padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(143, 201, 192, 0.28); background: rgba(14, 24, 32, 0.55); }
+    .mc1-wrev-section h2 { font-family: Fraunces, Georgia, serif; font-size: 1.05rem; color: #fde68a; margin: 0 0 10px; }
+    .mc1-wrev-section h2 .num { color: #e9a77f; margin-right: 6px; }
+    .mc1-wrev-section p, .mc1-wrev-section li { font-size: 0.95rem; line-height: 1.58; }
+    details.mc1-wrev-hint summary { cursor: pointer; font-weight: 800; color: #8fc9c0; }
+    details.mc1-wrev-hint { margin-top: 10px; font-size: 0.92rem; line-height: 1.55; }
+    .mc1-filmstrip {
+      margin: 14px auto;
+      max-width: 36rem;
+      border: 3px solid #6b7280;
+      background: #e5e7eb;
+      color: #111;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .mc1-filmstrip-perf {
+      height: 14px;
+      background: repeating-linear-gradient(90deg, #f3f4f6 0 10px, #6b7280 10px 18px);
+    }
+    .mc1-filmstrip-body { padding: 16px 18px; font-size: 0.92rem; line-height: 1.55; text-align: center; }
+    .mc1-filmstrip-body h3 { font-size: 1.05rem; margin: 0 0 10px; }
+    .mc1-review-card {
+      margin-top: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(143, 201, 192, 0.35);
+      background: rgba(8, 14, 20, 0.65);
+      overflow: hidden;
+    }
+    .mc1-review-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(143, 201, 192, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .mc1-review-head .title { font-family: Fraunces, Georgia, serif; font-size: 1.2rem; color: #f0e6d0; margin: 0; }
+    .mc1-review-body {
+      padding: 16px 18px;
+      font-family: Literata, Georgia, serif;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #e8f0f2;
+    }
+    .mc1-review-body p { margin: 0 0 14px; }
+    .mc1-review-para {
+      position: relative;
+      padding-left: 1.85rem;
+    }
+    .mc1-para-num {
+      position: absolute;
+      left: 0;
+      top: 0.1em;
+      font-family: Manrope, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #e9a77f;
+      line-height: 1.4;
+    }
+    .mc1-para-map-intro {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: #9bb0d3;
+      line-height: 1.45;
+    }
+    .mc1-para-map-head {
+      display: grid;
+      gap: 8px;
+      padding: 0 0 6px;
+      border-bottom: 1px solid rgba(143, 201, 192, 0.28);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #8fc9c0;
+    }
+    .mc1-para-map-head .mc1-para-picks {
+      justify-content: flex-start;
+      gap: 10px 14px;
+    }
+    .mc1-para-map-head .mc1-para-picks span {
+      display: inline-block;
+      min-width: 2.1rem;
+      text-align: center;
+    }
+    @media (min-width: 640px) {
+      .mc1-para-map-head,
+      .mc1-para-map-row {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+      .mc1-para-picks { min-width: 11.5rem; justify-content: space-between; }
+      .mc1-para-picks label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.1rem;
+      }
+    }
+    .mc1-para-map-row {
+      display: grid;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(143, 201, 192, 0.15);
+      font-size: 0.92rem;
+    }
+    .mc1-para-map-row:last-child { border-bottom: none; }
+    .mc1-para-picks { display: flex; flex-wrap: wrap; gap: 10px 14px; font-weight: 600; color: #8fc9c0; }
+    .mc1-para-map-row.is-ok { background: rgba(52, 211, 153, 0.08); border-radius: 8px; padding: 10px 8px; }
+    .mc1-para-map-row.is-bad { background: rgba(248, 113, 113, 0.08); border-radius: 8px; padding: 10px 8px; }
+    .mc1-concept-box {
+      display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px 12px; margin: 10px 0;
+      border-radius: 10px; background: rgba(217, 201, 163, 0.1); border: 1px solid rgba(217, 201, 163, 0.22);
+      font-size: 0.88rem;
+    }
+    .mc1-emotive-box {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(107, 114, 128, 0.25);
+      border: 1px solid rgba(156, 163, 175, 0.35);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .mc1-emotive-box ul { margin: 8px 0 0; padding-left: 1.2rem; }
+    .mc1-useful-lang {
+      display: grid;
+      gap: 12px;
+      margin: 14px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(107, 114, 128, 0.2);
+      border: 1px solid rgba(156, 163, 175, 0.3);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    @media (min-width: 640px) {
+      .mc1-useful-lang { grid-template-columns: 1fr 1fr; }
+    }
+    .mc1-useful-lang h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: #9ca3af; margin: 0 0 8px; }
+    .mc1-useful-lang ul { margin: 0; padding-left: 1.1rem; }
+    .wep-write-area {
+      width: 100%;
+      min-height: 220px;
+      border-radius: 12px;
+      border: 1px solid rgba(143, 201, 192, 0.35);
+      background: rgba(8, 14, 20, 0.75);
+      color: #eaf1f3;
+      font: inherit;
+      padding: 12px 14px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .wep-wordcount { font-size: 0.88rem; color: #9bb0d3; margin-top: 8px; }
+    .wep-wordcount.in-range { color: #36d399; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .part2-btn-check, .btn-row button {
+      font-family: Manrope, sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 201, 192, 0.4);
+      background: rgba(18, 54, 70, 0.6);
+      color: #e9f0f2;
+      cursor: pointer;
+    }
+    .gap-feedback.show, .mc1-ex .gap-feedback.show { display: block; }
+    .mc1-ex .gap { max-width: 10rem; }
+    .mc1-coll-list { margin: 0; padding-left: 0; list-style: none; }
+    .mc1-coll-list li { margin-bottom: 10px; line-height: 1.55; font-size: 0.93rem; }
+  </style>
+</head>
+<body class="mc1-ex">
+  <main class="mc1-wrev-page">
+    <header class="mc1-wrev-top">
+      <div>
+        <p class="mc1-wrev-kicker">Workbook &middot; Unit 2 &middot; Writing &middot; Part 2</p>
+        <h1>Review</h1>
+      </div>
+      <a class="back" href="../index.html">&larr; Writing</a>
+    </header>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">1</span> Task</h2>
+      <p>Read the following Writing Part 2 task. Can you think of any books or films that would be suitable for this review?</p>
+      <p style="font-size:0.9rem;color:#9bb0d3;">You see the following announcement on a website.</p>
+      <div class="mc1-filmstrip" role="group" aria-label="Website announcement">
+        <div class="mc1-filmstrip-perf" aria-hidden="true"></div>
+        <div class="mc1-filmstrip-body">
+          <h3>Book and Film Reviews Wanted</h3>
+          <p>Send us a review of a book or film that shows how somebody made a significant change in their life. What did you learn about the person&rsquo;s reasons for making the change? Did the person regret changing their life?</p>
+        </div>
+        <div class="mc1-filmstrip-perf" aria-hidden="true"></div>
+      </div>
+      <p>Write your <strong>review</strong> in <strong>220&ndash;260</strong> words in an appropriate style.</p>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">2</span> Model answer &mdash; paragraph map</h2>
+      <p>Read the model answer. In which paragraphs (1&ndash;4) does the writer answer the following questions? Some questions may be answered in more than one paragraph.</p>
+
+      <div class="mc1-review-card">
+        <div class="mc1-review-head">
+          <p class="title">Review: A Breath of Fresh Air</p>
+          <span aria-label="Four out of five stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+        </div>
+        <div class="mc1-review-body" aria-label="Model answer in four numbered paragraphs">
+          <p class="mc1-review-para"><span class="mc1-para-num" aria-hidden="true">1</span><em>The Biggest Little Farm</em> is a documentary film about a young couple, Molly and John Chester, who leave their comfortable city lives to start an ecological farm in the remote countryside.</p>
+          <p class="mc1-review-para"><span class="mc1-para-num" aria-hidden="true">2</span>At the start of the film, Molly is a successful food blogger, specialising in organic products, so it is only natural that she should harbour the ambition to grow such ingredients on a farm of her own. However, the couple repeatedly put off their move, daunted by the prospect of such a major upheaval. It&rsquo;s only when they adopt a dog, who turns out to be too noisy for their neighbours to tolerate, that the decision is thrust upon them: they face a stark choice between getting rid of their dog and leaving their city home. They choose to keep the dog.</p>
+          <p class="mc1-review-para"><span class="mc1-para-num" aria-hidden="true">3</span>The film documents their lives over several years as they struggle to build an economically viable farm in harmony with nature. The challenges they face include an infestation of snails, coyotes repeatedly attacking their chickens and a deadly fire. The couple are racked with doubt and regret: have they made the biggest mistake of their lives? Finally, after several exhausting years, the Chesters&rsquo; farm starts to flourish. It turns out that nature is just as good at solving problems as it is at generating them.</p>
+          <p class="mc1-review-para"><span class="mc1-para-num" aria-hidden="true">4</span>I must admit, I wasn&rsquo;t expecting to enjoy a documentary about a farm, but I was pleasantly surprised by this uplifting story. I highly recommend it to anybody considering making a big change in their life or feeling tempted to give up on their dreams.</p>
+        </div>
+      </div>
+
+      <p class="mc1-para-map-intro">Tick the <strong>paragraph number(s)</strong> in the model answer (see <strong>1&ndash;4</strong> on the left of the text) where each question is answered. Some questions are covered in more than one paragraph.</p>
+
+      <div class="mc1-para-map" id="mc1-u2-review-wb-ex2" style="margin-top:12px;">
+        <div class="mc1-para-map-head" aria-hidden="true">
+          <div>Question</div>
+          <div class="mc1-para-picks">Paragraph <span>1</span><span>2</span><span>3</span><span>4</span></div>
+        </div>
+        <div class="mc1-para-map-row" data-ex2="a">
+          <div><strong>a</strong> Is it a book or a film?</div>
+          <div class="mc1-para-picks" role="group" aria-label="Question a — paragraph numbers">
+            <label title="Paragraph 1"><input type="checkbox" value="1" /> 1</label><label title="Paragraph 2"><input type="checkbox" value="2" /> 2</label><label title="Paragraph 3"><input type="checkbox" value="3" /> 3</label><label title="Paragraph 4"><input type="checkbox" value="4" /> 4</label>
+          </div>
+        </div>
+        <div class="mc1-para-map-row" data-ex2="b">
+          <div><strong>b</strong> Would you recommend it?</div>
+          <div class="mc1-para-picks" role="group" aria-label="Question b — paragraph numbers">
+            <label title="Paragraph 1"><input type="checkbox" value="1" /> 1</label><label title="Paragraph 2"><input type="checkbox" value="2" /> 2</label><label title="Paragraph 3"><input type="checkbox" value="3" /> 3</label><label title="Paragraph 4"><input type="checkbox" value="4" /> 4</label>
+          </div>
+        </div>
+        <div class="mc1-para-map-row" data-ex2="c">
+          <div><strong>c</strong> Who would you recommend it to?</div>
+          <div class="mc1-para-picks" role="group" aria-label="Question c — paragraph numbers">
+            <label title="Paragraph 1"><input type="checkbox" value="1" /> 1</label><label title="Paragraph 2"><input type="checkbox" value="2" /> 2</label><label title="Paragraph 3"><input type="checkbox" value="3" /> 3</label><label title="Paragraph 4"><input type="checkbox" value="4" /> 4</label>
+          </div>
+        </div>
+        <div class="mc1-para-map-row" data-ex2="d">
+          <div><strong>d</strong> Who is the person that made a significant change?</div>
+          <div class="mc1-para-picks" role="group" aria-label="Question d — paragraph numbers">
+            <label title="Paragraph 1"><input type="checkbox" value="1" /> 1</label><label title="Paragraph 2"><input type="checkbox" value="2" /> 2</label><label title="Paragraph 3"><input type="checkbox" value="3" /> 3</label><label title="Paragraph 4"><input type="checkbox" value="4" /> 4</label>
+          </div>
+        </div>
+        <div class="mc1-para-map-row" data-ex2="e">
+          <div><strong>e</strong> What significant change did the person make?</div>
+          <div class="mc1-para-picks" role="group" aria-label="Question e — paragraph numbers">
+            <label title="Paragraph 1"><input type="checkbox" value="1" /> 1</label><label title="Paragraph 2"><input type="checkbox" value="2" /> 2</label><label title="Paragraph 3"><input type="checkbox" value="3" /> 3</label><label title="Paragraph 4"><input type="checkbox" value="4" /> 4</label>
+          </div>
+        </div>
+        <div class="mc1-para-map-row" data-ex2="f">
+          <div><strong>f</strong> What did you learn about the person&rsquo;s reasons for making the change?</div>
+          <div class="mc1-para-picks" role="group" aria-label="Question f — paragraph numbers">
+            <label title="Paragraph 1"><input type="checkbox" value="1" /> 1</label><label title="Paragraph 2"><input type="checkbox" value="2" /> 2</label><label title="Paragraph 3"><input type="checkbox" value="3" /> 3</label><label title="Paragraph 4"><input type="checkbox" value="4" /> 4</label>
+          </div>
+        </div>
+        <div class="mc1-para-map-row" data-ex2="g">
+          <div><strong>g</strong> Did the person regret changing their life?</div>
+          <div class="mc1-para-picks" role="group" aria-label="Question g — paragraph numbers">
+            <label title="Paragraph 1"><input type="checkbox" value="1" /> 1</label><label title="Paragraph 2"><input type="checkbox" value="2" /> 2</label><label title="Paragraph 3"><input type="checkbox" value="3" /> 3</label><label title="Paragraph 4"><input type="checkbox" value="4" /> 4</label>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" data-act="check">Check</button>
+          <button type="button" data-act="reset">Clear</button>
+        </div>
+        <p class="gap-feedback" id="mc1-u2-review-wb-ex2-fb" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">3</span> Tenses in the model</h2>
+      <p>Read the model answer again. Answer the questions.</p>
+      <ol>
+        <li>What tense is used for almost all the verbs in the review? Why?</li>
+        <li>What other three tenses are used? Why?</li>
+      </ol>
+      <details class="mc1-wrev-hint"><summary>Sample answers (Teacher&rsquo;s Book)</summary>
+        <p style="margin-top:8px;"><strong>1</strong> Present simple &mdash; to summarise plot and give facts about the film in an engaging way (typical in reviews).</p>
+        <p><strong>2</strong> For example: past simple for specific events in the story; present perfect where relevant; modal forms (e.g. <em>should harbour</em>) for attitude. Past forms often appear in the narrative of what happened on the farm; other forms add nuance.</p>
+      </details>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">4</span> Emotive <em>should</em></h2>
+      <p>Read about emotive <em>should</em>. Find an example in the model answer.</p>
+      <div class="mc1-emotive-box">
+        <p style="margin:0;">We sometimes use <em>should</em> in a <em>that</em>-clause after <em>be</em> + an opinion:</p>
+        <ul>
+          <li><em>It&rsquo;s funny that you <strong>should</strong> mention that.</em></li>
+          <li><em>It&rsquo;s a pity that there <strong>should</strong> be so little time.</em></li>
+          <li><em>I&rsquo;m surprised that you <strong>should</strong> feel that way.</em></li>
+        </ul>
+        <p style="margin:10px 0 0;">Emotive <em>should</em> can be omitted without changing the meaning in any way. However, if used correctly, it can make your writing sound more sophisticated.</p>
+      </div>
+      <details class="mc1-wrev-hint"><summary>Example in the model</summary>
+        <p style="margin-top:8px;"><em>… it is only natural that she <strong>should</strong> harbour the ambition to grow such ingredients on a farm of her own.</em></p>
+      </details>
+    </section>
+
+    <section class="mc1-wrev-section" id="mc1-u2-review-wb-ex5">
+      <h2><span class="num">5</span> Collocations from the model</h2>
+      <p>The useful collocations below all come from the model answer. Use words from the box to make more collocations with the words in bold. Use each word <strong>once only</strong>.</p>
+      <div class="mc1-concept-box">
+        <span>cockroaches</span><span>grudge</span><span>guilt</span><span>hard</span><span>massive</span><span>message</span><span>perfectly</span><span>progress</span><span>surrounding</span><span>warm</span>
+      </div>
+      <ol class="mc1-coll-list">
+        <li>1. a comfortable / <input class="gap" id="wb5-1" autocomplete="off" spellcheck="false" aria-label="1" /> <strong>life</strong></li>
+        <li>2. the remote / <input class="gap" id="wb5-2" autocomplete="off" spellcheck="false" aria-label="2" /> <strong>countryside</strong></li>
+        <li>3. to <strong>harbour</strong> an ambition / a <input class="gap" id="wb5-3" autocomplete="off" spellcheck="false" aria-label="3" /></li>
+        <li>4. a major / <input class="gap" id="wb5-4" autocomplete="off" spellcheck="false" aria-label="4" /> <strong>upheaval</strong></li>
+        <li>5. to <strong>document</strong> somebody&rsquo;s life / <input class="gap" id="wb5-5" autocomplete="off" spellcheck="false" aria-label="5" /></li>
+        <li>6. economically / <input class="gap" id="wb5-6" autocomplete="off" spellcheck="false" aria-label="6" /> <strong>viable</strong></li>
+        <li>7. an <strong>infestation</strong> of snails / <input class="gap" id="wb5-7" autocomplete="off" spellcheck="false" aria-label="7" /></li>
+        <li>8. <strong>racked</strong> with doubt / <input class="gap" id="wb5-8" autocomplete="off" spellcheck="false" aria-label="8" /></li>
+        <li>9. <strong>pleasantly</strong> surprised / <input class="gap" id="wb5-9" autocomplete="off" spellcheck="false" aria-label="9" /></li>
+        <li>10. an <strong>uplifting</strong> story / <input class="gap" id="wb5-10" autocomplete="off" spellcheck="false" aria-label="10" /></li>
+      </ol>
+      <div class="btn-row">
+        <button type="button" data-act="check">Check</button>
+        <button type="button" data-act="reset">Clear</button>
+      </div>
+      <p class="gap-feedback" id="mc1-u2-review-wb-ex5-fb" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="mc1-wrev-section" id="mc1-u2-review-wb-ex6">
+      <h2><span class="num">6</span> Definitions</h2>
+      <p>Complete the following definitions with words from the model answer.</p>
+      <ol class="gr-list" style="padding-left:1.25rem;line-height:1.65;font-size:0.93rem;">
+        <li style="margin-bottom:12px;">If you are <input class="gap" id="wb6-1a" autocomplete="off" spellcheck="false" aria-label="6.1a" /> by the <input class="gap" id="wb6-1b" autocomplete="off" spellcheck="false" aria-label="6.1b" /> of something, you are reluctant to do something because you think it will be difficult or unpleasant. <em>(para 2)</em></li>
+        <li style="margin-bottom:12px;">If a <input class="gap" id="wb6-2a" autocomplete="off" spellcheck="false" aria-label="6.2a" /> is <input class="gap" id="wb6-2b" autocomplete="off" spellcheck="false" aria-label="6.2b" /> upon you, you are forced to choose although you&rsquo;d have preferred not to. <em>(para 2)</em></li>
+        <li style="margin-bottom:12px;">If you <input class="gap" id="wb6-3a" autocomplete="off" spellcheck="false" aria-label="6.3a" /> a <input class="gap" id="wb6-3b" autocomplete="off" spellcheck="false" aria-label="6.3b" /> choice, you have to choose between two unpleasant options. <em>(para 2)</em></li>
+        <li style="margin-bottom:12px;">If you live in <input class="gap" id="wb6-4a" autocomplete="off" spellcheck="false" aria-label="6.4a" /> with <input class="gap" id="wb6-4b" autocomplete="off" spellcheck="false" aria-label="6.4b" />, you don&rsquo;t disturb plants and animals and they don&rsquo;t disturb you. <em>(para 3)</em></li>
+        <li>If a business <input class="gap" id="wb6-5" autocomplete="off" spellcheck="false" aria-label="6.5" />, it is extremely successful, like a healthy plant that keeps growing. <em>(para 3)</em></li>
+      </ol>
+      <div class="btn-row">
+        <button type="button" data-act="check">Check</button>
+        <button type="button" data-act="reset">Clear</button>
+      </div>
+      <p class="gap-feedback" id="mc1-u2-review-wb-ex6-fb" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="mc1-wrev-section">
+      <h2><span class="num">7</span> Exam task</h2>
+      <p>Complete the following exam task. You see the following announcement on a website.</p>
+      <div class="mc1-filmstrip">
+        <div class="mc1-filmstrip-perf" aria-hidden="true"></div>
+        <div class="mc1-filmstrip-body">
+          <h3>Reviews wanted</h3>
+          <p>Send us a review of a book or film that focuses on somebody who underwent an important change. What did you learn about the person&rsquo;s life before and after the change? Did the book or film offer any guidance on how others might deal with similar changes?</p>
+        </div>
+        <div class="mc1-filmstrip-perf" aria-hidden="true"></div>
+      </div>
+      <p>Write your <strong>review</strong> in <strong>220&ndash;260</strong> words in an appropriate style.</p>
+
+      <div class="mc1-useful-lang">
+        <div>
+          <h3>Useful language</h3>
+          <p style="margin:0;font-weight:800;color:#d1d5db;">Introducing and describing a film</p>
+          <ul>
+            <li><em>... is a film about ...</em></li>
+            <li><em>The film documents their lives ... as they struggle to ...</em></li>
+            <li><em>The film, starring ..., takes us from ... to ..., although the main focus is on ...</em></li>
+            <li><em>The film depicts the main character as ...</em></li>
+          </ul>
+        </div>
+        <div>
+          <h3 aria-hidden="true">&nbsp;</h3>
+          <p style="margin:0;font-weight:800;color:#d1d5db;">Interpreting and recommending a film</p>
+          <ul>
+            <li><em>If there is a lesson for viewers, it is that we need to ...</em></li>
+            <li><em>I highly/wholeheartedly recommend this film to anybody considering ...</em></li>
+            <li><em>I must admit, I wasn&rsquo;t expecting to enjoy ...</em></li>
+            <li><em>I was pleasantly surprised by ...</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <textarea class="wep-write-area" id="mc1-u2-review-wb-write" spellcheck="true" placeholder="Your review &middot; 220&ndash;260 words&hellip;"></textarea>
+      <p class="wep-wordcount" id="mc1-u2-review-wb-wc">Words: <strong>0</strong> (target 220&ndash;260)</p>
+    </section>
+
+    <p style="margin-top:16px;font-size:0.9rem;">
+      <a href="../part2-review/index.html" class="back" style="display:inline-block;">SB &middot; Review (<em>Stranger Things</em>)</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../index.html" style="color:#5ec8f0;font-weight:700;text-decoration:none;">Writing hub</a>
+    </p>
+  </main>
+
+  <script src="../../../../js/mc1-u2-writing-review-wb.js?v=1"></script>
+  <script src="../../../../js/mastering-c1-live-tail.js"></script>
+</body>
+</html>
