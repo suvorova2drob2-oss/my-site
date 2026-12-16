@@ -838,6 +838,26 @@ function createTeacherStoreRouter(options) {
     return p;
   }
 
+  /**
+   * Не даём heistLevelPts расти бесконечно, но очки НЕ теряем: перед удалением старых записей
+   * их сумма уходит в p.heistPtsArchive (входит в общий счёт), а задание помечается в
+   * p.heistArchivedItems, чтобы очки не посчитались второй раз через hwItemPoints.
+   */
+  function trimHeistPts(p) {
+    const keys = Object.keys(p.heistLevelPts);
+    if (keys.length <= 800) return;
+    if (!p.heistArchivedItems || typeof p.heistArchivedItems !== "object") p.heistArchivedItems = {};
+    let moved = Math.max(0, Math.floor(Number(p.heistPtsArchive) || 0));
+    keys.sort().slice(0, keys.length - 600).forEach(function (k) {
+      moved += Math.max(0, Math.floor(Number(p.heistLevelPts[k]) || 0));
+      const parts = k.split(":");
+      if (parts.length >= 2 && parts[0] !== "drill") p.heistArchivedItems[parts[0] + ":" + parts[1]] = true;
+      delete p.heistLevelPts[k];
+      if (p.heistPlays) delete p.heistPlays[k];
+    });
+    p.heistPtsArchive = moved;
+  }
+
   /** YYYY-MM-DD ± n days (local calendar math via UTC noon). */
   function shiftDayKey(key, n) {
     const p = String(key || "").split("-");
@@ -1326,7 +1346,8 @@ function createTeacherStoreRouter(options) {
     const hw = (progress && progress.hwDone) || {};
     const map = (progress && progress.hwItemPoints) || {};
     const heist = (progress && progress.heistLevelPts) || {};
-    let homework = 0;
+    const archivedItems = (progress && progress.heistArchivedItems) || {};
+    let homework = Math.max(0, Math.floor(Number(progress && progress.heistPtsArchive) || 0));
     Object.keys(heist).forEach(function (k) {
       homework += Math.max(0, Math.floor(Number(heist[k]) || 0));
     });
@@ -1337,7 +1358,7 @@ function createTeacherStoreRouter(options) {
         if (!row[it]) return;
         homeworkItems += 1;
         const key = a + ":" + it;
-        if (heistItemPoints(progress, a, it) > 0) return;
+        if (heistItemPoints(progress, a, it) > 0 || archivedItems[key]) return;
         if (map[key] != null) homework += Math.max(0, Math.floor(Number(map[key]) || 0));
         else homework += POINTS_HOMEWORK;
       });
@@ -2077,10 +2098,7 @@ function createTeacherStoreRouter(options) {
     if (stars > 0) starBucket[lvKey] = Math.max(Math.floor(Number(starBucket[lvKey]) || 0), stars);
     else if (!starBucket[lvKey]) starBucket[lvKey] = 1;
     p.heistStars[tpl] = starBucket;
-    const keys = Object.keys(p.heistLevelPts);
-    if (keys.length > 800) {
-      keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; delete p.heistPlays[k]; });
-    }
+    trimHeistPts(p);
     saveProgress(found.teacher.id, found.student.id, p);
     let levelsDone = 0;
     if (ID_RE.test(aid) && ID_RE.test(iid) && p.heistLv[aid] && p.heistLv[aid][iid]) {
@@ -2123,10 +2141,7 @@ function createTeacherStoreRouter(options) {
     }
     markActiveDay(p, day);
     if (added) streakBonus = applyStreakExtras(p, day, per).bonus;
-    const keys = Object.keys(p.heistLevelPts);
-    if (keys.length > 800) {
-      keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; });
-    }
+    trimHeistPts(p);
     p.lastSeen = Date.now();
     saveProgress(found.teacher.id, found.student.id, p);
     res.json({ ok: true, added: added + streakBonus, base: added, streakBonus: streakBonus, repeat: !added });
@@ -2172,10 +2187,7 @@ function createTeacherStoreRouter(options) {
     }
     markActiveDay(p, day);
     const sx = applyStreakExtras(p, day, added);
-    const keys = Object.keys(p.heistLevelPts);
-    if (keys.length > 800) {
-      keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; });
-    }
+    trimHeistPts(p);
     saveProgress(found.teacher.id, found.student.id, p);
     let levelsDone = 0;
     if (ID_RE.test(aid) && ID_RE.test(iid) && p.drillLv[aid] && p.drillLv[aid][iid]) {
@@ -2218,10 +2230,7 @@ function createTeacherStoreRouter(options) {
     const day = studentDay(body.day);
     markActiveDay(p, day);
     const sx = applyStreakExtras(p, day, per);
-    const keys = Object.keys(p.heistLevelPts);
-    if (keys.length > 800) {
-      keys.sort().slice(0, keys.length - 600).forEach(function (k) { delete p.heistLevelPts[k]; });
-    }
+    trimHeistPts(p);
     saveProgress(found.teacher.id, found.student.id, p);
     res.json({ ok: true, added: sx.awarded, base: per, streakBonus: sx.bonus, hwDone: p.hwDone });
   });
