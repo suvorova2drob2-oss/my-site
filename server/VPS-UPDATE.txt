@@ -1,72 +1,65 @@
-Обновление сайта на VPS (после git push)
-=========================================
+Как попасть с GitHub на сайт учеников (VPS)
+============================================
 
-У вас сайт отдаётся с VPS из папки my-site (Node live-rooms-server, порт 8787).
-Netlify не используется.
+Важно
+-----
+• git push с вашего ПК кладёт код только на GitHub.
+• Сайт учеников живёт на ОТДЕЛЬНОМ компьютере (VPS). Там своя копия папки my-site.
+• Пока вы на VPS не сделаете git pull (см. ниже), на сайте останется СТАРЫЙ код.
+• Авто-обновления НЕТ по умолчанию. Оно бывает только если вы когда-то ставили cron
+  (server/install-auto-update-cron.sh). Если не ставили — всегда обновляйте вручную.
 
-Базовый адрес (2025+ VPS)
--------------------------
-  http://213.165.60.8:8787/
+Что за «сервер»
+---------------
+• Адрес сайта:  http://213.165.60.8:8787/
+• Программа:   Node.js (server/live-rooms-server.js), сервис systemd: ege-live-rooms
+• Папка кода на VPS:  /root/my-site  (клон этого репозитория)
+• Mastering C1:  http://213.165.60.8:8787/mastering-c1.html
+• CPE hub:       http://213.165.60.8:8787/index.html
+• ЕГЭ:           http://213.165.60.8:8787/ege.html
 
-Mastering C1 (курс CPE workbook):
-  http://213.165.60.8:8787/mastering-c1.html
+Для Mastering C1 (HTML в mastering-c1/, js/mc1-*) сборка npm НЕ нужна — достаточно git pull на VPS.
 
-CPE Levels hub (Prep):
-  http://213.165.60.8:8787/index.html
+Порядок после каждого git push с ПК
+------------------------------------
+1) На ПК: git push origin main   (уже сделали)
 
-ЕГЭ:
-  http://213.165.60.8:8787/ege.html
+2) Зайти на VPS по SSH. Обычно так (с Windows PowerShell):
+     ssh ege
+   (имя ege — это сокращение в вашем ~/.ssh/config; если нет — ssh root@213.165.60.8)
 
-Mastering C1 — аудио и сверка с локальным:
-  см. server/MC1-DEPLOY-CHECK.txt
+3) Обновить код и перезапустить сайт — один из вариантов:
 
-Что уже сделано на вашем ПК
----------------------------
-  git add …
-  git commit …
-  git push origin main
+   Вариант А (удобный скрипт):
+     bash /root/my-site/server/update-live-on-vps.sh
 
-Авто-обновление на сервере (если cron включён)
-------------------------------------------------
-Скрипт server/auto-update-live.sh раз в минуту делает:
-  git fetch + reset --hard origin/main
-  npm install --omit=dev  (только если был новый коммит)
-  systemctl restart ege-live-rooms
+   Вариант Б (минимум для только Mastering C1 / статики):
+     cd /root/my-site
+     git fetch origin main
+     git reset --hard origin/main
+     systemctl restart ege-live-rooms
 
-Обычно после push подождите 1–2 минуты и обновите страницу Ctrl+F5.
+4) Проверить, что на VPS тот же коммит, что на GitHub:
+     git -C /root/my-site log -1 --oneline
 
-Проверка, что Part 6 движок новый (Read full text, вставка gap ↔ letter):
-  grep "Read full text" /root/my-site/js/cpe-uoe-part6-gapped-text-engine.js
-  git -C /root/my-site log -1 --oneline
+5) В браузере: инкогнито или Ctrl+F5 на mastering-c1.html
 
-Если grep пустой — на сервере старый код: снова git fetch + reset --hard.
-Браузер мог держать JS сутки (Cache-Control); после pull перезапустите сервис
-и откройте страницу в инкогнито или с ?v= на engine (см. part6 HTML ?v=p6-2).
+Проверка Mastering C1
+---------------------
+Подробнее: server/MC1-DEPLOY-CHECK.txt
 
-Ручное обновление (SSH на VPS)
-------------------------------
-  ssh ege
-  bash /root/my-site/server/update-live-on-vps.sh
+Netlify
+-------
+Не используется для этого сайта (см. netlify.toml). Деплой = только VPS выше.
 
-Или коротко:
-  cd /root/my-site
-  git fetch origin main
-  git reset --hard origin/main
-  systemctl restart ege-live-rooms
+Опционально: авто-обновление (если захотите)
+--------------------------------------------
+Один раз на VPS от root:
+  bash /root/my-site/server/install-auto-update-cron.sh
+Тогда раз в минуту будет git fetch + reset. Без этого шага авто-обновления нет.
 
-Pre-intermediate / workshops — сборка НЕ нужна
-------------------------------------------------
-HTML, JS, картинки в workshops/ отдаются напрямую из репозитория.
-npm run build нужен только если вы меняете Vite-сборку (src/, dist/).
-
-Проверка Pre-intermediate Eat
+Связанные файлы в репозитории
 -----------------------------
-  http://213.165.60.8:8787/workshops/pre-intermediate/unit.html?theme=eat
-
-Или через Workshops:
-  http://213.165.60.8:8787/b2-intensive.html
-
-Netlify (если сайт ещё висит в аккаунте)
-----------------------------------------
-В репозитории netlify.toml содержит ignore = "exit 0" — новые деплои не собираются.
-Лучше в app.netlify.com: Site settings → Build & deploy → Stop builds.
+  server/update-live-on-vps.sh      — ручное обновление «всё сразу»
+  server/live-rooms-server.js     — раздаёт файлы сайта
+  server/LIVE-ROOMS-DEPLOY.txt    — Live-комнаты (ЕГЭ), не про обычные страницы
