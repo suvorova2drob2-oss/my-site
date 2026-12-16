@@ -2330,8 +2330,14 @@ function createTeacherStoreRouter(options) {
       };
       arr.push(assignment);
     }
-    writeTeacherKey(me.id, key, arr);
-    res.json({ ok: true, id: assignment.id, itemId: normItem.id, server: true });
+    /* Через userStore.save: поднимает rev/keyRevs, иначе кабинет учителя не видит задание
+       (snapshot отвечает «same»), а следующее сохранение со старой копии затирает его. */
+    const pubSave = userStore(me.id).save({ [key]: arr }, {}, true);
+    if (!pubSave || !pubSave.ok) {
+      res.status(500).json({ ok: false, error: "Не удалось сохранить задание" });
+      return;
+    }
+    res.json({ ok: true, id: assignment.id, itemId: normItem.id, server: true, rev: pubSave.rev });
   });
 
   /** Answers from games: {day, game, words:[{w, t, ok}], correct, wrong}. Playing counts as an active day. */
