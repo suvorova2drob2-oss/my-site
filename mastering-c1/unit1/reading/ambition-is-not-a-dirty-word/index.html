@@ -7,6 +7,26 @@
   <link rel="stylesheet" href="../../../../css/cpe-reading-part5-shell.css" />
   <link rel="stylesheet" href="../../../../css/mastering-c1-strategy.css" />
   <link rel="stylesheet" href="../../../../css/unit1-lifestyle-phrases-drawer.css" />
+  <link rel="dns-prefetch" href="https://storage.yandexcloud.net" />
+  <style>
+    .mc1-strategy-audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 10px;
+    }
+    .mc1-strategy-audio-row .mc1-strategy-btn {
+      margin-top: 0;
+      flex: 0 0 auto;
+    }
+    .mc1-strategy-audio-row audio {
+      flex: 1 1 200px;
+      min-width: 180px;
+      max-width: min(440px, 100%);
+      height: 36px;
+    }
+  </style>
 </head>
 <body class="cpe-r5-body">
   <main class="page cpe-r5-page">
@@ -91,6 +111,22 @@
         "If you are unsure, choose one of the options. Marks are not deducted for incorrect answers."
       ]
     });
+
+    (function wireStrategyArticleAudio() {
+      var pack = window.MC1_U1_READING_AMBITION;
+      var btn = document.querySelector(".mc1-strategy-btn");
+      if (!btn || !pack || !pack.audioSrc) return;
+      var row = document.createElement("div");
+      row.className = "mc1-strategy-audio-row";
+      btn.parentNode.insertBefore(row, btn);
+      row.appendChild(btn);
+      var audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "metadata";
+      audio.src = pack.audioSrc;
+      audio.setAttribute("aria-label", "Listen to the article");
+      row.appendChild(audio);
+    })();
   </script>
   <script src="../../../../js/mc1-u1-reading-ambition-lexis.js"></script>
   <script src="../../../../js/fce-cool-phrases-drawer.js"></script>

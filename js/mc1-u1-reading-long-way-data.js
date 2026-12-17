@@ -10,6 +10,9 @@ window.MC1_U1_READING_LONG_WAY = {
   passageHead: "A long way to the top",
   passageHeadHint: "Read and locate evidence before checking.",
   instr: "For questions 1\u20136, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  audioSrc:
+    "https://storage.yandexcloud.net/cpeaudio/mastering%20c1/one-of-the-most-famous-quotations-in-ttsmaker.app.mp3",
+  audioLabel: "Listen to the article",
 
   passage: [
     "<p>One of the most famous quotations in mountaineering history is surely \u2018Because it is there.\u2019 These words were reportedly spoken by English adventurer George Mallory in 1923 in response to a journalist asking why he wanted to climb Mount Everest. No doubt one of the reasons for the quote\u2019s <strong>longevity</strong> is that it still represents the attitude of many of his kind today. But Mallory and his <strong>iconic</strong> words also continue to capture the public imagination because of the mystery surrounding his fate. Mallory and his climbing partner were last seen alive approximately 245 m below the summit. From here they may have pushed on and reached the summit, but the evidence is <strong>inconclusive</strong>. Had Mallory been in possession of the kind of camera adventurers take for granted today, his fate would no longer be the subject of <strong>speculation</strong>.</p>",

@@ -10,6 +10,8 @@ window.MC1_U1_READING_AMBITION = {
   passageHeadHint: "THE PSYCHOLOGY OF SUCCESS \u00b7 Read and locate evidence before checking.",
   instr:
     "You are going to read an article about the psychology of ambition. For questions 1\u20136, choose the answer (<strong>A</strong>, <strong>B</strong>, <strong>C</strong> or <strong>D</strong>) which you think fits best according to the text.",
+  audioSrc:
+    "https://storage.yandexcloud.net/cpeaudio/mastering%20c1/most-of-us-struggle-to-achieve-our-ttsmaker.app.mp3",
 
   passage: [
     "<p>Most of us struggle to achieve our ambitions, and in many cases, it\u2019s because cultural and psychological barriers are holding us back. Building the lives we dream about may start with addressing these barriers, experts say. Few attributes unite us as powerfully as ambition. Ask a child what they\u2019d like to be when they grow up and it\u2019s clear that a common human drive is the ability to imagine a life that reflects our talent and potential. But for every feature about a rags-to-riches start-up or Instagram-endorsed vision of a glamorous entrepreneurial lifestyle, there\u2019s the story of someone who hasn\u2019t achieved the ambition burning inside them \u2013 whether this involves starting a food business or launching the footwear line they\u2019ve been designing in their bedroom.</p>",

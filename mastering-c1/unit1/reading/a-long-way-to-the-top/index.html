@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../../../../css/cpe-reading-part5-shell.css" />
   <link rel="stylesheet" href="../../../../css/mastering-c1-strategy.css" />
   <link rel="stylesheet" href="../../../../css/unit1-lifestyle-phrases-drawer.css" />
+  <link rel="dns-prefetch" href="https://storage.yandexcloud.net" />
   <style>
     .mc1-speak3 {
       margin-top: 22px;
@@ -46,6 +47,24 @@
       margin-left: auto;
       margin-right: auto;
     }
+    .mc1-r5-audio {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--cpe-r5-line-soft);
+      background: rgba(15, 23, 34, 0.55);
+    }
+    .mc1-r5-audio label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cpe-r5-accent);
+    }
+    .mc1-r5-audio audio {
+      width: 100%;
+      max-width: 640px;
+    }
   </style>
 </head>
 <body class="cpe-r5-body mc1-r5-long-way">
@@ -58,6 +77,11 @@
       </div>
       <a class="back cpe-r5-back" href="../index.html">&larr; Reading</a>
     </header>
+
+    <section class="mc1-r5-audio" id="article-audio-section" hidden>
+      <label for="article-audio" id="article-audio-label">Listen to the article</label>
+      <audio id="article-audio" controls preload="metadata"></audio>
+    </section>
 
     <section class="main-grid cpe-r5-main-grid">
       <section class="right-pane cpe-r5-passage-pane">
@@ -118,8 +142,19 @@
   <script src="../../../../js/cpe-reading-part5-engine.js"></script>
   <script src="../../../../js/mastering-c1-strategy.js"></script>
   <script>
-    CPE_READING_PART5.mountPage({ pack: window.MC1_U1_READING_LONG_WAY });
+    var pack = window.MC1_U1_READING_LONG_WAY;
+    CPE_READING_PART5.mountPage({ pack: pack });
     MC1_READING_LIVE.register("MC1_U1_READING_LONG_WAY");
+
+    (function wireArticleAudio() {
+      if (!pack || !pack.audioSrc) return;
+      var section = document.getElementById("article-audio-section");
+      var audio = document.getElementById("article-audio");
+      var label = document.getElementById("article-audio-label");
+      if (label && pack.audioLabel) label.textContent = pack.audioLabel;
+      if (audio) audio.src = pack.audioSrc;
+      if (section) section.hidden = false;
+    })();
 
     // Book: key words underlined in the first two questions
     (function () {
