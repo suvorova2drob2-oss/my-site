@@ -1,0 +1,188 @@
+/* Mastering C1 — letter gap: chip + popover (hidden <select> for check engines) */
+
+/* Grammar lists: never grid-split sentence + gap into a column */
+.mc1-ex .gr-list > li:has(select.mc1-letter-gap) {
+  display: block !important;
+  grid-template-columns: unset;
+  gap: unset;
+  position: relative;
+  padding-left: 1.9em;
+  line-height: 1.85;
+}
+.mc1-ex .gr-list > li:has(select.mc1-letter-gap) .n {
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  margin-right: 0;
+}
+
+.mc1-letter-gap-wrap {
+  display: inline;
+  position: relative;
+}
+.mc1-ex select.mc1-letter-gap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.mc1-letter-gap-btn {
+  display: inline-block;
+  vertical-align: baseline;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
+  min-width: 2.65rem;
+  margin: 0 0.2em;
+  padding: 5px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.2;
+  color: #f4efe4;
+  border: 1px solid rgba(143, 201, 192, 0.45);
+  background: rgba(10, 20, 28, 0.9);
+  border-bottom: 2px solid rgba(143, 201, 192, 0.55);
+}
+.mc1-letter-gap-btn:hover {
+  background: rgba(143, 201, 192, 0.12);
+}
+.mc1-letter-gap-btn.is-empty {
+  color: #7a8f98;
+  font-weight: 600;
+}
+.mc1-letter-gap-btn.is-label {
+  min-width: 0;
+  max-width: min(20rem, 100%);
+  font-weight: 600;
+  font-size: 0.92em;
+  white-space: normal;
+  text-align: center;
+  vertical-align: bottom;
+  line-height: 1.3;
+  padding: 0 4px 2px;
+}
+.mc1-letter-gap-wrap:has(select.is-ok) .mc1-letter-gap-btn {
+  border-color: #7fd1b0;
+  border-bottom-color: #7fd1b0;
+  background: rgba(127, 209, 176, 0.14);
+  color: #d1fae5;
+}
+.mc1-letter-gap-wrap:has(select.is-bad) .mc1-letter-gap-btn {
+  border-color: #e58b8b;
+  border-bottom-color: #e58b8b;
+  background: rgba(229, 139, 139, 0.14);
+  color: #fecaca;
+}
+.mc1-letter-gap-key {
+  display: none;
+  margin-left: 4px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #34d399;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  background: rgba(16, 42, 36, 0.65);
+  vertical-align: baseline;
+}
+.mc1-letter-gap-key::before {
+  content: "→ ";
+  color: #6ee7b7;
+  font-weight: 700;
+}
+.mc1-letter-gap-wrap:has(select.is-bad) .mc1-letter-gap-key.is-show {
+  display: inline-block;
+}
+
+.mc1-letter-popover {
+  position: fixed;
+  z-index: 12000;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(143, 201, 192, 0.45);
+  background: linear-gradient(165deg, #1e3340, #0f1a22);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+  width: min(17.5rem, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+}
+.mc1-letter-popover[hidden] {
+  display: none !important;
+}
+.mc1-letter-popover-title {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #9ab0b8;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.mc1-letter-popover-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mc1-letter-popover:not(.is-rich) .mc1-letter-popover-opts {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mc1-letter-popover-opt {
+  font: inherit;
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #f0f8f6;
+  border: 1px solid rgba(143, 201, 192, 0.28);
+  background: rgba(8, 18, 28, 0.85);
+  text-align: left;
+  line-height: 1.35;
+}
+.mc1-letter-popover:not(.is-rich) .mc1-letter-popover-opt {
+  width: auto;
+  min-width: 2.5rem;
+  justify-content: center;
+  font-weight: 800;
+  padding: 8px 14px;
+}
+.mc1-letter-popover-opt .mc1-pop-letter {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: var(--c1-accent, #8fc9c0);
+  min-width: 1.1rem;
+}
+.mc1-letter-popover-opt:hover {
+  background: rgba(94, 200, 240, 0.18);
+  border-color: rgba(94, 200, 240, 0.45);
+}
+.mc1-letter-popover-opt.is-picked {
+  border-color: #7fd1b0;
+  background: rgba(127, 209, 176, 0.2);
+}
+.mc1-letter-popover-opt .sub {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #c5d4d8;
+  line-height: 1.35;
+  white-space: normal;
+}
+.mc1-letter-popover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 11999;
+  background: transparent;
+}
+.mc1-letter-popover-backdrop[hidden] {
+  display: none !important;
+}

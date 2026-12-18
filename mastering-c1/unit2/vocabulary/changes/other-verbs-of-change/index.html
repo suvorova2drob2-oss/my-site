@@ -36,54 +36,83 @@
     }
     .mc1-ov-item.is-ok { background: rgba(72, 160, 120, 0.08); border-radius: 8px; margin: 0 -6px; padding-left: 6px; padding-right: 6px; }
     .mc1-ov-item.is-bad { background: rgba(200, 90, 90, 0.08); border-radius: 8px; margin: 0 -6px; padding-left: 6px; padding-right: 6px; }
+    .mc1-ov-hint {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: #9ab0b8;
+      line-height: 1.45;
+    }
     .mc1-ov-pick {
       display: inline-flex;
       flex-wrap: wrap;
-      align-items: baseline;
-      gap: 2px 2px;
-      vertical-align: baseline;
-      margin: 0 3px;
+      align-items: center;
+      gap: 6px;
+      vertical-align: middle;
+      margin: 0 6px;
     }
     .mc1-ov-pick label {
       display: inline-flex;
+      align-items: center;
       cursor: pointer;
       margin: 0;
-      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 201, 192, 0.4);
+      background: rgba(12, 24, 32, 0.9);
+      transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
+    }
+    .mc1-ov-pick label:hover {
+      border-color: var(--c1-accent);
+      background: rgba(143, 201, 192, 0.12);
     }
     .mc1-ov-pick input {
       position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
     }
     .mc1-ov-pick em {
       font-style: italic;
-      font-weight: 600;
-      color: #c8dde2;
-      padding: 0 2px;
-      border-radius: 4px;
-      border: 1px solid transparent;
+      font-weight: 700;
+      color: #e8f4f6;
+      pointer-events: none;
     }
-    .mc1-ov-pick label:has(input:checked) em {
-      color: #8fc9c0;
-      border-color: rgba(143, 201, 192, 0.5);
-      background: rgba(143, 201, 192, 0.12);
+    .mc1-ov-pick label.is-picked {
+      border-color: #8fc9c0;
+      background: rgba(143, 201, 192, 0.22);
+      box-shadow: 0 0 0 1px rgba(143, 201, 192, 0.35);
     }
-    .mc1-ov-item.is-bad .mc1-ov-pick label:has(input:checked) em {
-      color: #f0b6b6;
-      border-color: rgba(240, 182, 182, 0.45);
-      background: rgba(200, 90, 90, 0.1);
+    .mc1-ov-item.is-bad .mc1-ov-pick label.is-picked {
+      border-color: #e58b8b;
+      background: rgba(229, 139, 139, 0.16);
+      box-shadow: 0 0 0 1px rgba(229, 139, 139, 0.35);
     }
-    .mc1-ov-item.is-ok .mc1-ov-pick label:has(input:checked) em {
-      color: #9de8c8;
-      border-color: rgba(120, 200, 160, 0.5);
+    .mc1-ov-item.is-bad .mc1-ov-pick label.is-picked em { color: #fecaca; }
+    .mc1-ov-item.is-ok .mc1-ov-pick label.is-picked {
+      border-color: #7fd1b0;
+      background: rgba(127, 209, 176, 0.2);
     }
-    .mc1-ov-sep {
-      color: #6a858c;
+    .mc1-ov-item.is-ok .mc1-ov-pick label.is-picked em { color: #d1fae5; }
+    .mc1-ov-sep { display: none; }
+    .mc1-ov-key {
+      display: none;
+      margin-left: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
       font-style: italic;
-      padding: 0 4px;
-      user-select: none;
+      color: #34d399;
+      vertical-align: middle;
     }
+    .mc1-ov-key::before {
+      content: "→ ";
+      font-style: normal;
+      color: #6ee7b7;
+    }
+    .mc1-ov-item.is-bad .mc1-ov-key.is-show { display: inline; }
   </style>
 </head>
 <body class="mc1-ex">
@@ -98,6 +127,7 @@
 
     <section class="gr-block" id="mc1-u2-other-verbs">
       <p class="gr-instr">Choose the correct verb to complete each sentence.</p>
+      <p class="mc1-ov-hint"><strong>Tap one verb</strong> in each row (pill buttons), then <strong>Check</strong>.</p>
       <ol class="mc1-ov-list">
         <li class="mc1-ov-item" data-key="converted">
           The building used to be a factory, but it&rsquo;s been
@@ -213,7 +243,7 @@
     </p>
   </main>
 
-  <script src="../../../../../js/mc1-u2-vocab-other-verbs-of-change.js?v=1"></script>
+  <script src="../../../../../js/mc1-u2-vocab-other-verbs-of-change.js?v=2"></script>
   <script src="../../../../../js/mastering-c1-live-tail.js"></script>
 </body>
 </html>

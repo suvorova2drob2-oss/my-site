@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../../../css/mastering-c1-exercise.css" />
   <link rel="stylesheet" href="../../../../css/mastering-c1-grammar.css" />
+  <link rel="stylesheet" href="../../../../css/mastering-c1-gapfill.css" />
+  <link rel="stylesheet" href="../../../../css/mc1-letter-gap-picker.css" />
   <style>
     .mc1-changes-lead {
       margin: 0 0 12px;
@@ -16,52 +18,158 @@
       color: #9ab0b8;
       line-height: 1.45;
     }
-    .mc1-speak-fold {
-      margin: 0 0 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(233, 167, 127, 0.35);
-      background: rgba(120, 53, 15, 0.18);
-      font-size: 0.9rem;
-      color: #fde8d8;
+    .mc1-change-ex1-instr {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #d3e0e4;
     }
-    .mc1-speak-fold summary {
-      cursor: pointer;
-      padding: 0.35rem 0.55rem;
-      font-weight: 800;
+    .mc1-change-ex1-instr .speak {
       color: #e9a77f;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-right: 0.35em;
+    }
+  /* Book-style peach box · two rows · change + … */
+    .mc1-change-phrase-box {
+      margin: 0 0 14px;
+      padding: 16px 18px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(233, 167, 127, 0.45);
+      background: linear-gradient(180deg, rgba(254, 215, 190, 0.14), rgba(120, 53, 15, 0.22));
+      text-align: center;
+    }
+    .mc1-change-phrase-box .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 14px;
+      margin: 0;
+      padding: 0;
       list-style: none;
     }
-    .mc1-speak-fold summary::-webkit-details-marker { display: none; }
-    .mc1-speak-fold .inner { padding: 0 0.55rem 0.5rem; line-height: 1.45; }
+    .mc1-change-phrase-box .row + .row { margin-top: 12px; }
+    .mc1-change-phrase-box .phrase {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      gap: 0.35em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(10, 20, 28, 0.35);
+      border: 1px solid rgba(217, 201, 163, 0.2);
+      font-size: 0.95rem;
+      color: #f5ebe0;
+      white-space: nowrap;
+    }
+    .mc1-change-phrase-box .phrase .verb {
+      font-weight: 800;
+      color: #8fc9c0;
+      font-size: 0.88rem;
+    }
+    .mc1-change-ex1-example {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border-left: 3px solid rgba(143, 201, 192, 0.5);
+      background: rgba(18, 30, 40, 0.45);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #c5d4d8;
+    }
+    .mc1-change-ex1-example em { color: #e9a77f; font-style: normal; font-weight: 800; }
+    .mc1-adj-bank {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      text-align: left;
+    }
+    .mc1-adj-bank .mc1-adj-line strong {
+      display: inline-block;
+      min-width: 1.35rem;
+      color: var(--c1-accent);
+    }
+    .gr-list.gr-change-adj > li {
+      display: block;
+      position: relative;
+      padding-left: 1.9em;
+      line-height: 1.85;
+      margin-bottom: 14px;
+      text-wrap: pretty;
+    }
+    .gr-list.gr-change-adj .mc1-inline-sent {
+      display: inline;
+    }
+    .gr-list.gr-change-adj .mc1-letter-gap-btn {
+      min-width: 2rem;
+      padding: 0 4px 2px;
+      margin: 0 0.35em;
+      border-radius: 0;
+      border: 0;
+      border-bottom: 2px solid rgba(143, 201, 192, 0.7);
+      background: rgba(143, 201, 192, 0.06);
+      font-size: 0.95em;
+      line-height: 1.3;
+    }
+    .gr-list.gr-change-adj .mc1-letter-gap-btn.is-label {
+      max-width: none;
+      text-align: left;
+      font-style: italic;
+      color: #e8f0f2;
+    }
+    .gr-list.gr-change-adj .mc1-letter-gap-btn:hover {
+      background: rgba(143, 201, 192, 0.1);
+    }
+    .gr-list.gr-change-adj .mc1-letter-gap-wrap:has(select.is-ok) .mc1-letter-gap-btn,
+    .gr-list.gr-change-adj .mc1-letter-gap-wrap:has(select.is-bad) .mc1-letter-gap-btn {
+      border-radius: 0;
+    }
+    .gr-list.gr-change-adj > li .n {
+      position: absolute;
+      left: 0;
+      top: 0.12em;
+      margin-right: 0;
+    }
     .mc1-verb-pair {
       border-left: 3px solid rgba(143, 201, 192, 0.35);
-      padding-left: 12px;
-      margin-bottom: 14px;
+      padding: 12px 12px 12px 14px;
+      margin-bottom: 16px;
+      border-radius: 0 10px 10px 0;
+      background: rgba(10, 20, 28, 0.25);
     }
     .mc1-verb-pair ol {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       padding-left: 1.25rem;
-      line-height: 1.55;
+      line-height: 1.65;
+    }
+    .mc1-verb-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(217, 201, 163, 0.1);
+      border: 1px solid rgba(217, 201, 163, 0.22);
+      font-size: 0.92rem;
+      color: #efe6cf;
+      line-height: 1.45;
+    }
+    .mc1-verb-opts b {
+      color: var(--c1-accent);
+      font-weight: 800;
+      margin-right: 0.4em;
     }
     .mc1-verb-pair .pair-pick {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 12px;
+      gap: 10px 14px;
       align-items: center;
       font-size: 0.9rem;
+      color: #9ab0b8;
     }
-    .mc1-adj-groups {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 14px;
-      font-size: 0.92rem;
-    }
-    .mc1-adj-groups div {
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: rgba(217, 201, 163, 0.1);
-      border: 1px solid rgba(217, 201, 163, 0.22);
-    }
+    .mc1-verb-pair .pair-pick .mc1-pick-label { font-weight: 700; }
     .mc1-write-area {
       width: 100%;
       min-height: 120px;
@@ -93,15 +201,26 @@
     <!-- Ex 1 -->
     <section class="ex-block">
       <h2 class="ex-title"><span class="num">1</span> Verb + noun collocations</h2>
-      <details class="mc1-speak-fold">
-        <summary><span class="speak">SPEAK</span> &middot; Discuss the box</summary>
-        <div class="inner">Work in pairs. Discuss when or why might you change each of the items in the box below.</div>
-      </details>
-      <div class="word-bank">
-        <span>your doctor</span><span>gear</span><span>your name</span><span>places</span>
-        <span>sides</span><span>the subject</span><span>your tune</span><span>a tyre</span><span>your ways</span>
+      <p class="mc1-change-ex1-instr">
+        <span class="speak">SPEAK</span>
+        Work in pairs. Discuss when or why might you change each of the items in the box below.
+      </p>
+      <div class="mc1-change-phrase-box" aria-label="Items to discuss — verb change">
+        <ul class="row">
+          <li class="phrase"><span class="verb">change</span> your doctor</li>
+          <li class="phrase"><span class="verb">change</span> gear</li>
+          <li class="phrase"><span class="verb">change</span> your name</li>
+          <li class="phrase"><span class="verb">change</span> places</li>
+          <li class="phrase"><span class="verb">change</span> sides</li>
+        </ul>
+        <ul class="row">
+          <li class="phrase"><span class="verb">change</span> the subject</li>
+          <li class="phrase"><span class="verb">change</span> your tune</li>
+          <li class="phrase"><span class="verb">change</span> a tyre</li>
+          <li class="phrase"><span class="verb">change</span> your ways</li>
+        </ul>
       </div>
-      <p class="ex-instr" style="margin-top:12px;">
+      <p class="mc1-change-ex1-example">
         <em>Example:</em> You might change your doctor if you moved house or if you weren&rsquo;t happy with the treatment you were receiving.
       </p>
     </section>
@@ -113,52 +232,60 @@
         The following adjectives can all be used with the noun <em>change</em>. Complete each of the sentences 1&ndash;4 with a
         suitable group of adjectives (a&ndash;d). All of the adjectives in each group must be appropriate for the sentence you choose.
       </p>
-      <div class="mc1-adj-groups">
-        <div><strong>a</strong> economic / political / social</div>
-        <div><strong>b</strong> dramatic / sudden / considerable</div>
-        <div><strong>c</strong> pleasant / refreshing / welcome</div>
-        <div><strong>d</strong> far-reaching / significant / sweeping</div>
+      <div class="concept-box mc1-adj-bank" aria-label="Adjective groups a–d">
+        <div class="mc1-adj-line"><strong>a</strong> economic / political / social</div>
+        <div class="mc1-adj-line"><strong>b</strong> dramatic / sudden / considerable</div>
+        <div class="mc1-adj-line"><strong>c</strong> pleasant / refreshing / welcome</div>
+        <div class="mc1-adj-line"><strong>d</strong> far-reaching / significant / sweeping</div>
       </div>
-      <ol class="gr-list">
+      <ol class="gr-list gr-change-adj">
         <li>
-          <span><span class="n">1</span> It made a/an <strong>change</strong> to see Alex in a suit. He looked very smart for once.</span>
-          <select class="match-gap" aria-label="Sentence 1 group">
-            <option value="">— choose —</option>
-            <option value="a">a — economic / political / social</option>
-            <option value="b">b — dramatic / sudden / considerable</option>
-            <option value="c">c — pleasant / refreshing / welcome</option>
-            <option value="d">d — far-reaching / significant / sweeping</option>
+          <span class="n">1</span>
+          <span class="mc1-inline-sent">It made a/an
+          <select class="match-gap mc1-letter-gap" aria-label="Sentence 1 — group a, b, c or d">
+            <option value="">—</option>
+            <option value="a" data-sub="economic / political / social">a</option>
+            <option value="b" data-sub="dramatic / sudden / considerable">b</option>
+            <option value="c" data-sub="pleasant / refreshing / welcome">c</option>
+            <option value="d" data-sub="far-reaching / significant / sweeping">d</option>
           </select>
+          <strong>change</strong> to see Alex in a suit. He looked very smart for once.</span>
         </li>
         <li>
-          <span><span class="n">2</span> The government has announced plans to make <strong>changes</strong> to the tax system next year.</span>
-          <select class="match-gap" aria-label="Sentence 2 group">
-            <option value="">— choose —</option>
-            <option value="a">a — economic / political / social</option>
-            <option value="b">b — dramatic / sudden / considerable</option>
-            <option value="c">c — pleasant / refreshing / welcome</option>
-            <option value="d">d — far-reaching / significant / sweeping</option>
+          <span class="n">2</span>
+          <span class="mc1-inline-sent">The government has announced plans to make
+          <select class="match-gap mc1-letter-gap" aria-label="Sentence 2 — group a, b, c or d">
+            <option value="">—</option>
+            <option value="a" data-sub="economic / political / social">a</option>
+            <option value="b" data-sub="dramatic / sudden / considerable">b</option>
+            <option value="c" data-sub="pleasant / refreshing / welcome">c</option>
+            <option value="d" data-sub="far-reaching / significant / sweeping">d</option>
           </select>
+          <strong>changes</strong> to the tax system next year.</span>
         </li>
         <li>
-          <span><span class="n">3</span> The <strong>pace of change</strong> has been rather slow in this country recently.</span>
-          <select class="match-gap" aria-label="Sentence 3 group">
-            <option value="">— choose —</option>
-            <option value="a">a — economic / political / social</option>
-            <option value="b">b — dramatic / sudden / considerable</option>
-            <option value="c">c — pleasant / refreshing / welcome</option>
-            <option value="d">d — far-reaching / significant / sweeping</option>
+          <span class="n">3</span>
+          <span class="mc1-inline-sent">The pace of
+          <select class="match-gap mc1-letter-gap" aria-label="Sentence 3 — group a, b, c or d">
+            <option value="">—</option>
+            <option value="a" data-sub="economic / political / social">a</option>
+            <option value="b" data-sub="dramatic / sudden / considerable">b</option>
+            <option value="c" data-sub="pleasant / refreshing / welcome">c</option>
+            <option value="d" data-sub="far-reaching / significant / sweeping">d</option>
           </select>
+          <strong>change</strong> has been rather slow in this country recently.</span>
         </li>
         <li>
-          <span><span class="n">4</span> The lottery win brought about a/an <strong>change</strong> in her circumstances, which she is finding it difficult to cope with.</span>
-          <select class="match-gap" aria-label="Sentence 4 group">
-            <option value="">— choose —</option>
-            <option value="a">a — economic / political / social</option>
-            <option value="b">b — dramatic / sudden / considerable</option>
-            <option value="c">c — pleasant / refreshing / welcome</option>
-            <option value="d">d — far-reaching / significant / sweeping</option>
+          <span class="n">4</span>
+          <span class="mc1-inline-sent">The lottery win brought about a/an
+          <select class="match-gap mc1-letter-gap" aria-label="Sentence 4 — group a, b, c or d">
+            <option value="">—</option>
+            <option value="a" data-sub="economic / political / social">a</option>
+            <option value="b" data-sub="dramatic / sudden / considerable">b</option>
+            <option value="c" data-sub="pleasant / refreshing / welcome">c</option>
+            <option value="d" data-sub="far-reaching / significant / sweeping">d</option>
           </select>
+          <strong>change</strong> in her circumstances, which she is finding it difficult to cope with.</span>
         </li>
       </ol>
       <div class="btn-row">
@@ -181,13 +308,20 @@
           <li>It took him a while to ________ <strong>to being a parent</strong>.</li>
           <li>You can ________ <strong>the height of the chair</strong> by pulling this lever here.</li>
         </ol>
+        <div class="mc1-verb-opts" aria-label="Options for 1 and 2">
+          <span><b>a</b> switch</span>
+          <span><b>b</b> alter</span>
+          <span><b>c</b> vary</span>
+          <span><b>d</b> adjust</span>
+        </div>
         <div class="pair-pick">
-          <select class="match-gap" aria-label="Questions 1 and 2">
-            <option value="">— choose —</option>
-            <option value="a">a switch</option>
-            <option value="b">b alter</option>
-            <option value="c">c vary</option>
-            <option value="d">d adjust</option>
+          <span class="mc1-pick-label">Answer (1 &amp; 2):</span>
+          <select class="match-gap mc1-letter-gap" aria-label="Questions 1 and 2 — a, b, c or d">
+            <option value="">—</option>
+            <option value="a" data-sub="switch">a</option>
+            <option value="b" data-sub="alter">b</option>
+            <option value="c" data-sub="vary">c</option>
+            <option value="d" data-sub="adjust">d</option>
           </select>
         </div>
       </div>
@@ -197,13 +331,20 @@
           <li>They are planning to ________ the old windmill <strong>into</strong> a small guest house.</li>
           <li>The bank has an app that will ________ <strong>dollars into euros</strong> for you.</li>
         </ol>
+        <div class="mc1-verb-opts" aria-label="Options for 3 and 4">
+          <span><b>a</b> transfer</span>
+          <span><b>b</b> transform</span>
+          <span><b>c</b> convert</span>
+          <span><b>d</b> adapt</span>
+        </div>
         <div class="pair-pick">
-          <select class="match-gap" aria-label="Questions 3 and 4">
-            <option value="">— choose —</option>
-            <option value="a">a transfer</option>
-            <option value="b">b transform</option>
-            <option value="c">c convert</option>
-            <option value="d">d adapt</option>
+          <span class="mc1-pick-label">Answer (3 &amp; 4):</span>
+          <select class="match-gap mc1-letter-gap" aria-label="Questions 3 and 4 — a, b, c or d">
+            <option value="">—</option>
+            <option value="a" data-sub="transfer">a</option>
+            <option value="b" data-sub="transform">b</option>
+            <option value="c" data-sub="convert">c</option>
+            <option value="d" data-sub="adapt">d</option>
           </select>
         </div>
       </div>
@@ -213,13 +354,20 @@
           <li><strong>Prices</strong> ________ <strong>according to</strong> the time of year you decide to travel.</li>
           <li>We were advised to ________ <strong>the children&rsquo;s diet</strong> as much as possible.</li>
         </ol>
+        <div class="mc1-verb-opts" aria-label="Options for 5 and 6">
+          <span><b>a</b> adapt</span>
+          <span><b>b</b> shift</span>
+          <span><b>c</b> vary</span>
+          <span><b>d</b> modify</span>
+        </div>
         <div class="pair-pick">
-          <select class="match-gap" aria-label="Questions 5 and 6">
-            <option value="">— choose —</option>
-            <option value="a">a adapt</option>
-            <option value="b">b shift</option>
-            <option value="c">c vary</option>
-            <option value="d">d modify</option>
+          <span class="mc1-pick-label">Answer (5 &amp; 6):</span>
+          <select class="match-gap mc1-letter-gap" aria-label="Questions 5 and 6 — a, b, c or d">
+            <option value="">—</option>
+            <option value="a" data-sub="adapt">a</option>
+            <option value="b" data-sub="shift">b</option>
+            <option value="c" data-sub="vary">c</option>
+            <option value="d" data-sub="modify">d</option>
           </select>
         </div>
       </div>
@@ -229,13 +377,20 @@
           <li>The group were asked to ________ <strong>their behaviour</strong> or else leave the hotel.</li>
           <li>We had to ________ <strong>the design of the car</strong> to take account of the rough terrain.</li>
         </ol>
+        <div class="mc1-verb-opts" aria-label="Options for 7 and 8">
+          <span><b>a</b> modify</span>
+          <span><b>b</b> amend</span>
+          <span><b>c</b> transfer</span>
+          <span><b>d</b> convert</span>
+        </div>
         <div class="pair-pick">
-          <select class="match-gap" aria-label="Questions 7 and 8">
-            <option value="">— choose —</option>
-            <option value="a">a modify</option>
-            <option value="b">b amend</option>
-            <option value="c">c transfer</option>
-            <option value="d">d convert</option>
+          <span class="mc1-pick-label">Answer (7 &amp; 8):</span>
+          <select class="match-gap mc1-letter-gap" aria-label="Questions 7 and 8 — a, b, c or d">
+            <option value="">—</option>
+            <option value="a" data-sub="modify">a</option>
+            <option value="b" data-sub="amend">b</option>
+            <option value="c" data-sub="transfer">c</option>
+            <option value="d" data-sub="convert">d</option>
           </select>
         </div>
       </div>
@@ -245,13 +400,20 @@
           <li>Twelve European countries ________ <strong>over to the euro</strong> on 1 January 2002.</li>
           <li>I ________ <strong>shifts</strong> with Brian so I could go to my sister&rsquo;s wedding.</li>
         </ol>
+        <div class="mc1-verb-opts" aria-label="Options for 9 and 10">
+          <span><b>a</b> shifted</span>
+          <span><b>b</b> switched</span>
+          <span><b>c</b> transformed</span>
+          <span><b>d</b> altered</span>
+        </div>
         <div class="pair-pick">
-          <select class="match-gap" aria-label="Questions 9 and 10">
-            <option value="">— choose —</option>
-            <option value="a">a shifted</option>
-            <option value="b">b switched</option>
-            <option value="c">c transformed</option>
-            <option value="d">d altered</option>
+          <span class="mc1-pick-label">Answer (9 &amp; 10):</span>
+          <select class="match-gap mc1-letter-gap" aria-label="Questions 9 and 10 — a, b, c or d">
+            <option value="">—</option>
+            <option value="a" data-sub="shifted">a</option>
+            <option value="b" data-sub="switched">b</option>
+            <option value="c" data-sub="transformed">c</option>
+            <option value="d" data-sub="altered">d</option>
           </select>
         </div>
       </div>
@@ -288,6 +450,7 @@
   </main>
 
   <script src="../../../../js/mastering-c1-grammar-match.js"></script>
+  <script src="../../../../js/mc1-letter-gap-picker.js"></script>
   <script src="../../../../js/mastering-c1-live-tail.js"></script>
   <script>
     MC1_GRAMMAR_MATCH.mount({
@@ -298,6 +461,9 @@
       rootId: "mc1-u2-changes-ex3",
       keys: ["d", "c", "c", "a", "b"]
     });
+    MC1_LETTER_GAP_PICKER.bindKeys("mc1-u2-changes-ex2", ["c", "a", "b", "d"]);
+    MC1_LETTER_GAP_PICKER.bindKeys("mc1-u2-changes-ex3", ["d", "c", "c", "a", "b"]);
+    MC1_LETTER_GAP_PICKER.mount({});
     (function () {
       var key = "mc1-u2-changes-ex4";
       var ta = document.getElementById("mc1-u2-changes-write");
