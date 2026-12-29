@@ -985,15 +985,37 @@
     );
   }
 
+  function splitDiscussionBody(body) {
+    var text = String(body || "").trim();
+    if (!text) return [];
+    return text
+      .split(/\?\s+/)
+      .map(function (chunk) {
+        chunk = chunk.trim();
+        if (!chunk) return "";
+        return /[?]$/.test(chunk) ? chunk : chunk + "?";
+      })
+      .filter(Boolean);
+  }
+
   function renderSpeakSide(screen) {
     var s = screen.speak || {};
     var lex = screen.lexRound || null;
     var exRound = screen.exampleRound || null;
+    var discussionBody = String(s.discussionBody || s.discussion || "").trim();
+    var promptLines = [];
+    if (s.discussionQuestions && s.discussionQuestions.length) {
+      promptLines = s.discussionQuestions.map(function (line) {
+        return String(line || "").trim();
+      }).filter(Boolean);
+    } else if (discussionBody) {
+      promptLines = splitDiscussionBody(discussionBody);
+    }
     var questions = s.questions || [];
     var starters = s.starters || [];
     var mission = s.mission || "Answer in English · use the tape phrases.";
     var phrases = screen.phrases || [];
-    var n = questions.length;
+    var n = promptLines.length ? promptLines.length : questions.length;
 
     function normalizeQ(item) {
       if (typeof item === "string") return { q: item, examples: [] };
@@ -1010,7 +1032,32 @@
       episode: "The episode",
     };
 
-    var qsHtml = questions.length
+    var qsHtml = promptLines.length
+      ? '<article class="fb-dq fb-dq--block">' +
+        '<div class="fb-discussion-stack" role="list">' +
+        promptLines
+          .map(function (line, i) {
+            return (
+              '<div class="fb-discussion-stack-row" role="listitem">' +
+              '<div class="fb-dq-num">' +
+              (i + 1) +
+              "</div>" +
+              '<p class="fb-dq-text">' +
+              escapeHtml(line) +
+              "</p></div>"
+            );
+          })
+          .join("") +
+        "</div>" +
+        micPadFor(
+          "deep",
+          90,
+          "Discussion · all prompts",
+          promptLines.join(" "),
+          []
+        ) +
+        "</article>"
+      : questions.length
       ? questions
           .map(function (item, i) {
             var row = normalizeQ(item);
@@ -1210,14 +1257,19 @@
         "</span></button>"
       : "";
 
-    var deepBtn = questions.length
-      ? '<button type="button" class="fb-speak-open fb-speak-open--tape" data-fb-open="deep" aria-haspopup="dialog">' +
-        '<span class="fb-speak-open-kicker">3 · Your turn</span>' +
-        '<span class="fb-speak-open-title">Discussion</span>' +
-        '<span class="fb-speak-open-hint">' +
-        (n ? n + " questions · deeper" : "deeper") +
-        "</span></button>"
-      : "";
+    var deepBtn =
+      promptLines.length || questions.length
+        ? '<button type="button" class="fb-speak-open fb-speak-open--tape" data-fb-open="deep" aria-haspopup="dialog">' +
+          '<span class="fb-speak-open-kicker">3 · Your turn</span>' +
+          '<span class="fb-speak-open-title">Discussion</span>' +
+          '<span class="fb-speak-open-hint">' +
+          (promptLines.length
+            ? promptLines.length + " prompts · numbered"
+            : n
+              ? n + " questions · deeper"
+              : "deeper") +
+          "</span></button>"
+        : "";
 
     var exam = screen.examRound || null;
     window.__fbExamCurrent = exam;

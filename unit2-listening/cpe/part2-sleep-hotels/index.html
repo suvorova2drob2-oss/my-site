@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Unit 2 &middot; Listening Part 2 &mdash; Sleep Hotels (CPE Prep)</title>
   <link rel="stylesheet" href="../../../css/mastering-b2-back-link.css" />
+  <link rel="stylesheet" href="../../../css/unit1-lifestyle-phrases-drawer.css" />
+  <link rel="stylesheet" href="../../../css/u2-cool-phrase-hit.css" />
   <style>
     :root {
       --panel: #1d2b4a;
@@ -41,7 +43,14 @@
       margin-bottom: 20px;
     }
     .top h1 { font-size: 1.28rem; line-height: 1.3; max-width: 34rem; }
-    .top-nav { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .top-nav {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
     .script-pill {
       color: #5ec8f0;
       text-decoration: none;
@@ -71,23 +80,55 @@
       color: #c5d4ef;
       margin-bottom: 18px;
     }
+    .tips-details {
+      margin-bottom: 18px;
+    }
+    .tips-details__sum {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(36, 47, 63, 0.55);
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .tips-details__sum::-webkit-details-marker { display: none; }
+    .tips-details__sum::after {
+      content: "\25BC";
+      font-size: 0.65rem;
+      opacity: 0.75;
+      transition: transform 0.15s ease;
+    }
+    .tips-details[open] .tips-details__sum::after {
+      transform: rotate(180deg);
+    }
+    .tips-details[open] {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(36, 47, 63, 0.55);
+      padding: 12px 14px 14px;
+    }
+    .tips-details[open] .tips-details__sum {
+      margin-bottom: 10px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      border-radius: 0;
+      color: var(--muted);
+    }
     .tips-box {
       font-size: 0.88rem;
       line-height: 1.55;
       color: #c5d4ef;
-      margin-bottom: 18px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: rgba(36, 47, 63, 0.55);
-    }
-    .tips-box .tips-title {
-      font-weight: 800;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 8px;
     }
     .tips-box ul { margin: 0; padding-left: 1.2rem; }
     .tips-box li { margin-bottom: 6px; }
@@ -252,11 +293,13 @@
 
     <p class="exam-strip" role="note">
       <strong>Exam-style view:</strong> no script on this page &mdash; audio and gaps only.
-      Answer check unlocks when the key is added to the data file.
     </p>
 
     <p class="instr" id="page-instr"></p>
-    <div class="tips-box" id="tips-box" hidden></div>
+    <details class="tips-details" id="tips-wrap" hidden>
+      <summary class="tips-details__sum">Don&rsquo;t forget!</summary>
+      <div class="tips-box" id="tips-box"></div>
+    </details>
 
     <p class="task-title">Sleep Hotels</p>
 
@@ -278,6 +321,10 @@
   <script src="../../../js/prep-course-profile.js"></script>
   <script src="../../../js/unit2-listening-part2-sleep-hotels-data.js"></script>
   <script src="../../../js/prep-hub-unit2-nests.js"></script>
+  <script src="../../../js/u2-cool-phrase-highlight.js"></script>
+  <script src="../../../js/fce-cool-phrases-drawer.js"></script>
+  <script src="../../../js/unit2-cpe-listening-p2-sleep-hotels-lexis.js"></script>
+  <script src="../../../js/unit2-cpe-listening-p2-sleep-hotels-phrases-drawer.js"></script>
   <script>
 (function () {
   "use strict";
@@ -288,10 +335,11 @@
   var instr = document.getElementById("page-instr");
   if (instr && pack.instructionHtml) instr.innerHTML = pack.instructionHtml;
 
+  var tipsWrap = document.getElementById("tips-wrap");
   var tipsBox = document.getElementById("tips-box");
-  if (tipsBox && pack.tipsHtml) {
+  if (tipsWrap && tipsBox && pack.tipsHtml) {
     tipsBox.innerHTML = pack.tipsHtml;
-    tipsBox.hidden = false;
+    tipsWrap.hidden = false;
   }
 
   var audioPending = document.getElementById("audio-pending");

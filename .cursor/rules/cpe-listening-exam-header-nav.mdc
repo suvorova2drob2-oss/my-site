@@ -1,0 +1,33 @@
+---
+description: CPE Listening exam task pages — Audioscript + back in one horizontal row
+globs:
+  - unit2-listening/cpe/**
+  - unit*-listening/cpe/**
+alwaysApply: false
+---
+
+# CPE Listening · exam task header (`Audioscript` + `← Listening`)
+
+On **exam-style** listening task pages (gaps / MC on the page, script on a **separate** study page):
+
+## Layout (hard)
+
+1. **One row** in `.top-nav` — **no vertical stack** of two full-width pills.
+2. **Order (left → right):** **`Audioscript (study)`** (`.script-pill`) **then** **back** (`.back` pill from `mastering-b2-back-link.css`).
+3. CSS on `.top-nav`:
+   - `display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;`
+4. **Audioscript** stays a **separate** link to `transcript.html` — not collapsed into the task unless the maintainer asks.
+
+## Etalon
+
+- `unit2-listening/cpe/part2-sleep-hotels/index.html`
+- `unit2-listening/cpe/part2-into-the-wilderness/index.html`
+
+## Forbidden
+
+- `.top-nav { flex-direction: column; }` when the only children are audioscript + level back link (wastes header height).
+- Putting **Audioscript** below **← Listening** in a second row by default.
+
+## New Part 2 / similar CPE listening tasks
+
+Copy the **`.top-nav`** block + **`.script-pill`** styles from the etalon; wire `transcript.html?course=cpe` and the same `back-link` / Prep `backLabel` pattern as sibling tasks.

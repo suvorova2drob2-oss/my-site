@@ -31,13 +31,35 @@
           "</li>";
         lastGroup = group;
       }
-      html +=
-        '<li class="fce-u1-ph-item">' +
-        '<p class="fce-u1-ph-en">' +
-        esc(p.en) +
-        "</p>";
-      if (p.ru) {
-        html += '<p class="fce-u1-ph-ru">' + esc(p.ru) + "</p>";
+      html += '<li class="fce-u1-ph-item">';
+      if (p.contrast && p.contrast.en) {
+        html +=
+          '<div class="fce-u1-ph-vs" role="group" aria-label="' +
+          esc(p.en + " vs " + p.contrast.en) +
+          '">' +
+          '<div class="fce-u1-ph-vs-cell fce-u1-ph-vs-cell--a">' +
+          '<span class="fce-u1-ph-vs-label">A</span>' +
+          "<span>" +
+          esc(p.en) +
+          "</span>" +
+          (p.ru ? '<span class="fce-u1-ph-vs-ru">' + esc(p.ru) + "</span>" : "") +
+          "</div>" +
+          '<span class="fce-u1-ph-vs-mid" aria-hidden="true">vs</span>' +
+          '<div class="fce-u1-ph-vs-cell fce-u1-ph-vs-cell--b">' +
+          '<span class="fce-u1-ph-vs-label">B</span>' +
+          "<span>" +
+          esc(p.contrast.en) +
+          "</span>" +
+          (p.contrast.ru
+            ? '<span class="fce-u1-ph-vs-ru">' + esc(p.contrast.ru) + "</span>"
+            : "") +
+          "</div>" +
+          "</div>";
+      } else {
+        html += '<p class="fce-u1-ph-en">' + esc(p.en) + "</p>";
+        if (p.ru) {
+          html += '<p class="fce-u1-ph-ru">' + esc(p.ru) + "</p>";
+        }
       }
       if (p.context) {
         html +=

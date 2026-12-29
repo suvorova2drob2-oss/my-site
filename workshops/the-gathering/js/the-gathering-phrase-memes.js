@@ -182,7 +182,7 @@
     {
       keys: ["dig you out", "dug you out"],
       img: "memes/28-dig-you-out-meme.jpg",
-      gloss: "вытащил тебя из беды (BrE)",
+      gloss: "публично наехал / отчитал при всех (BrE dig you out)",
     },
     {
       keys: [

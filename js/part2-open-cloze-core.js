@@ -701,6 +701,8 @@
     if (boot.hideSubtitle !== false) boot.hideSubtitle = true;
   } else if (courseSkin === "fce") {
     document.body.classList.add("part2-open-fce-theme");
+  } else {
+    document.body.classList.add("part2-open-cpe-theme");
   }
   document.title = docTitle;
 

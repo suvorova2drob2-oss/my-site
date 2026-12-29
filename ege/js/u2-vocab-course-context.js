@@ -1,6 +1,5 @@
 /**
- * Unit 2 vocabulary: track from URL path or ?course=
- * - CPE Prep: unit2-vocabulary/cpe/
+ * Unit 2 CPE: course= query, back links (folder hub vs Levels hub).
  */
 (function () {
   try {
@@ -27,9 +26,38 @@
       return prefix;
     }
 
-    document.querySelectorAll("#back-link").forEach(function (back) {
-      var toLevels = p.get("prep_stay") === "1" || !!p.get("backLabel");
-      if (toLevels) {
+    function mergeQuery(href, lbl) {
+      var h = String(href || "").trim();
+      if (!h) return h;
+      var base = h.split("#")[0];
+      var hash = h.indexOf("#") >= 0 ? h.slice(h.indexOf("#")) : "";
+      var pathOnly = base.split("?")[0];
+      var qs = base.indexOf("?") >= 0 ? base.slice(base.indexOf("?") + 1) : "";
+      var params = new URLSearchParams(qs);
+      if (lbl && !params.get("backLabel")) {
+        params.set("backLabel", lbl);
+      }
+      var q = params.toString();
+      return pathOnly + (q ? "?" + q : "") + hash;
+    }
+
+    document.querySelectorAll("#back-link, .cpe-level-folder-back").forEach(function (back) {
+      var lbl = p.get("backLabel");
+
+      if (back.hasAttribute("data-u2-vocab-hub-depth")) {
+        var raw = back.getAttribute("href");
+        if (raw) {
+          back.href = withCourseQuery(mergeQuery(raw, lbl));
+        } else {
+          var hubDepth = parseInt(back.getAttribute("data-u2-vocab-hub-depth"), 10);
+          if (isNaN(hubDepth)) hubDepth = 1;
+          back.href = withCourseQuery(relPrefix(hubDepth) + "index.html");
+        }
+        if (lbl) back.textContent = "\u2190 " + lbl;
+        return;
+      }
+
+      if (p.get("prep_stay") === "1") {
         var levelsDepth = parseInt(back.getAttribute("data-u2-levels-depth"), 10);
         if (isNaN(levelsDepth)) levelsDepth = 3;
         var folderId = back.getAttribute("data-u2-prep-folder") || "prep_legacy_u2_vocab";
@@ -37,14 +65,11 @@
           relPrefix(levelsDepth) +
           "index.html?prep_stay=1&screen=unit2&prep_open_folder=" +
           encodeURIComponent(folderId);
-        var lbl = p.get("backLabel");
         if (lbl) back.textContent = "\u2190 " + lbl;
         return;
       }
 
-      var hubDepth = parseInt(back.getAttribute("data-u2-vocab-hub-depth"), 10);
-      if (isNaN(hubDepth)) hubDepth = 1;
-      back.href = withCourseQuery(relPrefix(hubDepth) + "index.html");
+      if (lbl) back.textContent = "\u2190 " + lbl;
     });
 
     document.querySelectorAll("a.u2-cpe-sibling").forEach(function (a) {

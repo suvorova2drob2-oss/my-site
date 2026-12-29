@@ -9,6 +9,15 @@
   --p2-ok: #36d399;
   --p2-bad: #f87171;
   --p2-example: #94a3b8;
+  --p2-body-bg: linear-gradient(180deg, #09122a 0%, #101d3c 100%);
+  --p2-gap-border: #4d6fa1;
+  --p2-gap-bg: #12264b;
+  --p2-gap-text: #fff;
+  --p2-task-paper-bg: var(--p2-panel-soft);
+  --p2-task-paper-text: var(--p2-text);
+  --p2-btn-muted: #3d4f6f;
+  --p2-feedback-bg: #1a2c49;
+  --p2-feedback-text: #d5e2f8;
 }
 * {
   box-sizing: border-box;
@@ -19,7 +28,7 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body.part2-open-body {
-  background: linear-gradient(180deg, #09122a 0%, #101d3c 100%);
+  background: var(--p2-body-bg);
   color: var(--p2-text);
   min-height: 100dvh;
   padding: max(20px, env(safe-area-inset-top, 0px)) 16px max(24px, env(safe-area-inset-bottom, 0px));
@@ -178,11 +187,13 @@ body.part2-open-body {
 }
 .part2-open-task {
   border: 1px solid var(--p2-line);
-  background: var(--p2-panel-soft);
+  background: var(--p2-task-paper-bg);
+  color: var(--p2-task-paper-text);
   border-radius: 12px;
   padding: 16px 16px 18px;
   line-height: 1.7;
   font-size: clamp(0.98rem, 2.8vw, 1.05rem);
+  box-shadow: var(--p2-task-shadow, none);
 }
 .part2-open-task p {
   margin: 0 0 12px;
@@ -193,10 +204,10 @@ body.part2-open-body {
 .part2-open-task .gap {
   width: 6.5rem;
   max-width: 32vw;
-  border: 1px solid #4d6fa1;
+  border: 1px solid var(--p2-gap-border);
   border-radius: 7px;
-  background: #12264b;
-  color: #fff;
+  background: var(--p2-gap-bg);
+  color: var(--p2-gap-text);
   padding: 4px 8px;
   margin: 0 2px;
   font-size: 0.95rem;
@@ -309,15 +320,15 @@ body.part2-open-body {
   color: #05271a;
 }
 .part2-btn-reset {
-  background: #3d4f6f;
+  background: var(--p2-btn-muted);
   color: var(--p2-text);
 }
 .part2-feedback {
   margin-top: 12px;
   border-radius: 10px;
   border: 1px solid var(--p2-line);
-  background: #1a2c49;
-  color: #d5e2f8;
+  background: var(--p2-feedback-bg);
+  color: var(--p2-feedback-text);
   padding: 10px 12px;
   line-height: 1.45;
   display: none;
@@ -480,4 +491,91 @@ body.part2-open-body {
 }
 .answer-reveal-btn.part2-reveal-btn:hover {
   filter: brightness(1.08);
+}
+
+/* CPE Prep (`?course=cpe`) — grey shell + light “exam paper” passage */
+body.part2-open-cpe-theme {
+  --p2-panel: #30343c;
+  --p2-panel-soft: #3a3f48;
+  --p2-line: rgba(255, 255, 255, 0.12);
+  --p2-text: #eceff4;
+  --p2-muted: #a8b0bc;
+  --p2-accent: #d4dae3;
+  --p2-ok: #3dd68c;
+  --p2-bad: #fb7185;
+  --p2-example: #64748b;
+  --p2-body-bg: linear-gradient(165deg, #1e2126 0%, #16181c 50%, #121316 100%);
+  --p2-task-paper-bg: linear-gradient(180deg, #f0f2f6 0%, #e4e8ef 100%);
+  --p2-task-paper-text: #1c2433;
+  --p2-task-shadow: 0 8px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --p2-gap-border: #94a3b8;
+  --p2-gap-bg: #ffffff;
+  --p2-gap-text: #0f172a;
+  --p2-btn-muted: #4b5563;
+  --p2-feedback-bg: rgba(48, 52, 60, 0.95);
+  --p2-feedback-text: #e8ecf2;
+}
+body.part2-open-cpe-theme .part2-open-page {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+body.part2-open-cpe-theme .part2-open-top {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+body.part2-open-cpe-theme .part2-open-top h1 {
+  font-size: clamp(0.92rem, 2.6vw, 1.12rem);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #f4f6f8;
+}
+body.part2-open-cpe-theme .part2-open-back {
+  color: #9ec9f0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(158, 201, 240, 0.28);
+  background: rgba(10, 20, 38, 0.4);
+  text-decoration: none;
+}
+body.part2-open-cpe-theme .part2-open-back:hover {
+  text-decoration: none;
+  border-color: rgba(158, 201, 240, 0.5);
+  background: rgba(158, 201, 240, 0.1);
+}
+body.part2-open-cpe-theme .part2-open-task {
+  border-color: #c2c9d4;
+  border-radius: 14px;
+}
+body.part2-open-cpe-theme .part2-open-task .gap {
+  border-style: dashed;
+  border-width: 2px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+body.part2-open-cpe-theme .part2-open-task .gap:focus {
+  outline: none;
+  border-style: solid;
+  border-color: #475569;
+  box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.25);
+}
+body.part2-open-cpe-theme .part2-open-task .gap.ok {
+  border-style: solid;
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+body.part2-open-cpe-theme .part2-open-task .gap.bad {
+  border-style: solid;
+  background: #fff1f2;
+  border-color: #f43f5e;
+}
+body.part2-open-cpe-theme .part2-open-task .p2-inline-key {
+  color: #047857;
+}
+body.part2-open-cpe-theme .part2-btn-check {
+  background: linear-gradient(135deg, #3dd68c, #2cb67d);
+  color: #052014;
+}
+body.part2-open-cpe-theme .part2-inline-panel {
+  background: rgba(36, 40, 48, 0.92);
+  border-color: rgba(255, 255, 255, 0.12);
 }

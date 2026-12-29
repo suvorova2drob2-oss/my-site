@@ -302,7 +302,7 @@
       icon: "⚡",
       tagline: "Knock it out of the park · scraps · glow-up · politics",
       synopsis:
-        "Five beats · scraps & glow-up · gym culture & fallout. Clip → tape → talk.",
+        "Six beats · scraps & glow-up · gym culture · banter & confidence. Clip → tape → talk.",
       beats: [
         {
           id: "beat-1-smash-done",
@@ -458,7 +458,7 @@
           id: "beat-4-boots-game",
           label: "Beat 4 · Fill your boots · head in the game",
           teacher:
-            "Beat 4 · go for it / overload / focus / rescue. Tape: fill your boots · they're giving you loads · get your head in the game · dig you out.",
+            "Beat 4 · go for it / overload / focus · public dig. Tape: fill your boots · they're giving you loads · get your head in the game · dig you out.",
           blocks: ["watch", "context", "speak"],
           phrases: [
             "Fill your boots",
@@ -471,43 +471,20 @@
             note: "Beat 4 clip · he's slaying him.",
           },
           context: {
-            tone: "BrE push · overload · teamwork",
+            tone: "BrE push · overload · public call-out",
             meanings: [
               "fill your boots = help yourself / take as much as you want — often permission (BrE informal).",
               "they're giving you loads = they're giving you a lot (work, hassle, material, opportunity — context decides).",
               "get your head in the game = concentrate; stop drifting; engage properly.",
-              "dig you out = help you out of trouble / a mess (BrE informal).",
+              "dig you out = tear into you publicly — criticise or attack you in front of others (BrE informal, show sense).",
             ],
           },
           speak: {
-            mission: "60–90 s · steal ≥3 tape lines · your week, not plot.",
-            starters: [
-              "Fill your boots — …",
-              "They're giving me loads at the moment…",
-              "I need to get my head in the game because…",
-              "Someone dug me out when…",
-            ],
-            questions: [
-              {
-                q: "When can you say Fill your boots — food, info, opportunity — and when does it sound wrong?",
-                examples: [
-                  "Help yourself · take what you need.",
-                ],
-              },
-              {
-                q: "They're giving you loads — work, homework, or good things? Which fits your life now?",
-                examples: [
-                  "They're giving us loads on this project.",
-                ],
-              },
-              {
-                q: "What makes you get your head in the game — and who last dug you out of a hole?",
-                examples: [
-                  "Get your head in the game for the exam.",
-                  "My friend dug me out when I was stuck.",
-                ],
-              },
-            ],
+            mission:
+              "Pair or small group · use the cool words · 60–90 s per speaker, then swap.",
+            discussionBody:
+              "Does competitive sport actually build character, or does it just encourage bullying and toxic toughness? How do you tell the difference between harmless banter among teammates and genuine bullying? When should parents step in to \"dig their kids out\" of trouble, and when should they let them fail on their own? What helps you \"get your head in the game\" when you feel overwhelmed or criticized in public?",
+            questions: [],
           },
         },
         {
@@ -547,42 +524,67 @@
           },
           speak: {
             mission:
-              "60–90 s · ≥4 phrases · no real names · spike topic = facts + safety only.",
-            starters: [
-              "They came with their tail between their legs…",
-              "I'm gonna speak plainly:",
-              "There's a natural pecking order when…",
+              "Pair or small group · ≥4 cool words · no real names · spike = facts + safety only.",
+            discussionBody:
+              "At what point does a supportive parent become an \"over-invested\" one, and how does that affect a child's motivation? Is brutal honesty from a coach or mentor helpful for growth, or does it just destroy confidence? Do you think a \"natural pecking order\" is inevitable in competitive teams or workplaces, or can leaders prevent it? Why do institutions or families sometimes let serious incidents slide \"without so much as a wag of the finger\" to protect their reputation?",
+            questions: [],
+          },
+        },
+        {
+          id: "beat-6-on-the-plate",
+          label: "Beat 6 · On the plate · banter",
+          teacher:
+            "Beat 6 · confidence, old rows, banter vs real hurt. Tape: knocked your confidence · still banging on about that · just banter · took a punt on me.",
+          blocks: ["watch", "context", "speak"],
+          phrases: [
+            "it knocked your confidence",
+            "you still banging on about that?",
+            "move schools",
+            "it was just banter",
+            "i wasn't that fussed",
+            "took a punt on me",
+            "you're nowhere near close to",
+          ],
+          watch: {
+            videoUrl: "media/lesson2/06-on-the-plate.mp4",
+            note: "Beat 6 clip · on the plate · steal tape from context.",
+          },
+          context: {
+            tone: "Confidence · old argument · banter · chance",
+            meanings: [
+              "it knocked your confidence = it shook / damaged how sure you felt about yourself.",
+              "you still banging on about that? = are you still going on / complaining about that? (BrE informal, impatient).",
+              "move schools = change to a different school.",
+              "it was just banter = it was only joking / teasing — not meant as a real attack.",
+              "I wasn't that fussed = I wasn't that bothered / I didn't care much (BrE).",
+              "took a punt on me = took a chance / gambled on me (BrE informal punt = risky bet).",
+              "you're nowhere near close to = you're not even close to (doing / reaching something).",
             ],
-            questions: [
-              {
-                q: "When have you seen someone show up with their tail between their legs — or a natural pecking order at school/work?",
-                examples: [
-                  "Sport / theatre / office hierarchy.",
-                ],
-              },
-              {
-                q: "Over-invested parents vs support — where's the line?",
-                examples: [
-                  "Only a handful have what it takes — is that fair to say out loud?",
-                ],
-              },
-              {
-                q: "This is gonna blow up quickly — gossip, scandal, or social media in your world? (Not plot spoilers.)",
-                examples: [
-                  "I'm gonna speak plainly about…",
-                ],
-              },
+          },
+          speak: {
+            mission:
+              "Pair or small group · steal the cool words · 60–90 s per speaker, then swap.",
+            discussionQuestions: [
+              "Have you ever received harsh feedback that really knocked your confidence and made you feel like you were nowhere near close to your goal? How did you bounce back?",
+              "When something goes wrong, are you the type of person who genuinely isn't that fussed, or do your friends sometimes tell you, \"You still banging on about that?\"",
+              "If a teenager or an adult is unhappy in a toxic environment, is it better to stay and fight, or simply walk away and start fresh — like having to move schools or change jobs?",
+              "Can you remember a time when a mentor, boss, or friend took a punt on you even though you didn't have much experience yet?",
+              "Do you agree that handing kids everything on a silver platter is a massive parenting mistake, or is giving your child an easy head start the whole point of working hard?",
+              "How realistic is it to expect young people to have their whole life mapped out right after school? Did you have a clear plan at that age, or did you figure it out along the way?",
+              "Why do some parents use harsh comparisons — like telling a son he's nowhere near close to being a real man — thinking it will motivate him, when it usually just knocks his confidence?",
+              "How can parents strike a balance between supporting their children and doing them a disservice by solving all their problems for them?",
             ],
+            questions: [],
           },
         },
       ],
       finale: {
         prompt:
-          "Improv · 90 s · Lesson 2 tape. Mix beats 1–5 · aim for 6+ phrases.",
+          "Improv · 90 s · Lesson 2 tape. Mix beats 1–6 · aim for 6+ phrases.",
       },
       homework: {
         note:
-          "Beat 2: shadow 3 full lines (had a pop / in bits / believe me over him) × 3 takes. Beat 3: write Who's got a glow-up here? about someone real (no naming if awkward).",
+          "Beat 2: shadow 3 full lines (had a pop / in bits / believe me over him) × 3 takes. Beat 6: shadow you still banging on about that? / it was just banter / took a punt on me × 3 takes.",
       },
     },
   ];
