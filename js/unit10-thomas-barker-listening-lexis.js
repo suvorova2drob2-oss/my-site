@@ -495,12 +495,49 @@
     root.innerHTML = html;
   }
 
+  var DISCUSSION_QUESTIONS = [
+    "Thomas had a loving family and a good upbringing, yet he fell in with a bad crowd at age ten. Why do you think teenagers from good homes sometimes go bad?",
+    "Do you agree that when young people get away with small things (like shoplifting sweets), it encourages them to take bigger risks later?",
+    "Have you ever done something risky or foolish as a teenager when the consequences never even crossed your mind?",
+    "Have you ever followed a friend's bad advice and ended up in a situation you regretted?",
+    "Thomas says that doing a stretch in prison finally brought him to his senses. Do you think punishment is the best way to bring people to their senses, or does something else work better?",
+    "In prison, some people change for the better, while others only meet people who help them commit more crimes. What makes the difference between these two types of people?",
+    "Thomas says he wouldn't have blamed his parents if they had shut the door on him. Where do you draw the line between giving someone a second chance and shutting the door on them?",
+    "Have you ever fallen in with a bad crowd (or just the wrong group of people) at school, university, or work? How did they influence you?",
+    "Wake-Up Calls: What kind of event or conversation usually brings people to their senses when they are making bad choices in life or relationships?",
+    "If a close friend or relative betrayed your trust, would you give them a second chance, or would you shut the door on them completely?"
+  ];
+
+  var SPEAKER_SPEAKING = {
+    groups: [
+      {
+        title: "Youth, crime and second chances",
+        kicker: "Pair discussion · WB Track 10",
+        questions: DISCUSSION_QUESTIONS
+      }
+    ]
+  };
+
+  function discussionPlainAll() {
+    var lines = ["Pair work \u2014 WB Track 10 \u00b7 Thomas Barker (ex-criminal)", ""];
+    var i;
+    for (i = 0; i < DISCUSSION_QUESTIONS.length; i++) {
+      lines.push(i + 1 + ". " + DISCUSSION_QUESTIONS[i]);
+    }
+    return lines.join("\n");
+  }
+
+  function discussionPlainCurrent() {
+    return discussionPlainAll();
+  }
+
   function drawerSpeakers() {
     return [
       {
         id: "thomas-barker",
         letter: "T",
         label: "WB Track 10 · Thomas Barker",
+        speaking: SPEAKER_SPEAKING,
         phrases: PHRASE_ROWS.map(function (r) {
           return {
             en: r.en,
@@ -516,6 +553,9 @@
 
   W.FCE_U10_THOMAS_BARKER_LEXIS = {
     drawerSpeakers: drawerSpeakers,
+    discussionQuestions: DISCUSSION_QUESTIONS,
+    discussionPlainAll: discussionPlainAll,
+    discussionPlainCurrent: discussionPlainCurrent,
     mountTranscript: mountTranscript,
     transcriptTurns: TRANSCRIPT_TURNS,
     transcriptCoolPhrases: TRANSCRIPT_COOL_PHRASES,

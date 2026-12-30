@@ -41,12 +41,20 @@
 
     var idx = 0;
     var flipped = false;
+    var hasVideoCards = cards.some(function (c) {
+      return c && c.video;
+    });
+    var defaultHint = hasVideoCards
+      ? "Clip under the picture: ▶ on the video bar, or Play clip below. Tap the picture (not the bar) to flip."
+      : "Picture only — guess the phrase, then tap to flip and check";
 
     root.innerHTML =
       '<div class="meme-flip-box' +
       (opts.compact ? " meme-flip-box--compact" : "") +
       '">' +
       '<p class="meme-flip-hud" id="memeFlipHud"></p>' +
+      '<div class="meme-flip-stage">' +
+      '<button type="button" class="meme-flip-btn meme-flip-side" id="memeFlipPrev" aria-label="Previous card">←</button>' +
       '<div class="meme-flip-scene' +
       (opts.compact ? " meme-flip-scene--compact" : "") +
       '" id="memeFlipScene" tabindex="0" role="button" aria-label="Meme card — tap to flip">' +
@@ -54,19 +62,27 @@
       '<div class="meme-flip-face meme-flip-front" id="memeFlipFront"></div>' +
       '<div class="meme-flip-face meme-flip-back" id="memeFlipBack"></div>' +
       "</div></div>" +
+      '<button type="button" class="meme-flip-btn meme-flip-side meme-flip-side--next" id="memeFlipNext" aria-label="Next card">→</button>' +
+      "</div>" +
+      '<div class="meme-flip-media-bar" id="memeFlipMediaBar" hidden>' +
+      '<button type="button" class="meme-flip-btn meme-flip-btn--primary" id="memeFlipPlayClip">▶ Play clip</button>' +
+      '<a class="meme-flip-open-vid" id="memeFlipOpenVid" href="#" target="_blank" rel="noopener">Open clip</a>' +
+      '<span class="meme-flip-media-status" id="memeFlipMediaStatus" aria-live="polite"></span>' +
+      "</div>" +
       '<p class="meme-flip-hint">' +
-      esc(opts.hintText || "Picture only — guess the phrase, then tap to flip and check") +
-      "</p>" +
-      '<div class="meme-flip-nav">' +
-      '<button type="button" class="meme-flip-btn" id="memeFlipPrev">← Previous</button>' +
-      '<button type="button" class="meme-flip-btn meme-flip-btn--primary" id="memeFlipNext">Next →</button>' +
-      "</div></div>";
+      esc(opts.hintText || defaultHint) +
+      "</p></div>";
 
     var hud = document.getElementById("memeFlipHud");
     var inner = document.getElementById("memeFlipInner");
     var front = document.getElementById("memeFlipFront");
     var back = document.getElementById("memeFlipBack");
     var scene = document.getElementById("memeFlipScene");
+    var mediaBar = document.getElementById("memeFlipMediaBar");
+    var playClipBtn = document.getElementById("memeFlipPlayClip");
+    var openVidLink = document.getElementById("memeFlipOpenVid");
+    var mediaStatus = document.getElementById("memeFlipMediaStatus");
+    var activeVideo = null;
 
     function render() {
       var c = cards[idx];
@@ -81,15 +97,28 @@
       var hintsRow = hints
         ? '<div class="meme-flip-front-hints">' + hints + "</div>"
         : "";
+      var imgCls =
+        "meme-flip-img" + (hints ? " meme-flip-img--with-hints" : "");
+      var mediaHtml;
+      if (c.video) {
+        mediaHtml =
+          '<video class="' +
+          imgCls +
+          ' meme-flip-vid" src="' +
+          esc(c.video) +
+          '" poster="' +
+          esc(c.img || "") +
+          '" controls loop muted playsinline preload="metadata"></video>';
+      } else {
+        mediaHtml =
+          '<img class="' +
+          imgCls +
+          '" src="' +
+          esc(c.img) +
+          '" alt="" loading="lazy" />';
+      }
       front.innerHTML =
-        '<div class="meme-flip-front-stack">' +
-        '<img class="meme-flip-img' +
-        (hints ? " meme-flip-img--with-hints" : "") +
-        '" src="' +
-        esc(c.img) +
-        '" alt="" loading="lazy" />' +
-        hintsRow +
-        "</div>";
+        '<div class="meme-flip-front-stack">' + mediaHtml + hintsRow + "</div>";
       var phrase = c.headword || c.phrase || "";
       var example = c.example || c.sentence || "";
       var backPhrase = phrase
@@ -104,6 +133,72 @@
         highlightExample(example, c.highlight) +
         "</p>" +
         "</div>";
+      if (mediaBar) mediaBar.hidden = !c.video;
+      if (mediaStatus) mediaStatus.textContent = "";
+      if (playClipBtn) playClipBtn.hidden = !c.video;
+      if (openVidLink) {
+        openVidLink.hidden = !c.video;
+        openVidLink.href = c.video || "#";
+      }
+      wireFrontVideo(c.video);
+    }
+
+    function wireFrontVideo(videoSrc) {
+      var vid = front.querySelector("video.meme-flip-vid");
+      activeVideo = vid || null;
+      if (!vid) return;
+      vid.muted = true;
+      vid.defaultMuted = true;
+      vid.setAttribute("playsinline", "");
+      vid.setAttribute("controlsList", "nodownload");
+      function setStatus(msg) {
+        if (mediaStatus) mediaStatus.textContent = msg || "";
+      }
+      function tryPlay() {
+        if (!vid) return;
+        vid.muted = true;
+        try {
+          vid.currentTime = 0;
+        } catch (err) {}
+        var p = vid.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {
+            setStatus(
+              location.protocol === "file:"
+                ? "Браузер блокирует клип с диска — запусти npm run dev и открой через localhost."
+                : "Нажми ▶ на полоске под картинкой или Open clip."
+            );
+          });
+        }
+      }
+      vid.onplaying = function () {
+        setStatus("Клип идёт (зациклен).");
+      };
+      vid.onerror = function () {
+        setStatus("Файл не загрузился: " + (videoSrc || "video"));
+      };
+      if (location.protocol === "file:") {
+        setStatus("Лучше открыть через npm run dev (не file://).");
+      } else {
+        setStatus("Нажми ▶ на видео или Play clip.");
+      }
+    }
+
+    function onPlayClipClick(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") {
+          e.stopImmediatePropagation();
+        }
+      }
+      if (activeVideo) {
+        activeVideo.muted = true;
+        var p = activeVideo.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {});
+        }
+      }
     }
 
     function toggleFlip() {
@@ -117,9 +212,26 @@
     }
 
     scene.addEventListener("click", function (e) {
-      if (e.target.closest("button, a")) return;
+      if (e.target.closest("button, a, video")) return;
       toggleFlip();
     });
+    if (playClipBtn) {
+      playClipBtn.addEventListener("click", onPlayClipClick, true);
+      playClipBtn.addEventListener("pointerdown", onPlayClipClick, true);
+    }
+    if (mediaBar) {
+      mediaBar.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") {
+          e.stopImmediatePropagation();
+        }
+      }, true);
+    }
+    if (openVidLink) {
+      openVidLink.addEventListener("click", function (e) {
+        e.stopPropagation();
+      }, true);
+    }
     scene.addEventListener("keydown", function (e) {
       if (e.key === " " || e.key === "Enter") {
         e.preventDefault();

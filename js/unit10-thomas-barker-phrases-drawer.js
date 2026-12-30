@@ -19,7 +19,14 @@
       fabTitle: "Cool phrases · WB Track 10",
       drawerTitle: "Cool phrases · Thomas Barker",
       drawerAria: "Unit 10 Workbook Track 10 Cool phrases",
-      speakerSelectLabel: "Track"
+      speakerSelectLabel: "Track",
+      speakingTabLabel: "Discussion",
+      speakingCopyAll:
+        typeof api.discussionPlainAll === "function" ? api.discussionPlainAll : null,
+      speakingCopyCurrent:
+        typeof api.discussionPlainCurrent === "function"
+          ? api.discussionPlainCurrent
+          : null
     });
   }
 

@@ -216,6 +216,7 @@
 
     function showGamesMenu() {
       document.body.classList.remove("lex-game-focus");
+      document.body.classList.remove("lex-meme-open");
       document.body.classList.add("lex-games-menu");
       setLexThemeBarVisible(false);
       const hostEl = gamesHostEl();
@@ -1132,7 +1133,7 @@
       folder.addEventListener("click", (e) => {
         if (
           e.target.closest(
-            "button,input,label,select,textarea,.trainer-box,.cards-box,.mini-game-box,.match-box,.drop-intro,.drop-play,.wb-shell,.folder-deck-link,.lex-extra-engine-root,.lex-sb-fs-overlay"
+            "button,input,label,select,textarea,a,video,.trainer-box,.cards-box,.mini-game-box,.match-box,.drop-intro,.drop-play,.wb-shell,.folder-deck-link,.lex-extra-engine-root,.lex-meme-launch,.meme-flip-box,.meme-flip-media-bar,.lex-meme-deck-grid,.lex-sb-fs-overlay"
           )
         ) {
           return;
@@ -1141,6 +1142,7 @@
         host.querySelectorAll(".folder").forEach(x => x.classList.remove("open"));
         host.classList.remove("single-open");
         document.body.classList.remove("lex-game-focus");
+        document.body.classList.remove("lex-meme-open");
         if (!isOpen) {
           folder.classList.add("open");
           host.classList.add("single-open");
@@ -1151,6 +1153,10 @@
           setBackToVocabularyGames();
           var folderTitleEl = folder.querySelector("strong");
           setFocusGameTitle(folderTitleEl ? folderTitleEl.textContent.trim() : key);
+          if (key === "memes") {
+            document.body.classList.add("lex-meme-open");
+            window.scrollTo(0, 0);
+          }
           if (key === "cards") {
             cardsIdx = 0;
             cardsFlipped = false;

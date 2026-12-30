@@ -52,7 +52,9 @@
     restaurants: "🍽",
     "going-vegan": "🌱",
     "on-idioms": "📌",
-    "u7-black-friday": "🛒"
+    "u7-black-friday": "🛒",
+    "thomas-barker": "🎙",
+    "phrasal-out": "↗"
   };
 
   function memeDeckMeta(d) {
@@ -69,7 +71,11 @@
       restaurants: "Listening 12.1 · Cool phrases · five speakers",
       "going-vegan": "Reading Part 7 · Jack–Rhona (A–E) · meme flip",
       "on-idioms": "Word box · on the fence · icing on the cake · literal cartoons",
-      "u7-black-friday": "Part 6 reading · literal sale-day memes · 16 phrases"
+      "u7-black-friday": "Part 6 reading · literal sale-day memes · 16 phrases",
+      "thomas-barker":
+        "WB Track 10 · Thomas Barker · animated crime-idiom cartoons · 12 phrases",
+      "phrasal-out":
+        "Vocabulary · Phrasal out · Ex. 1 · six literal cartoons"
     };
     var base = blurbs[d.id] || "Flip cards";
     var partsN = d.mode === "parts" ? (d.parts || []).length : 0;
@@ -183,13 +189,7 @@
         return x.id === activeId;
       })[0];
       if (!d) return;
-      root.innerHTML =
-        '<p class="lex-meme-deck-title" style="margin:0 0 10px;font-size:1.05rem;font-weight:700;color:#ffd166;text-align:center;">' +
-        String(d.label || "").replace(/&/g, "&amp;").replace(/</g, "&lt;") +
-        "</p>" +
-        '<div id="' +
-        flipMountId +
-        '"></div>';
+      root.innerHTML = '<div id="' + flipMountId + '"></div>';
       if (d.stub && !deckHasImages(d)) {
         root.innerHTML =
           '<p class="lex-extra-empty"><b>' +

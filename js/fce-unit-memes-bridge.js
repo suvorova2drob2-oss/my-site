@@ -5,15 +5,28 @@
 (function (W) {
   "use strict";
 
-  function prefixImg(cards, base) {
+  function prefixMedia(cards, base) {
     if (!base) return cards;
     return cards.map(function (c) {
       var copy = Object.assign({}, c);
-      if (copy.img && copy.img.indexOf("/") !== 0 && copy.img.indexOf("http") !== 0) {
-        copy.img = base + copy.img;
-      }
+      ["img", "video"].forEach(function (field) {
+        var val = copy[field];
+        if (
+          val &&
+          val.indexOf("/") !== 0 &&
+          val.indexOf("http") !== 0 &&
+          val.indexOf("https://") !== 0
+        ) {
+          copy[field] = base + val;
+        }
+      });
       return copy;
     });
+  }
+
+  /** @deprecated alias */
+  function prefixImg(cards, base) {
+    return prefixMedia(cards, base);
   }
 
   function unit1Decks() {
@@ -130,6 +143,33 @@
     return [];
   }
 
+  function unit10Decks() {
+    var decks = [];
+    if (W.UNIT10_PHRASAL_OUT_MEME_CARDS && W.UNIT10_PHRASAL_OUT_MEME_CARDS.length) {
+      decks.push({
+        id: "phrasal-out",
+        label: "Phrasal out",
+        mode: "flip",
+        cards: prefixImg(
+          W.UNIT10_PHRASAL_OUT_MEME_CARDS,
+          "unit10-vocabulary/phrasal-out-exercise-1/memes/"
+        )
+      });
+    }
+    if (W.UNIT10_THOMAS_BARKER_MEME_CARDS && W.UNIT10_THOMAS_BARKER_MEME_CARDS.length) {
+      decks.push({
+        id: "thomas-barker",
+        label: "Thomas Barker",
+        mode: "flip",
+        cards: prefixImg(
+          W.UNIT10_THOMAS_BARKER_MEME_CARDS,
+          "listening/unit10/fce/thomas-barker-ex-criminal/memes/"
+        )
+      });
+    }
+    return decks;
+  }
+
   function unit12Decks() {
     var decks = [];
     if (W.UNIT12_ON_IDIOMS_MEME_CARDS && W.UNIT12_ON_IDIOMS_MEME_CARDS.length) {
@@ -185,6 +225,10 @@
     if (unit === 7) {
       var u7 = unit7Decks();
       if (u7.length) return { decks: u7 };
+    }
+    if (unit === 10) {
+      var u10 = unit10Decks();
+      if (u10.length) return { decks: u10 };
     }
     if (unit === 12) {
       var u12 = unit12Decks();
